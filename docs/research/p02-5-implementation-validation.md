@@ -74,3 +74,11 @@ Takip incelemesi, stdout baytlarının yazımı ile CLI durum kaydı arasındaki
 ## İnceleme sonrası kaynak referansları
 
 Son kaynak `a6fa09a` ile `-17` serisinin altı sayısal kapısı geçti. Başlangıç p95 yardım 28,06 ms, sürüm 28,12 ms, context 92,51 ms ve cache 133,37 ms. Ölçüm kullanıcının seçtiği koşulla mevcut makine yükünde başladı. Üç saniyelik örneklemede işler ölçümü sırasında bir `rg` süreci görüldü. CI bu serinin kaynak bağlı referanslarını kullanır. [Seri koşulları](evidence.md#p02-5-native17-conditions) · [Host örneklemesi](evidence.md#p02-5-native17-host-observation).
+
+## Linux görsel süreç bellek ölçümü
+
+`efabf01` üzerindeki [Linux 3.11](https://github.com/HodeTech/Yorunge/actions/runs/48946765548/job/150544323210) ve [Linux 3.14](https://github.com/HodeTech/Yorunge/actions/runs/48946765548/job/150544323228) işleri, görsel süreç bellek testinde tek başarısızlık kaydetti. Her iki ortamda 13.482 test geçti. Linux’ta `ru_maxrss` başlatan sürecin fork/exec öncesi tepesini taşıyabiliyor. 220 MiB ayıran üst süreçle yapılan bağımsız deneyde eski sayaç 237.236.224 bayt, çalışan Python sürecinin `VmHWM` değeri 15.252 KiB gösterdi.
+
+`f8ebbee` Linux’ta yürütülen sürecin `/proc/self/status` içindeki `VmHWM` değerini kullanır. macOS’ta yerel `ru_maxrss` kullanılır. Aynı 128 MiB ve 20 saniye sınırları uygulanır. 220 MiB ayıran üst süreçli Linux 3.11 ve 3.14 kapsayıcılarında gerçek TLS görsel testi geçti. Tepe değerleri sırasıyla 52.989.952 ve 58.691.584 bayt. macOS hedef testi de geçti. [Linux çekirdek sayaçları](https://docs.kernel.org/6.9/filesystems/proc.html).
+
+Test dosyası da kaynak haritasına girdiği için `46c962c` üzerinde yeni `-18` serisi alındı. Altı sayısal bütçe geçti. Başlangıç p95 yardım 30,95 ms, sürüm 30,41 ms, context 102,12 ms ve cache 146,95 ms. Kullanıcının istediği şekilde mevcut makine yüküyle ölçüldü. Üç saniyelik gözlemde derleme ve sanal makine süreçleri görüldü. Zorunlu kaynak doğrulayıcıları bu seriyi okur. [Seri koşulları](evidence.md#p02-5-native18-conditions) · [Host örneklemesi](evidence.md#p02-5-native18-host-observation).
