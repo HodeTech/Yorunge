@@ -227,7 +227,11 @@ class OutputRenderer:
             pass
         if not valid:
             raise self._failure("invalid_response")
-        encoded = encode_event(event, match_result_json=self._match_result_json)
+        encoded = (
+            encode_event(event, match_result_json=True)
+            if self._match_result_json
+            else encode_event(event)
+        )
         self._write_stdout(encoded)
         self._sequence += 1
         self._terminal = meta.event != "progress"
