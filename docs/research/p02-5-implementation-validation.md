@@ -24,3 +24,19 @@ Başlangıç tabanı `origin/development` üzerindeki `561fd23`. Dört uygulama 
 ## Canlı EVREN pilotu
 
 Kullanıcıdan gelen yetkiyle LLM kataloğu salt okunur olarak sorgulandı. Beş chat, bir embedding ve bir rerank modeli görüldü. `8367386` üzerinde iki kısa sentetik metin içeren tek embedding çağrısı `inference_uncertain` döndürdü. Sağlayıcı istek kimliği alanının bulunduğu kaydedildi. Sonuç ve tahakkuk doğrulanamadı. Pilot protokolü gereği çağrı tekrarlanmadı ve canlı chat, SSE ve rerank istekleri gönderilmedi. Platform nesne tespiti için ayrı yetkili anahtar ve erişilebilir tam model sürümü sağlanmadı. Canlı kabul açık.
+
+## Tam paket ve uyum düzeltmesi
+
+İlk tam yerel koşuda 13.466 test geçti, bir Linux’a özgü test atlandı. Dokuz başarısızlığın sekizi depo içindeki geçici dizinden kaynaklandı. Bu testler CI gizlilik sınırını veya depo dışı runtime kökenini kullanır. Bir test mevcut NDJSON kodlayıcı çağrısına yeni anahtar sözcük argümanının sızdığını gösterdi. `45dc9bd` varsayılan çağrı biçimini korudu. Çıkarıma özel JSON bayt eşliği yolu aynı test paketiyle yeniden doğrulandı.
+
+Dokuz vaka, ilgili sözleşme testleri ve iki çıkarım entegrasyon dosyasıyla birlikte depo dışındaki geçici dizinde yeniden çalıştı. 375 test geçti. Uyum düzeltmesi ayrıca bağımsız olarak incelendi.
+
+## Dağıtım ve statik denetimler
+
+`45dc9bd` kaynak ağacından wheel ve sdist üretildi. Her ikisi temiz, kilitli runtime ortamında standart dağıtım smoke denetimlerini geçti. İki kurulumda dört çıkarım komutunun yardım ekranı ve `approval_required` (exit 4) çıktısı, depo dışında `-I` ile çalıştırıldı. Ağ çağrısını reddeden audit hook, açık ücret onayı bulunmadığında ağın başlamadığını denetledi. Ruff format/lint, strict mypy, genel belge ve ajan rehberi kontrolleri geçti.
+
+## Kaynağa bağlı performans
+
+İlk `-14` M5 serisi `45dc9bd` üzerine alındı. Apple M5 Max/arm64, macOS 27.0.1, Python 3.11, dahili APFS SSD ve AC güç kullanıldı. İlk düşük yük ön denetiminde henüz ölçüm başlamamıştı. Test ve kurulumdan sonra 60 saniyelik ön denetim geçildi. Ancak başlangıç ölçümü sırasında başka Rust derleme/test ve sanal makine süreçleri çalıştı. Aday cache p95 247,96 ms, aynı koşunun taban p95’i 154,14 ms ve sınır 200 ms. Başlangıç kapısı başarısız oldu. Eşzamanlı yük nedeniyle bu koşudan performans kabulü çıkarılmadı.
+
+İşler, veri seti, ham akış, yükleme ve indirme aşamalarının kendi sayısal kapıları geçti. İlk serinin altı özgün ölçümü ve koşul kaydı saklandı. [İlk başlangıç sonucu](evidence.md#p02-5-reference-startup-14) · [İlk seri koşulları](evidence.md#p02-5-native14-conditions) · [Temiz wheel ve sdist kurulumu](evidence.md#p02-5-installation).

@@ -4941,6 +4941,62 @@ Gzip dosyaları Git checkout'unda tutulur; sdist/wheel içine girmez.
 **Yerel arşiv:** `raw/p02-4-ci44894864098-macos311-installation.json.gz`.
 **Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "561fd23b760c19dba3a55190347e792f376d273a"}`.
 
+## p02-5-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `3b34ec1fa6e1e4d53a68bc6b4618b0d9d9beff351bcf530ef43a881dfa968dbb`.
+**Yerel arşiv:** `raw/p02-5-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb"}`.
+
+## p02-5-native14-conditions
+
+**Tür:** `diagnostic`.
+**Özgün JSON SHA-256:** `04e987ddb9edcd1d1e2be434598e29fbe7c2a30625741be182813f10763e97a9`.
+**Yerel arşiv:** `raw/p02-5-native14-conditions.json.gz`.
+**Özet:** `{"diagnostic_only": true, "kind": "diagnostic", "outcome": "native_conditions_observation", "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb"}`.
+
+## p02-5-reference-datasets-14
+
+**Tür:** `dataset-hash`.
+**Özgün JSON SHA-256:** `57e7682ea0c1cf38c688151d318a64ea7771c5aaed39ae71fc89ef685a65c085`.
+**Yerel arşiv:** `raw/p02-5-reference-datasets-14.json.gz`.
+**Özet:** `{"cases": 24, "diagnostic_only": false, "growth": {"inspect": {"passed": true, "span_upper_bound_bytes": 32768}, "verify": {"passed": true, "span_upper_bound_bytes": 622592}}, "kind": "dataset-hash", "max_elapsed_seconds": 0.713257540948689, "max_extra_rss_upper_bound_bytes": 20594688, "passed": true, "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb"}`.
+
+## p02-5-reference-download-14
+
+**Tür:** `download-budget`.
+**Özgün JSON SHA-256:** `00a159f647607e441e92a11f17ab5eb737e1b9457a89a9942b2c1e12e45f74a5`.
+**Yerel arşiv:** `raw/p02-5-reference-download-14.json.gz`.
+**Özet:** `{"accepted": true, "cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 1015808}, "kind": "download-budget", "max_elapsed_seconds": 3.239605625043623, "max_extra_rss_upper_bound_bytes": 2113536, "partial": false, "passed": true, "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb"}`.
+
+## p02-5-reference-jobs-14
+
+**Tür:** `jobs`.
+**Özgün JSON SHA-256:** `2e9005512d5d2f8a825ad5426140e8946256381831f1b856550339d44afa2dbb`.
+**Yerel arşiv:** `raw/p02-5-reference-jobs-14.json.gz`.
+**Özet:** `{"diagnostic_only": false, "fixtures_unchanged_during_measurement": true, "installed_unchanged_during_measurement": true, "isolated_python": true, "kind": "jobs", "measurements": {"dense/list": {"budget_ms": 200.0, "p95_ms": 162.01854194514453, "passed": true, "samples": 30}, "dense/show": {"budget_ms": 200.0, "p95_ms": 109.16841600555927, "passed": true, "samples": 30}, "normal/list": {"budget_ms": 200.0, "p95_ms": 108.25695807579905, "passed": true, "samples": 30}, "normal/show": {"budget_ms": 200.0, "p95_ms": 111.8001249851659, "passed": true, "samples": 30}}, "passed": true, "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb", "source_unchanged_during_measurement": true, "unchanged": true}`.
+
+## p02-5-reference-raw-14
+
+**Tür:** `raw_stream_budget_v2`.
+**Özgün JSON SHA-256:** `adf273846af572c43bf50ec7f532bd0e74dc0b64df8185c48aa9cd382c8b2f98`.
+**Yerel arşiv:** `raw/p02-5-reference-raw-14.json.gz`.
+**Özet:** `{"diagnostic_only": false, "installed_source_matches": true, "kind": "raw_stream_budget_v2", "measurements": {"1024MiB": {"baseline_rss_bytes": 48873472, "chunk_count": 65536, "connection_count": 1, "elapsed_seconds": 1.6174487080425024, "extra_rss_lower_bound_bytes": 1261568, "extra_rss_upper_bound_bytes": 1261568, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 50135040, "pretransfer_peak_rss_bytes": 48873472, "received_bytes": 1073741824}, "16MiB": {"baseline_rss_bytes": 56311808, "chunk_count": 1024, "connection_count": 1, "elapsed_seconds": 0.02541562495753169, "extra_rss_lower_bound_bytes": 0, "extra_rss_upper_bound_bytes": 0, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 56311808, "pretransfer_peak_rss_bytes": 56311808, "received_bytes": 16777216}, "256MiB": {"baseline_rss_bytes": 48726016, "chunk_count": 16384, "connection_count": 1, "elapsed_seconds": 0.40665283298585564, "extra_rss_lower_bound_bytes": 737280, "extra_rss_upper_bound_bytes": 737280, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 49463296, "pretransfer_peak_rss_bytes": 48726016, "received_bytes": 268435456}}, "passed": true, "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup", "rss_baseline_source": "darwin.MACH_TASK_BASIC_INFO.resident_size", "rss_interval": "new_high_water_exact_else_zero_to_upper", "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2", "rss_native_unit": "bytes", "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss", "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation", "size_growth_acceptance": {"lower_bound_bytes": [0, 737280, 1261568], "method": "max_cross_size_upper_minus_lower", "passed": true, "size_bytes": [16777216, 268435456, 1073741824], "span_upper_bound_bytes": 1261568, "upper_bound_bytes": [0, 737280, 1261568]}, "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb", "source_unchanged_during_measurement": true}`.
+
+## p02-5-reference-startup-14
+
+**Tür:** `startup_evidence`.
+**Özgün JSON SHA-256:** `7c50c736082dcc82be097976e37a42af079fa3d5f1bbb8cab7dd8a5231234073`.
+**Yerel arşiv:** `raw/p02-5-reference-startup-14.json.gz`.
+**Özet:** `{"diagnostic_only": false, "kind": "startup_evidence", "measurements": {"baseline/cache": {"budget_ms": 200.0, "p95_ms": 154.1425830218941, "passed": true, "samples": 30}, "baseline/context": {"budget_ms": 200.0, "p95_ms": 76.22049993369728, "passed": true, "samples": 30}, "baseline/help": {"budget_ms": 500.0, "p95_ms": 33.12791604548693, "passed": true, "samples": 30}, "baseline/version": {"budget_ms": 500.0, "p95_ms": 23.07204098906368, "passed": true, "samples": 30}, "candidate/cache": {"budget_ms": 200.0, "p95_ms": 247.95816699042916, "passed": false, "samples": 30}, "candidate/context": {"budget_ms": 200.0, "p95_ms": 78.31616699695587, "passed": true, "samples": 30}, "candidate/help": {"budget_ms": 500.0, "p95_ms": 25.74087504763156, "passed": true, "samples": 30}, "candidate/version": {"budget_ms": 500.0, "p95_ms": 23.34162499755621, "passed": true, "samples": 30}}, "outcome": "diagnostic_budget_exceeded", "passed": false, "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb"}`.
+
+## p02-5-reference-upload-14
+
+**Tür:** `upload-budget`.
+**Özgün JSON SHA-256:** `a86a7be6ebdb78b91e288af6365a3ce6f689c9b33b7be20df7294b6b1a67f048`.
+**Yerel arşiv:** `raw/p02-5-reference-upload-14.json.gz`.
+**Özet:** `{"cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 983040}, "kind": "upload-budget", "max_elapsed_seconds": 64.45303087506909, "max_extra_rss_upper_bound_bytes": 4456448, "passed": true, "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb"}`.
+
 ## startup-ci-control
 
 **Tür:** `startup`.
