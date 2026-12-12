@@ -364,6 +364,7 @@ def select_platform_version(
     versions_count: object,
     tag: str,
     *,
+    expected_model_id: str,
     predict_secret: SecretValue | None = None,
 ) -> tuple[catalog.PlatformVersion, bool]:
     listing, rows = _read_platform_versions(
@@ -376,7 +377,10 @@ def select_platform_version(
     matching = [_object(row) for row in rows if _object(row).get("id") == selected.version_id]
     if len(matching) != 1:
         raise YorungeError("invalid_response")
-    return selected, detection_task(matching[0])
+    row = matching[0]
+    if "model_id" in row and row["model_id"] != expected_model_id:
+        raise YorungeError("invalid_response")
+    return selected, detection_task(row)
 
 
 def platform_datasets(

@@ -152,7 +152,7 @@ def _jpeg_size(data: bytes) -> tuple[int, int]:
     scan = False
     has_scan = False
     scan_has_data = False
-    components = 0
+    frame_components: set[int] = set()
     while position + 2 <= len(data):
         if scan:
             marker_offset = data.find(b"\xff", position)
@@ -190,12 +190,21 @@ def _jpeg_size(data: bytes) -> tuple[int, int]:
             components = data[position + 8]
             if components not in (1, 3, 4) or length != 8 + components * 3:
                 break
+            frame_components = set(data[position + 9 : end : 3])
+            if len(frame_components) != components:
+                break
             size = _dimensions(width, height)
         if marker == 0xDA:
             if size is None or length < 6:
                 break
             scan_components = data[position + 3]
-            if not 1 <= scan_components <= components or length != 6 + scan_components * 2:
+            if (
+                not 1 <= scan_components <= len(frame_components)
+                or length != 6 + scan_components * 2
+            ):
+                break
+            selectors = set(data[position + 4 : position + 4 + scan_components * 2 : 2])
+            if len(selectors) != scan_components or not selectors <= frame_components:
                 break
             scan = has_scan = True
             scan_has_data = False
@@ -309,7 +318,11 @@ def vision_result(
         if any(key in root for key in assertions):
             raise YorungeError("invalid_response")
         root = object_value(root["data"])
-        if root.get("error") is not None or ("success" in root and root["success"] is not True):
+        if (
+            "data" in root
+            or root.get("error") is not None
+            or ("success" in root and root["success"] is not True)
+        ):
             raise YorungeError("invalid_response")
     rows = root.get("predictions")
     task = root.get("task")

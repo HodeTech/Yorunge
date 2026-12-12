@@ -1,7 +1,7 @@
 ---
 id: P02-5e
 phase: P02
-status: in_review
+status: verified
 size: M
 depends_on: [P02-5a, P02-4a, P02-4f]
 capabilities: [C07, C13]
@@ -36,4 +36,4 @@ Multipart wire contract, gerçek TLS ve süreç testi, no-clobber çıktı, limi
 
 ## Teslim kaydı
 
-Uygulama bu dalda. Bağımsız inceleme turları açık.
+İki bağımsız inceleme turu tamamlandı. Gerçek TLS ve süreç kabulü 36 testte doğrulandı. Görsel bayt ve raster sınırı aynı süreçte denendi; aşılan boyut ağdan önce, çıktı dosyası yarışı ise mevcut dosya korunarak reddedildi. Canlı Platform kabulü uygun model sürümü ve yetkili anahtar bekliyor.

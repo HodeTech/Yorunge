@@ -321,7 +321,12 @@ async def _platform_selection(
         ),
     )
     version, version_is_detect = codec.select_platform_version(
-        listed.body, call.resolved.secret, model.versions_count, tag, predict_secret=predict_secret
+        listed.body,
+        call.resolved.secret,
+        model.versions_count,
+        tag,
+        expected_model_id=model.model_id,
+        predict_secret=predict_secret,
     )
     return model, version, model_is_detect or version_is_detect
 

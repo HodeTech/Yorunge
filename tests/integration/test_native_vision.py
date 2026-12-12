@@ -22,7 +22,7 @@ from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.http_transport import HttpxTransport
 from yorunge.cli import main
 from yorunge.domain.errors import YorungeError
-from yorunge.domain.vision import IMAGE_BYTES
+from yorunge.domain.vision import IMAGE_BYTES, IMAGE_EDGE
 
 CONNECT = socket.socket.connect
 CONNECT_EX = socket.socket.connect_ex
@@ -251,6 +251,7 @@ def test_catalog_task_conflict_stops_before_predict(certificates, monkeypatch, s
         detected(model_version_id="other"),
         detected(model_id="other"),
         detected(data=detected()),
+        {"success": True, "data": detected(data={"success": False, "error": "synthetic"})},
         detected(predictions=[]),
         detected(predictions=[{"class_name": "leaf", "confidence": 0.5, "bbox": [1, 1, 0, 0]}]),
         detected(predictions=[{"class_name": "leaf", "confidence": False, "bbox": [0, 0, 1, 1]}]),
@@ -275,7 +276,7 @@ def test_known_detection_allows_zero_hits(certificates, monkeypatch, setup):
         certificates,
         monkeypatch,
         response(detected(predictions=[])),
-        versions=[version(task="detect")],
+        versions=[version(task="detect", model_id=MODEL)],
     ):
         data = api.predict(
             "owner/demo", "v1", image, task="detect", allow_unpriced=True, config=config
@@ -342,6 +343,19 @@ def test_ambiguous_vision_version_does_not_start_post(certificates, monkeypatch,
                 "owner/demo", "v1", source, task="detect", allow_unpriced=True, config=config
             )
     assert error.value.code == "model_ambiguous"
+    assert [item.path for item in server.requests] == [DETAIL, VERSIONS]
+
+
+def test_vision_version_with_conflicting_parent_stops_before_post(certificates, monkeypatch, setup):
+    config, source = setup
+    with rig(
+        certificates, monkeypatch, response(detected()), versions=[version(model_id=VERSION)]
+    ) as server:
+        with pytest.raises(YorungeError) as error:
+            api.predict(
+                "owner/demo", "v1", source, task="detect", allow_unpriced=True, config=config
+            )
+    assert error.value.code == "invalid_response"
     assert [item.path for item in server.requests] == [DETAIL, VERSIONS]
 
 
@@ -451,6 +465,25 @@ def test_jpeg_rejects_empty_scan():
     assert error.value.code == "input_invalid"
 
 
+@pytest.mark.parametrize("marker,offset,selector", [(0xDA, 3, 255), (0xDA, 5, 1), (0xC0, 11, 1)])
+def test_jpeg_rejects_inconsistent_component_selectors_before_network(
+    certificates, monkeypatch, setup, marker, offset, selector
+):
+    config, source = setup
+    contents = bytearray(_JPEG)
+    index = contents.index(bytes((0xFF, marker))) + 2 + offset
+    assert contents[index] != selector
+    contents[index] = selector
+    source.write_bytes(contents)
+    with rig(certificates, monkeypatch, response(detected())) as server:
+        with pytest.raises(YorungeError) as error:
+            api.predict(
+                "owner/demo", "v1", source, task="detect", allow_unpriced=True, config=config
+            )
+    assert error.value.code == "input_invalid"
+    assert not server.requests
+
+
 def test_predict_uncertain_when_post_response_is_truncated(certificates, monkeypatch, setup):
     config, image = setup
     reply = Reply(
@@ -500,14 +533,27 @@ def test_instantiated_cli_process_image_byte_cap_and_output_race(
 ):
     config, source = setup
     target = tmp_path / "result.json"
-    sample = png()
+    # The largest permitted PNG raster is 16-bit RGBA. Generate its compressed
+    # scanlines incrementally, so the fixture itself never allocates that raster.
+    compressor = zlib.compressobj()
+    zero_row = bytes(1 + IMAGE_EDGE * 8)
+    compressed = b"".join(compressor.compress(zero_row) for _ in range(IMAGE_EDGE))
+    compressed += compressor.flush()
+    sample = (
+        b"\x89PNG\r\n\x1a\n"
+        + png_chunk(b"IHDR", struct.pack(">IIBBBBB", IMAGE_EDGE, IMAGE_EDGE, 16, 6, 0, 0, 0))
+        + png_chunk(b"IDAT", compressed)
+        + png_chunk(b"IEND", b"")
+    )
     padding = png_chunk(b"tEXt", b"comment\x00" + b"x" * (IMAGE_BYTES - len(sample) - 20))
     limit = sample[:33] + padding + sample[33:]
     assert len(limit) == IMAGE_BYTES
 
     def take_file(_request, _count):
         target.write_bytes(b"keep")
-        return response(detected(), request_id="race")
+        return response(
+            detected(image_width=IMAGE_EDGE, image_height=IMAGE_EDGE), request_id="race"
+        )
 
     with rig(certificates, monkeypatch, take_file) as server:
         args = [
@@ -552,4 +598,9 @@ def test_instantiated_cli_process_image_byte_cap_and_output_race(
         assert json.loads(result.stderr)["code"] == "inference_output_conflict"
         assert target.read_bytes() == b"keep"
         assert len(server.requests[-1].body) < 1024 * 1024
+        metrics = json.loads((tmp_path / "vision-boundary-metrics.json").read_bytes())
+        # Absolute subprocess high-water bound. Materializing the decoded raster
+        # alone would consume more than this budget even without the interpreter.
+        assert 0 < metrics["after_rss_bytes"] < 128 * 1024 * 1024
+        assert 0 < metrics["elapsed_seconds"] < 20
     assert [item.path for item in server.requests] == [DETAIL, VERSIONS, PREDICT]
