@@ -50,3 +50,15 @@ Yalnızca yüklemeyi hedefleyen takip ön denetimi, 15 dakika boyunca tekrarlaya
 Sonraki tekil yükleme koşusu 181,96 saniyelik düşük yük ön denetiminden sonra başladı. On iki vaka sayısal kapıları geçti. Üç saniyelik izleme sırasında 84 örneğin ikisinde dış yük gözlendi. `qemu-system-aarch64`, ölçümün 196,97. saniyesinde %98,6 CPU kullandı. Koşu ölçüm izolasyonunu sağlamadığı için zorunlu referans adı ayrılmış kaldı. [Özgün yükleme sonucu](evidence.md#p02-5-reference-upload-15-isolation-rejected) · [Süreç gözlemi](evidence.md#p02-5-native15-isolated-upload-conditions).
 
 Kullanıcının bu koşuya özel talimatıyla düşük yük ön denetimi beklenmeden yükleme başlatıldı. Kaynak haritası, fixture’lar ve sayısal bütçeler korundu. Ayrı çalıştırılan 12 vaka geçti. En yüksek ek RSS üst sınırı 4.653.056 bayt, boyutlar arası üst sınır farkı 1.196.032 bayt ve en uzun vaka 67,82 saniye oldu. Dış derleme veya sanal makine etkinliği 85 host örneğinin 29’unda gözlendi. Bu referans, bu koşu için kullanıcının seçtiği makine koşullarındaki sayısal kabulü belgeler. [Yükleme referansı](evidence.md#p02-5-reference-upload-15) · [Süreç gözlemi](evidence.md#p02-5-native15-upload-host-conditions).
+
+## PR ve CI
+
+[PR #19](https://github.com/HodeTech/Yorunge/pull/19) development hedefli açıldı. [İlk core-checks koşusu](https://github.com/HodeTech/Yorunge/actions/runs/48943471127) üç ortamda da temiz mypy’nin SSE tip tanımındaki gereksiz `type: ignore` satırını reddetmesiyle statik adımda durdu. Test ve performans adımları bu koşuda başlamadı. `8ddcf63` bastırmayı kaldırdı. Önbelleksiz strict mypy ve ilgili 268 test yerelde geçti.
+
+[Ayrı branch-policy koşusu](https://github.com/HodeTech/Yorunge/actions/runs/48943470931) iş oluşmadan `startup_failure` aldı. Depo public ve Actions politikasında açık bir kural yoktu. GitHub’ın 2 Aralık’ta yürürlüğe aldığı varsayılan politika bu tetikleyiciyi engelliyor. [GitHub değişiklik duyurusu](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) · [GitHub güvenlik rehberi](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
+
+Kullanıcı yalnız `.github/workflows/pr-policy.yml` için izin verdi. [Depo Actions politikası](https://github.com/HodeTech/Yorunge/settings/actions/policies) `30327` etkin ve yalnız bu dosyanın `pull_request_target` olayını kabul ediyor. API’den hem dosya kapsamı hem `development` dalının strict `offline-core` ve `branch-policy` zorunluluğu doğrulandı.
+
+## Son kaynak performans referansları
+
+Tip denetimi düzeltmesi kaynak kapsamına girdiği için `-15` raporları geçmiş kayıt olarak korundu. `bbc1c84` üzerine alınan `-16` serisi, kullanıcının talimatı doğrultusunda mevcut makine yükünde başladı. Başlangıç, işler, veri seti, ham akış, yükleme ve indirme bütçeleri geçti. Başlangıç p95 değerleri yardım 39,60 ms, sürüm 29,13 ms, context 106,39 ms ve cache 135,99 ms. Üç saniyelik host örneklemesinde yükleme sırasında bir `node` örneği gözlendi. [Seri koşulları](evidence.md#p02-5-native16-conditions) · [Host örneklemesi](evidence.md#p02-5-native16-host-observation).
