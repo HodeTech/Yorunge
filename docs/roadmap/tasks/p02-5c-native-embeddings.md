@@ -36,6 +36,6 @@ Rerank ile aynı adımda bağımsız cevap vektörleri, TLS loopback ve büyük 
 
 ## Teslim kaydı
 
-- PR/commit: [07f8308](https://github.com/HodeTech/Yorunge/commit/07f8308), [10c8f15](https://github.com/HodeTech/Yorunge/commit/10c8f15) ve ikinci tur kabul düzeltmesi bu dalda.
+- PR/commit: [07f8308](https://github.com/HodeTech/Yorunge/commit/07f8308), [10c8f15](https://github.com/HodeTech/Yorunge/commit/10c8f15) ve [8367386](https://github.com/HodeTech/Yorunge/commit/8367386).
 - Sonuç: İlk Sol/Terra ve ikinci Sol/Luna bağımsız turları tamamlandı. 12 × 4.096 vektör, karışık/bozuk indeks ve boyut, sağlayıcıdan gelen ve gelmeyen model kimliği ile bütçeye yakın NDJSON ve no-clobber ayrı süreç vakası geçti.
 - Kalan sınır: Bu kart yerel/TLS kabulünü gösterir. Artifakt kurulumu, canlı kanıt ve CI epik kapanışında ayrıca kaydedilir.

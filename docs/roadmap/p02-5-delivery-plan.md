@@ -1,6 +1,6 @@
 # P02-5 — Native LLM ve temel çıkarım teslim planı
 
-**Tarih** 2026-12-12. **Durum** Uygulama başladı. [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) Accepted. `feat/p02-5-native-inference`, `origin/development` üzerindeki `561fd23` tabanından açıldı. Tek `development` PR’ı, beş alt kart ve dört uygulama adımı.
+**Tarih** 2026-12-12. **Durum** Dört adım ve iki bağımsız inceleme turu tamamlandı. [Doğrulama kaydı](../research/p02-5-implementation-validation.md). [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) Accepted. `feat/p02-5-native-inference`, `origin/development` üzerindeki `561fd23` tabanından açıldı. Tek `development` PR’ı, beş alt kart ve dört uygulama adımı.
 
 ## Belge incelemesi
 

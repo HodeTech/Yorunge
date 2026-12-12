@@ -1,6 +1,6 @@
 # Kullanıcı yolculukları
 
-**Güncellendi:** 2026-11-12. **Durum:** Uçtan uca hedef deneyimler. Yerel context/capability/plan, config/profil/doctor, credential/state, execution hazırlığı/onayı ve jobs; ortak HTTP/NDJSON, sınırlı salt okunur hizmet keşfi, yerel dataset inspect/verify ve farklı içerikli dosyalar için onaylı private upload ile aynı-ID salt okuma uzlaştırması development’a teslim edildi. Keşif ve upload sonucu uzak kimlik/yazma yetkisi, fiyat veya uzaktan byte doğrulaması üretmez. [Uygulanan CLI sınırı](reference/cli-contract.md#uygulanan-alt-küme) kanoniktir; etkili resume (`datasets upload resume`), `models download` ve `datasets versions` yolculukları PR #15 ile development’a teslim edildi (canlı hesap kabulü yoktur); dataset öğesi indirme/uzak byte doğrulaması, çıkarım ve eğitim yolculukları henüz uygulanmadı; dataset baytlarının API anahtarıyla indirilememesi nedeniyle uzak byte doğrulaması [P02-R5](roadmap/tasks/p02-r5-dataset-item-byte-access.md)’e bağlıdır. [P02-2 planı](roadmap/p02-2-delivery-plan.md) teslim edilen private upload paketini ve açık karar/otorite sınırlarını gösterir.
+**Güncellendi:** 2026-12-12. **Durum:** Uçtan uca hedef deneyimler. Yerel context/capability/plan, config/profil/doctor, credential/state, execution hazırlığı/onayı ve jobs; ortak HTTP/NDJSON, sınırlı salt okunur hizmet keşfi, yerel dataset inspect/verify ve farklı içerikli dosyalar için onaylı private upload ile aynı-ID salt okuma uzlaştırması development’a teslim edildi. Keşif ve upload sonucu uzak kimlik/yazma yetkisi, fiyat veya uzaktan byte doğrulaması üretmez. [Uygulanan CLI sınırı](reference/cli-contract.md#uygulanan-alt-küme) kanoniktir; etkili resume (`datasets upload resume`), `models download` ve `datasets versions` yolculukları PR #15 ile development’a teslim edildi (canlı hesap kabulü yoktur); dataset öğesi indirme/uzak byte doğrulaması, çıkarım ve eğitim yolculukları henüz uygulanmadı; dataset baytlarının API anahtarıyla indirilememesi nedeniyle uzak byte doğrulaması [P02-R5](roadmap/tasks/p02-r5-dataset-item-byte-access.md)’e bağlıdır. [P02-2 planı](roadmap/p02-2-delivery-plan.md) teslim edilen private upload paketini ve açık karar/otorite sınırlarını gösterir.
 
 ## 1. İlk bağlantı
 
@@ -16,7 +16,7 @@ Klasör seç → dosya/format/hash denetimi → ad ve görünürlük özeti → 
 
 ## 3. LLM veya çıkarım servisini kullanmak
 
-İşi seç → modelin görev/yeteneklerini gör → girdiyi ver → yanıtı al/kaydet. Metin üretimi, embedding ve görsel çıkarım farklı çıktı sözleşmeleriyle gösterilir. Akış yarıda kesilirse tamamlanmış yanıt gibi kaydedilmez. Kota engelinde hangi sınırın bilindiği ve ne zaman tekrar denenebileceği görünür.
+Katalogdan göreve uygun modeli seçin. Platform nesne tespitinde tam sürüm etiketini de seçin. Girdiyi hazırlayın ve ücret doğurabilecek tek çağrıyı `--allow-unpriced` ile onaylayın. Chat, embedding, rerank ve nesne tespiti göreve özel sonuç döndürür. Akış erken kesilirse terminal olayında kısmi çıktı durumu görünür. Geçerli toplu çıktıyı dosyaya almak için `--result-out` kullanın. [Komutlar ve örnekler](reference/inference.md).
 
 **Kabul:** Model listesinde görünmek tek uyum kanıtı sayılmaz; gömülü hata ve bozuk yanıt ele alınır; çok anahtar aynı hesabın kotasını artırıyor gibi gösterilmez. Araç gerekmediğinde ForgeLM bağımlılığı yoktur.
 
