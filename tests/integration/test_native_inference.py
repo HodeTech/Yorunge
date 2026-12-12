@@ -714,3 +714,84 @@ def test_sse_process_cancellation_or_broken_pipe(
                 process.stdout.close()
             process.stderr.close()
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_consumer_work_is_not_cancelled_by_stream_deadline(certificates, monkeypatch, profile):
+    monkeypatch.setattr(inference_http, "SECONDS", 1.0)
+    first = sse_delta("first")
+    held = threading.Event()
+    wire = sse_reply(
+        first + sse_delta(finish="stop"),
+        chunk_size=len(first),
+        after_first_chunk=lambda: held.wait(4),
+    )
+
+    async def read():
+        async with api.chat_stream(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
+        ) as stream:
+            assert (await anext(stream)).event == "delta"
+            await asyncio.sleep(1.05)
+            result = await anext(stream)
+            assert result.event == "error"
+            assert result.payload.details.request_id == "sse-id"
+            assert asyncio.current_task().cancelling() == 0
+
+    with sse_rig(certificates, monkeypatch, wire) as server:
+        try:
+            asyncio.run(read())
+        finally:
+            held.set()
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_foreign_task_cannot_close_owned_sse(certificates, monkeypatch, profile):
+    async def read():
+        async with api.chat_stream(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
+        ) as stream:
+            assert (await anext(stream)).event == "delta"
+            with pytest.raises(YorungeError) as error:
+                await asyncio.create_task(stream.__aexit__(None, None, None))
+            assert error.value.code == "invalid_request"
+            assert (await anext(stream)).event == "result"
+
+    wire = sse_reply(sse_delta("first", finish="stop") + b"data: [DONE]\n\n")
+    with sse_rig(certificates, monkeypatch, wire):
+        asyncio.run(read())
+
+
+@pytest.mark.parametrize("split", [False, True])
+def test_sse_crlf_budget_is_independent_of_chunk_boundary(split):
+    from yorunge.application.inference_stream import SSE_FRAME_LIMIT, SseFrames
+    from yorunge.domain.credentials import SecretValue
+
+    frames = SseFrames(SecretValue(KEY))
+    line = b"data: " + b"x" * (SSE_FRAME_LIMIT - len(b"data: ") - 1)
+    chunks = (line + b"\r", b"\n\n") if split else (line + b"\r\n\n",)
+    with pytest.raises(YorungeError) as error:
+        for chunk in chunks:
+            list(frames.feed(chunk))
+    assert error.value.code == "invalid_response"
+
+
+def test_sse_multi_byte_credential_prefix_is_never_released():
+    from yorunge.application.inference_stream import DeltaGuard
+    from yorunge.domain.credentials import SecretValue
+
+    guard = DeltaGuard(SecretValue("éééé"))
+    assert guard.feed("prefix éé") == "prefix "
+    with pytest.raises(YorungeError) as error:
+        guard.feed("éé suffix")
+    assert error.value.code == "invalid_response"
+
+
+@pytest.mark.parametrize("kind", [b":", b"id:", b"retry:", b"extension:"])
+def test_sse_ignored_fields_are_still_secret_checked(kind):
+    from yorunge.application.inference_stream import SseFrames
+    from yorunge.domain.credentials import SecretValue
+
+    frames = SseFrames(SecretValue(KEY))
+    with pytest.raises(YorungeError) as error:
+        list(frames.feed(kind + b" " + KEY.encode() + b"\n\n"))
+    assert error.value.code == "invalid_response"

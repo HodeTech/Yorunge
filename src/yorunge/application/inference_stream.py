@@ -13,6 +13,7 @@ from yorunge.application.inference import (
     payload,
     usage,
 )
+from yorunge.application.response_json import literal_secret_match
 from yorunge.domain.credentials import SecretValue
 from yorunge.domain.errors import YorungeError
 from yorunge.domain.inference import TEXT_LIMIT, ChatResult, FinishReason, Usage, utf8_text
@@ -26,7 +27,8 @@ _LINE_END = re.compile(rb"\r\n?|\n")
 class SseFrames:
     """Decode frame boundaries without carrying unbounded lines or waiting for EOF."""
 
-    def __init__(self) -> None:
+    def __init__(self, secret: SecretValue) -> None:
+        self.secret = secret.reveal()
         self.line = bytearray()
         self.data: list[bytes] = []
         self.frame_bytes = 0
@@ -38,17 +40,28 @@ class SseFrames:
         self.total += len(chunk)
         if self.total > SSE_LIMIT:
             raise YorungeError("invalid_response")
-        start = int(self.after_cr and chunk.startswith(b"\n"))
-        for ending in _LINE_END.finditer(chunk, start):
-            self._append(chunk[start : ending.start()])
-            line = bytes(self.line)
-            self.line.clear()
-            frame = self._line(line, len(ending.group()))
+        start = 0
+        if self.after_cr and chunk:
+            start = int(chunk.startswith(b"\n"))
+            self.after_cr = False
+            frame = self._complete_line(1 + start)
             if frame is not None:
                 yield frame
+        for ending in _LINE_END.finditer(chunk, start):
+            self._append(chunk[start : ending.start()])
             start = ending.end()
+            if start == len(chunk) and ending.group() == b"\r":
+                self.after_cr = True
+                break
+            frame = self._complete_line(len(ending.group()))
+            if frame is not None:
+                yield frame
         self._append(chunk[start:])
-        self.after_cr = chunk.endswith(b"\r")
+
+    def _complete_line(self, delimiter: int) -> bytes | None:
+        line = bytes(self.line)
+        self.line.clear()
+        return self._line(line, delimiter)
 
     def _append(self, piece: bytes) -> None:
         if self.frame_bytes + len(self.line) + len(piece) > SSE_FRAME_LIMIT:
@@ -68,20 +81,27 @@ class SseFrames:
         if self.frame_bytes > SSE_FRAME_LIMIT:
             raise YorungeError("invalid_response")
         try:
-            line.decode("utf-8", "strict")
+            decoded = line.decode("utf-8", "strict")
         except UnicodeError:
             raise YorungeError("invalid_response") from None
         name, _, value = line.partition(b":")
         value = value.removeprefix(b" ")
         if name == b"data":
             self.data.append(value)
+        elif literal_secret_match(decoded, self.secret) or literal_secret_match(
+            value.decode("utf-8"), self.secret
+        ):
+            raise YorungeError("invalid_response")
         elif name == b"event" and value not in (b"", b"message"):
             raise YorungeError("invalid_response")
         return None
 
-    def finish(self) -> None:
+    def finish(self) -> bytes | None:
+        frame = self._complete_line(1) if self.after_cr else None
+        self.after_cr = False
         if self.line or self.frame_bytes:
             raise YorungeError("invalid_response")
+        return frame
 
 
 class DeltaGuard:
@@ -91,6 +111,7 @@ class DeltaGuard:
         self.secret = secret.reveal()
         self.pending = ""
         self.matched = 0
+        self.short = len(self.secret.encode("utf-8")) < 8
         self.short_prefix = True
         self.failure = [0] * len(self.secret)
         prefix = 0
@@ -105,7 +126,7 @@ class DeltaGuard:
 
     def feed(self, delta: str) -> str:
         combined = self.pending + delta
-        if len(self.secret) < 8:
+        if self.short:
             if self.short_prefix and self.secret.startswith(combined):
                 self.pending = combined
                 return ""

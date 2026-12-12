@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from collections.abc import AsyncGenerator, AsyncIterator
-from contextlib import aclosing, asynccontextmanager
-from dataclasses import dataclass
+from contextlib import AbstractAsyncContextManager
 from pathlib import Path
+from types import TracebackType
 from uuid import uuid4
 
 from yorunge.adapters.catalog_http import ContextLoader, read_llm_model
@@ -29,19 +30,45 @@ from yorunge.domain.models import Result
 from yorunge.domain.wire_limits import JSON_LIMIT
 
 
-@dataclass(frozen=True)
-class ChatStream:
-    _events: AsyncIterator[ChatStreamEvent]
-    _state: Dispatch
-    stream_id: str
-    _owner: asyncio.Task[object] | None
+class ChatStream(AbstractAsyncContextManager["ChatStream"], AsyncIterator[ChatStreamEvent]):
+    def __init__(
+        self, events: AsyncGenerator[ChatStreamEvent], state: Dispatch, stream_id: str
+    ) -> None:
+        self._events, self._state, self.stream_id = events, state, stream_id
+        self._owner: asyncio.Task[object] | None = None
+        self._pid = os.getpid()
+        self._closed = False
+
+    async def __aenter__(self) -> ChatStream:
+        if self._owner is not None or self._closed or self._pid != os.getpid():
+            raise YorungeError("invalid_request")
+        self._owner = asyncio.current_task()
+        return self
+
+    def _require_owner(self) -> None:
+        if (
+            self._closed
+            or self._owner is None
+            or self._owner is not asyncio.current_task()
+            or self._pid != os.getpid()
+        ):
+            raise YorungeError("invalid_request")
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        self._require_owner()
+        self._closed = True
+        await self._events.aclose()
 
     def __aiter__(self) -> ChatStream:
         return self
 
     async def __anext__(self) -> ChatStreamEvent:
-        if asyncio.current_task() is not self._owner:
-            raise YorungeError("invalid_request")
+        self._require_owner()
         return await anext(self._events)
 
     @property
@@ -53,19 +80,17 @@ class ChatStream:
         return self._state.started
 
 
-@asynccontextmanager
-async def open_chat_stream(
+def open_chat_stream(
     loader: ContextLoader,
     model_id: str,
     prompt: str,
     body: bytes,
     result_out: Path | None,
-) -> AsyncIterator[ChatStream]:
+) -> ChatStream:
     state = Dispatch()
     stream_id = str(uuid4())
     iterator = _events(loader, model_id, prompt, body, result_out, state, stream_id)
-    async with aclosing(iterator):
-        yield ChatStream(iterator, state, stream_id, asyncio.current_task())
+    return ChatStream(iterator, state, stream_id)
 
 
 async def _events(
@@ -93,10 +118,10 @@ async def _events(
             secret = llm.resolved.secret
             async with HttpxTransport() as transport:
                 await read_llm_model(transport, llm.resolved, llm.deadline, model_id, "chat")
-                frames = SseFrames()
+                frames = SseFrames(secret)
                 state.start(llm.deadline)
                 try:
-                    async with transport.open(llm.request, deadline=llm.deadline) as response:
+                    async with transport.open_pull(llm.request, deadline=llm.deadline) as response:
                         state.request_id = request_id(response.headers, secret)
                         media = field_header(response.headers, "content-type", secret)
                         if (
@@ -116,7 +141,9 @@ async def _events(
                                         payload=ChatDelta(content=part),
                                     )
                                     sequence += 1
-                        frames.finish()
+                        final_frame = frames.finish()
+                        if final_frame is not None:
+                            decoder.accept(final_frame)
                         candidate, tail = decoder.finish()
                         check_response_secrets(candidate, (secret,))
                 except YorungeError as error:
