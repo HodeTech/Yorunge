@@ -79,6 +79,7 @@ if TYPE_CHECKING:
         UploadSummary,
     )
     from yorunge.domain.upload_resume_report import DatasetUploadResumeReport
+    from yorunge.domain.vision import VisionResult
 
 
 class Request(Model):
@@ -1875,6 +1876,42 @@ def rerank(
             body,
             decode,
             input_values=(query, *batch, str(result_out) if result_out is not None else None),
+        ),
+        result_out,
+    )
+
+
+def predict(
+    model: str,
+    version_tag: str,
+    image_file: Path,
+    *,
+    task: Literal["detect"],
+    allow_unpriced: bool = False,
+    result_out: Path | None = None,
+    config: Path | None = None,
+    profile: str | None = None,
+) -> Result[VisionResult]:
+    """Find the exact Platform version and send a single approved object detection request."""
+    from yorunge.adapters.inference_files import publish_result, read_file
+    from yorunge.adapters.vision_http import run_predict
+    from yorunge.application.vision import image
+    from yorunge.domain.catalog import require_address
+    from yorunge.domain.catalog import version_tag as checked_tag
+    from yorunge.domain.inference import require_approval
+    from yorunge.domain.vision import IMAGE_BYTES, VisionResult
+
+    require_approval(allow_unpriced)
+    if type(task) is not str or task != "detect" or type(model) is not str or model.count("/") != 1:
+        raise YorungeError("invalid_request")
+    owner, _, slug = model.partition("/")
+    owner, slug = require_address(owner, slug)
+    version_tag = checked_tag(version_tag)
+    source = image(read_file(image_file, IMAGE_BYTES))
+    return publish_result(
+        Result[VisionResult],
+        lambda: run_predict(
+            _platform_loader(config, profile), owner, slug, version_tag, source, result_out
         ),
         result_out,
     )

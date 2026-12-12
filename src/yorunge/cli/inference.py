@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from yorunge.domain.errors import YorungeError
     from yorunge.domain.inference import ChatResult, EmbeddingResult, RerankResult
     from yorunge.domain.models import Model, Result
+    from yorunge.domain.vision import VisionResult
 
 SINGLETONS = {
     "--config",
@@ -31,6 +32,10 @@ SINGLETONS = {
     "--stream",
     "--input-file",
     "--top-n",
+    "--model",
+    "--version-tag",
+    "--image",
+    "--task",
 }
 
 
@@ -40,21 +45,22 @@ def configure(parser: Parser) -> None:
     common(parser, context=False)
     actions = parser.add_subparsers(dest="action", required=True)
 
-    def add(name: str, help: str, task: str) -> Parser:
+    def add(name: str, help: str, task: str | None) -> Parser:
         sub = actions.add_parser(name, help=help)
         common(sub, context=False)
         sub.add_argument("--config", type=Path, default=SUPPRESS, help="TOML profil dosyası")
         sub.add_argument("--profile", default=SUPPRESS, help="Profil adı")
-        sub.add_argument(
-            "--model-id", required=True, help="EVREN LLM kataloğundaki tam model kimliği"
-        )
+        if task is not None:
+            sub.add_argument(
+                "--model-id", required=True, help="EVREN LLM kataloğundaki tam model kimliği"
+            )
+            sub.epilog = f"Model bul: yorunge models list --service evren-llm --task {task}"
         sub.add_argument("--result-out", type=Path, help="Yeni bir dosyaya doğrulanmış JSON yaz")
         sub.add_argument(
             "--allow-unpriced",
             action="store_true",
             help="Kesin ücret tavanı bilinmeyen tek isteğe izin ver",
         )
-        sub.epilog = f"Model bul: yorunge models list --service evren-llm --task {task}"
         return sub
 
     chat = add("chat", "Ücret doğurabilen tek EVREN LLM metin isteği", "chat")
@@ -69,6 +75,17 @@ def configure(parser: Parser) -> None:
         "--input-file", type=Path, required=True, help="query ve documents içeren JSON veya -"
     )
     rerank.add_argument("--top-n", type=int, required=True, help="Dönecek belge sayısı")
+
+    predict = add("predict", "Seçili Platform sürümüyle tek görselde nesne tespiti", None)
+    predict.add_argument("--model", required=True, help="Katalogda görünen OWNER/SLUG")
+    predict.add_argument("--version-tag", required=True, help="Tam sürüm etiketi")
+    predict.add_argument("--image", type=Path, required=True, help="Yerel JPEG veya PNG")
+    predict.add_argument(
+        "--task", choices=("detect",), required=True, help="EVREN’de doğruladığınız model görevi"
+    )
+    predict.epilog = (
+        "Sürüm bul: yorunge models show --service evren-platform --model OWNER/SLUG --versions"
+    )
 
 
 def _preflight(args: Namespace) -> None:
@@ -113,9 +130,10 @@ def prompt_text(args: Namespace) -> str:
 
 def dispatch(
     args: Namespace,
-) -> Result[ChatResult] | Result[EmbeddingResult] | Result[RerankResult]:
+) -> Result[ChatResult] | Result[EmbeddingResult] | Result[RerankResult] | Result[VisionResult]:
     from yorunge import api
     from yorunge.application.response_json import parse_json
+    from yorunge.cli import reject_context
     from yorunge.domain.errors import YorungeError
     from yorunge.domain.inference import INPUT_LIMIT, RERANK_DOCUMENT_LIMIT, require_top_n
 
@@ -128,6 +146,9 @@ def dispatch(
     if args.action == "chat":
         return api.chat(args.model_id, prompt_text(args), max_tokens=args.max_tokens, **options)
 
+    if args.action == "predict":
+        reject_context(args, ("project",))
+        return api.predict(args.model, args.version_tag, args.image, task=args.task, **options)
     _preflight(args)
     if args.action == "rerank":
         require_top_n(args.top_n, RERANK_DOCUMENT_LIMIT)
@@ -159,6 +180,7 @@ def text(data: Model, args: Namespace, *, content: bool = True) -> str:
         RerankResult,
         visible_text,
     )
+    from yorunge.domain.vision import VisionResult
 
     assert isinstance(data, InferenceMetadata)
     usage = data.usage
@@ -182,6 +204,18 @@ def text(data: Model, args: Namespace, *, content: bool = True) -> str:
         result.append(f"{data.documents_scored} belge puanlandı · {len(data.results)} sonuç")
         if args.result_out is None:
             result.extend(f"Belge {row.index} · skor {row.score}" for row in data.results)
+    elif isinstance(data, VisionResult):
+        result.append(f"Sürüm {data.version_tag} · {data.version_id}")
+        result.append(
+            f"Görsel {data.image_width} × {data.image_height} · {len(data.detections)} tespit"
+        )
+        if args.result_out is None:
+            result.extend(
+                f"{row.class_name} · güven {row.confidence:.1%} · bbox {row.bbox}"
+                for row in data.detections[:20]
+            )
+            if len(data.detections) > 20:
+                result.append("İlk 20 tespit gösterildi. Tümü için --output json kullanın.")
     if args.result_out is not None:
         result.append(f"Sonuç dosyası {visible_text(str(args.result_out))}")
     return "\n".join(result)

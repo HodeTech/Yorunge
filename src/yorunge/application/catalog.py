@@ -296,6 +296,26 @@ def platform_model(data: bytes, secret: SecretValue) -> catalog.PlatformModel:
     return model
 
 
+def detection_task(item: dict[str, object]) -> bool:
+    value = item.get("task")
+    if value is None:
+        return False
+    if type(value) is not str or not value:
+        raise YorungeError("invalid_response")
+    if value != "detect":
+        raise YorungeError("model_task_mismatch")
+    return True
+
+
+def detection_model(data: bytes, secret: SecretValue) -> tuple[catalog.PlatformModel, bool]:
+    item = _object(read(data, secret))
+    model = _platform_model(item)
+    _guard(model, secret)
+    if model.modality is None or model.modality.casefold() not in ("vision", "image"):
+        raise YorungeError("model_task_mismatch")
+    return model, detection_task(item)
+
+
 def _platform_version(raw: object) -> catalog.PlatformVersion:
     item = _object(raw)
     data = _shown(_project(item, _PLATFORM_VERSION, _PLATFORM_VERSION_REQUIRED), _SHOWN_VERSION)
@@ -304,9 +324,9 @@ def _platform_version(raw: object) -> catalog.PlatformVersion:
     return _validate(catalog.PlatformVersion, data)
 
 
-def platform_versions(
+def _read_platform_versions(
     data: bytes, secret: SecretValue, versions_count: object
-) -> catalog.VersionListing:
+) -> tuple[catalog.VersionListing, list[object]]:
     items = _array(read(data, secret), catalog.MAX_VERSION_ROWS)
     listed = [_platform_version(item).model_dump() for item in items]
     result = _validate(
@@ -317,7 +337,27 @@ def platform_versions(
         },
     )
     _guard(result, secret)
-    return result
+    return result, items
+
+
+def platform_versions(
+    data: bytes, secret: SecretValue, versions_count: object
+) -> catalog.VersionListing:
+    return _read_platform_versions(data, secret, versions_count)[0]
+
+
+def select_platform_version(
+    data: bytes, secret: SecretValue, versions_count: object, tag: str, *, detect: bool
+) -> tuple[catalog.PlatformVersion, bool]:
+    listing, rows = _read_platform_versions(data, secret, versions_count)
+    catalog.checked_versions(versions_count, len(listing.versions))
+    selected = catalog.resolve_version(listing.versions, tag)
+    if not detect:
+        return selected, False
+    matching = [_object(row) for row in rows if _object(row).get("id") == selected.version_id]
+    if len(matching) != 1:
+        raise YorungeError("invalid_response")
+    return selected, detection_task(matching[0])
 
 
 def platform_datasets(

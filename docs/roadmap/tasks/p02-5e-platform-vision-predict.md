@@ -1,7 +1,7 @@
 ---
 id: P02-5e
 phase: P02
-status: draft
+status: in_review
 size: M
 depends_on: [P02-5a, P02-4a, P02-4f]
 capabilities: [C07, C13]
@@ -36,4 +36,4 @@ Multipart wire contract, gerçek TLS ve süreç testi, no-clobber çıktı, limi
 
 ## Teslim kaydı
 
-Uygulama ve kabul kaydı henüz oluşmadı.
+Uygulama bu dalda. Bağımsız inceleme turları açık.

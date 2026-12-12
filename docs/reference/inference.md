@@ -71,3 +71,17 @@ yorunge inference rerank --model-id MODEL_ID --input-file documents.json --top-n
 Python karşılığı `api.rerank(model_id, query, documents, top_n=1, allow_unpriced=True)`. 1–64 belge kabul edilir. `top_n`, 1 ile gönderilen belge adedi arasındadır. Her belgenin skoru bütünüyle doğrulanır ve yerelde azalan skora göre sıralanır. Sağlayıcının sayısal hassasiyeti sıralamaya kadar korunur. Gerçekten eşit skorda düşük 0 tabanlı girdi indeksi önce gelir. Dönen skor JSON kayan nokta sayısıdır. `documents_scored` işlenen belge adedi, `results` ilk N adet `{index, score}` kaydıdır. Sonuç sağlayıcıdan yansıyan belge metnini içermez.
 
 İki komut da aday başına ayrı çağrı açmadan, taze model görevi doğrulamasından sonra en çok bir POST gönderir. Girdi ve kodlanan JSON gövdesi 64 KiB, cevap ve çıktı 1 MiB, ortak ağ süresi 30 s ile sınırlıdır. Kullanım veya sağlayıcı request kimliği verilmezse bilinmiyor kalır. Dosya ve ücret onayı [metin çağrısıyla](#metin) aynıdır.
+
+## Platform’da nesne tespiti
+
+`yorunge models show --service evren-platform --model OWNER/SLUG --versions` ile sürüm etiketini bulun. EVREN’de nesne tespiti yaptığını doğruladığınız sürümü seçin. Seçili profilde `platform_key_env` ve `model_inference_key_env` ayrı anahtarlara bağlı olmalıdır. [Profil sözleşmesi](configuration.md).
+
+```sh
+yorunge inference predict --model OWNER/SLUG --version-tag TAG --task detect --image scene.png --allow-unpriced --output json
+```
+
+Python karşılığı `api.predict(model, version_tag, image_file, task="detect", allow_unpriced=True)`. Seçim aynı katalog kurallarını kullanır. Model ve sürüm listesi iki salt okunur GET ile çözülür, katalogdaki görev bilgisi seçimle çelişirse POST yapılmaz. No-clobber, ücret onayı, 30 s ağ süresi, 1 MiB JSON çıktı tavanı ve hata sözleşmesi [metin çağrısıyla](#metin) aynıdır.
+
+Tek yerel normal JPEG veya PNG dosyası en çok 896 KiB ve 4.096 × 4.096 pikseldir. JPEG/PNG kapsayıcısı ve boyut başlığı ağdan önce doğrulanır. Piksel içeriğini uzak hizmet çözer. Çok kareli PNG ve başka formatlar kapsam dışıdır. İstemci multipart gövdesi en çok 1 MiB, güven eşiği 0,25, IoU eşiği 0,45 ve model giriş boyutu 640’tır. Uzak isteğe özgün dosya adı taşınmaz.
+
+Sonuç seçilen model ve sürüm, yerel görsel boyutları, varsa sağlayıcının boyut ve süre alanları ile en çok 1.000 tespit taşır. Her tespitte sınıf adı, güven ve `xyxy` kutusu bulunur. Sağlayıcının koordinat birimi doğrulanmadığı için `coordinate_unit` null kalır. Sıfır tespit, katalog veya sonuç nesne tespiti görevini açıkça doğruladığında geçerli sonuçtur. Modelin o anda görünmesi çalıştırma izni veya tarifeyi doğrulamaz.

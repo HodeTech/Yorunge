@@ -55,12 +55,14 @@ if TYPE_CHECKING:
         UploadSummary,
     )
     from yorunge.domain.upload_resume_report import DatasetUploadResumeReport
+    from yorunge.domain.vision import VisionResult
 
     CliResult: TypeAlias = (
         Result[Plan]
         | Result[ChatResult]
         | Result[EmbeddingResult]
         | Result[RerankResult]
+        | Result[VisionResult]
         | Result[Context]
         | Result[CapabilityView]
         | Result[CredentialCheck]
@@ -851,7 +853,18 @@ def _error_hints(
     if args.command == "inference":
         from yorunge.cli.inference import request_id_hint
 
+        if args.action == "predict":
+            credential_hint = (
+                "Seçili profilde platform_key_env ve model_inference_key_env alanlarına "
+                "ayrı anahtar referansları verin."
+            )
+        else:
+            credential_hint = (
+                "Seçili profilde llm_key_env ve ilgili ortam değişkenini kontrol edin."
+            )
         return {
+            "credential_unavailable": credential_hint,
+            "invalid_credential": credential_hint,
             "approval_required": "Tek istek için --allow-unpriced seçeneğini açıkça verin.",
             "inference_uncertain": request_id_hint,
             "inference_cancelled": request_id_hint,
