@@ -1,7 +1,7 @@
 ---
 id: P02-5d
 phase: P02
-status: draft
+status: in_review
 size: S
 depends_on: [P02-5a, P02-4a]
 capabilities: [C06, C13]
@@ -36,4 +36,4 @@ Embedding ile aynı adımda katı cevap ve parametre testleri, gerçek TLS loopb
 
 ## Teslim kaydı
 
-Uygulama ve kabul kaydı henüz oluşmadı.
+Uygulama bu dalda. Bağımsız inceleme turları açık.

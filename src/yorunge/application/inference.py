@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Sequence
 from typing import TypeVar, cast
 
@@ -17,9 +18,12 @@ from yorunge.application.response_json import (
 from yorunge.domain.credentials import SecretValue
 from yorunge.domain.errors import YorungeError
 from yorunge.domain.inference import (
+    EMBED_DIMENSION_LIMIT,
     INPUT_LIMIT,
     TEXT_LIMIT,
     ChatResult,
+    EmbeddingResult,
+    RerankResult,
     Usage,
     require_max_tokens,
     utf8_text,
@@ -144,6 +148,107 @@ def chat_result(
             "usage": usage(item.get("usage")),
             "content": content,
             "finish_reason": choice.get("finish_reason"),
+        },
+    )
+    check_response_secrets(result, (secret,))
+    return result
+
+
+def _indexed_rows(value: object, count: int) -> list[dict[str, object]]:
+    if type(value) is not list or len(value) != count:
+        raise YorungeError("invalid_response")
+    by_index: dict[int, dict[str, object]] = {}
+    for raw in value:
+        record = object_value(raw)
+        index = record.get("index")
+        if type(index) is not int or not 0 <= index < count or index in by_index:
+            raise YorungeError("invalid_response")
+        by_index[index] = record
+    return [by_index[index] for index in range(count)]
+
+
+def _number(value: object) -> float:
+    if type(value) is not int and type(value) is not float:
+        raise YorungeError("invalid_response")
+    try:
+        parsed = float(value)
+    except OverflowError:
+        raise YorungeError("invalid_response") from None
+    if not math.isfinite(parsed):
+        raise YorungeError("invalid_response")
+    return parsed
+
+
+def _result_metadata(
+    item: dict[str, object],
+    headers: Sequence[tuple[str, str]],
+    secret: SecretValue,
+    model_id: str,
+    profile: str,
+    *,
+    require_model: bool = False,
+) -> dict[str, object]:
+    if ((require_model or "model" in item) and item.get("model") != model_id) or field_header(
+        headers, "x-evren-routed-model", secret
+    ) not in (None, model_id):
+        raise YorungeError("invalid_response")
+    return {
+        "model_id": model_id,
+        "profile": profile,
+        "request_id": field_header(headers, "x-request-id", secret),
+        "usage": usage(item.get("usage")),
+    }
+
+
+def embedding_result(
+    data: bytes,
+    headers: Sequence[tuple[str, str]],
+    secret: SecretValue,
+    model_id: str,
+    profile: str,
+    *,
+    count: int,
+) -> EmbeddingResult:
+    item = payload(data, secret)
+    meta = _result_metadata(item, headers, secret, model_id, profile, require_model=True)
+    vectors = []
+    dimension = None
+    for index, row in enumerate(_indexed_rows(item.get("data"), count)):
+        values = row.get("embedding")
+        if type(values) is not list or not 1 <= len(values) <= EMBED_DIMENSION_LIMIT:
+            raise YorungeError("invalid_response")
+        if dimension is not None and len(values) != dimension:
+            raise YorungeError("invalid_response")
+        dimension = len(values)
+        vectors.append({"index": index, "values": tuple(_number(value) for value in values)})
+    result = model(EmbeddingResult, {**meta, "dimension": dimension, "vectors": tuple(vectors)})
+    check_response_secrets(result, (secret,))
+    return result
+
+
+def rerank_result(
+    data: bytes,
+    headers: Sequence[tuple[str, str]],
+    secret: SecretValue,
+    model_id: str,
+    profile: str,
+    *,
+    count: int,
+    top_n: int,
+) -> RerankResult:
+    item = payload(data, secret)
+    meta = _result_metadata(item, headers, secret, model_id, profile)
+    scores = [
+        (index, _number(row.get("relevance_score")))
+        for index, row in enumerate(_indexed_rows(item.get("results"), count))
+    ]
+    scores.sort(key=lambda pair: (-pair[1], pair[0]))
+    result = model(
+        RerankResult,
+        {
+            **meta,
+            "documents_scored": count,
+            "results": tuple({"index": index, "score": score} for index, score in scores[:top_n]),
         },
     )
     check_response_secrets(result, (secret,))

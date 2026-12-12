@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import os
 import stat
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
+from typing import TypeVar
 
 from yorunge.adapters.artifact_publisher import ArtifactCodes, ArtifactPublisher, PublicationState
 from yorunge.adapters.input_files import (
@@ -18,7 +19,12 @@ from yorunge.adapters.input_files import (
     signature,
 )
 from yorunge.adapters.target_directory import open_target_directory
-from yorunge.domain.errors import YorungeError
+from yorunge.domain.errors import InferenceFailure, YorungeError
+from yorunge.domain.inference import InferenceMetadata
+from yorunge.domain.models import Result
+from yorunge.domain.wire_limits import JSON_LIMIT
+
+D = TypeVar("D", bound=InferenceMetadata)
 
 _RESULT_CODES = ArtifactCodes(
     failed="inference_output_failed",
@@ -86,3 +92,30 @@ def result_writer(target: Path | None) -> Iterator[ArtifactPublisher | None]:
             yield writer
     except BaseException as error:
         state.reraise(error)
+
+
+def publish_result(
+    result_type: type[Result[D]], produce: Callable[[], D], target: Path | None
+) -> Result[D]:
+    data = None
+    try:
+        with result_writer(target) as writer:
+            data = produce()
+            result = result_type(data=data)
+            encoded = result.model_dump_json().encode("utf-8") + b"\n"
+            if len(encoded) > JSON_LIMIT:
+                raise YorungeError("inference_output_failed")
+            if writer is not None:
+                writer.publish_bytes(encoded)
+    except YorungeError as error:
+        if data is None:
+            raise
+        code = (
+            "inference_output_conflict" if error.code == "inference_output_exists" else error.code
+        )
+        raise InferenceFailure(code, data.request_id) from None
+    except KeyboardInterrupt:
+        if data is None:
+            raise
+        raise InferenceFailure("inference_cancelled", data.request_id) from None
+    return result

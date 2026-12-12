@@ -1,7 +1,7 @@
 ---
 id: P02-5c
 phase: P02
-status: draft
+status: in_review
 size: S
 depends_on: [P02-5a, P02-4a]
 capabilities: [C06, C13]
@@ -28,7 +28,7 @@ Katalogdan embedding görevi doğrulanır. Bir vektör her girdi indeksine tam b
 
 ## Kabul
 
-Sınırda 16 × 3.072 sonlu bileşen ile doğru çıktı veya taşıma/serileştirme tavanında kontrollü ret. Kayıp, çift, taşan indeks, boş veya düzensiz boyut, bool ve NaN reddedilir. Varsa kullanılan model ve sayısal kullanım doğrulanır.
+Sınırda 12 × 4.096 sonlu bileşen ile doğru çıktı veya taşıma/serileştirme tavanında kontrollü ret. Kayıp, çift, taşan indeks, boş veya düzensiz boyut, bool ve NaN reddedilir. Varsa kullanılan model ve sayısal kullanım doğrulanır.
 
 ## Doğrulama
 
@@ -36,4 +36,4 @@ Rerank ile aynı adımda bağımsız cevap vektörleri, TLS loopback ve büyük 
 
 ## Teslim kaydı
 
-Uygulama ve kabul kaydı henüz oluşmadı.
+Uygulama bu dalda. Bağımsız inceleme turları açık.

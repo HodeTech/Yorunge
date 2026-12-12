@@ -67,7 +67,7 @@ if TYPE_CHECKING:
         ExecutionValidity,
         ForgottenExecutionPlan,
     )
-    from yorunge.domain.inference import ChatResult
+    from yorunge.domain.inference import ChatResult, EmbeddingResult, RerankResult
     from yorunge.domain.maintenance import Preview as MaintenancePreview
     from yorunge.domain.operations import JobsPage, JobView
     from yorunge.domain.platform_discovery import PlatformContextDiscovery
@@ -1744,47 +1744,27 @@ def chat(
     profile: str | None = None,
 ) -> Result[ChatResult]:
     """Send one explicitly approved text-only chat request to the selected EVREN profile."""
-    from yorunge.adapters.inference_files import result_writer
+    from yorunge.adapters.inference_files import publish_result
     from yorunge.adapters.inference_http import run_llm
     from yorunge.application.inference import chat_request, chat_result
     from yorunge.domain.catalog import segment
     from yorunge.domain.inference import ChatResult, require_approval
-    from yorunge.domain.wire_limits import JSON_LIMIT
 
     require_approval(allow_unpriced)
     model_id = segment(model_id)
     body = chat_request(model_id, prompt, max_tokens)
-    from yorunge.domain.errors import InferenceFailure
-
-    data = None
-    try:
-        with result_writer(result_out) as writer:
-            data = run_llm(
-                _platform_loader(config, profile),
-                "chat",
-                model_id,
-                body,
-                chat_result,
-                input_values=(prompt, str(result_out) if result_out is not None else None),
-            )
-            result = Result[ChatResult](data=data)
-            encoded = result.model_dump_json().encode("utf-8")
-            if len(encoded) + 1 > JSON_LIMIT:
-                raise YorungeError("inference_output_failed")
-            if writer is not None:
-                writer.publish_bytes(encoded + b"\n")
-    except YorungeError as error:
-        if data is None:
-            raise
-        code = (
-            "inference_output_conflict" if error.code == "inference_output_exists" else error.code
-        )
-        raise InferenceFailure(code, data.request_id) from None
-    except KeyboardInterrupt:
-        if data is None:
-            raise
-        raise InferenceFailure("inference_cancelled", data.request_id) from None
-    return result
+    return publish_result(
+        Result[ChatResult],
+        lambda: run_llm(
+            _platform_loader(config, profile),
+            "chat",
+            model_id,
+            body,
+            chat_result,
+            input_values=(prompt, str(result_out) if result_out is not None else None),
+        ),
+        result_out,
+    )
 
 
 def chat_stream(
@@ -1807,3 +1787,94 @@ def chat_stream(
     model_id = segment(model_id)
     body = chat_request(model_id, prompt, max_tokens, stream=True)
     return open_chat_stream(_platform_loader(config, profile), model_id, prompt, body, result_out)
+
+
+def embed(
+    model_id: str,
+    texts: list[str] | tuple[str, ...],
+    *,
+    allow_unpriced: bool = False,
+    result_out: Path | None = None,
+    config: Path | None = None,
+    profile: str | None = None,
+) -> Result[EmbeddingResult]:
+    """Return one bounded vector per input in input order."""
+    from functools import partial
+
+    from yorunge.adapters.inference_files import publish_result
+    from yorunge.adapters.inference_http import run_llm
+    from yorunge.application.inference import embedding_result, encode_request
+    from yorunge.domain.catalog import segment
+    from yorunge.domain.inference import (
+        EMBED_INPUT_LIMIT,
+        EmbeddingResult,
+        require_approval,
+        text_batch,
+    )
+
+    require_approval(allow_unpriced)
+    model_id = segment(model_id)
+    batch = text_batch(texts, EMBED_INPUT_LIMIT)
+    body = encode_request({"model": model_id, "input": batch})
+    decode = partial(embedding_result, count=len(batch))
+    return publish_result(
+        Result[EmbeddingResult],
+        lambda: run_llm(
+            _platform_loader(config, profile),
+            "embedding",
+            model_id,
+            body,
+            decode,
+            input_values=(*batch, str(result_out) if result_out is not None else None),
+        ),
+        result_out,
+    )
+
+
+def rerank(
+    model_id: str,
+    query: str,
+    documents: list[str] | tuple[str, ...],
+    *,
+    top_n: int,
+    allow_unpriced: bool = False,
+    result_out: Path | None = None,
+    config: Path | None = None,
+    profile: str | None = None,
+) -> Result[RerankResult]:
+    """Score a bounded batch and rank its original indices, keeping the first top_n."""
+    from functools import partial
+
+    from yorunge.adapters.inference_files import publish_result
+    from yorunge.adapters.inference_http import run_llm
+    from yorunge.application.inference import encode_request, rerank_result
+    from yorunge.domain.catalog import segment
+    from yorunge.domain.inference import (
+        INPUT_LIMIT,
+        RERANK_DOCUMENT_LIMIT,
+        RerankResult,
+        require_approval,
+        require_top_n,
+        text_batch,
+        utf8_text,
+    )
+
+    require_approval(allow_unpriced)
+    model_id = segment(model_id)
+    query = utf8_text(query, INPUT_LIMIT)
+    batch = text_batch(documents, RERANK_DOCUMENT_LIMIT)
+    require_top_n(top_n, len(batch))
+    body = encode_request({"model": model_id, "query": query, "documents": batch})
+    decode = partial(rerank_result, count=len(batch), top_n=top_n)
+    return publish_result(
+        Result[RerankResult],
+        lambda: run_llm(
+            _platform_loader(config, profile),
+            "rerank",
+            model_id,
+            body,
+            decode,
+            input_values=(query, *batch, str(result_out) if result_out is not None else None),
+        ),
+        result_out,
+    )

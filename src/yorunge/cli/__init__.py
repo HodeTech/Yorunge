@@ -41,7 +41,7 @@ if TYPE_CHECKING:
         ExecutionValidity,
         ForgottenExecutionPlan,
     )
-    from yorunge.domain.inference import ChatResult
+    from yorunge.domain.inference import ChatResult, EmbeddingResult, RerankResult
     from yorunge.domain.maintenance import Preview as MaintenancePreview
     from yorunge.domain.maintenance import Snapshot as IdentitySnapshot
     from yorunge.domain.models import CapabilityView, Context, Model, Plan, Result, ServiceId
@@ -59,6 +59,8 @@ if TYPE_CHECKING:
     CliResult: TypeAlias = (
         Result[Plan]
         | Result[ChatResult]
+        | Result[EmbeddingResult]
+        | Result[RerankResult]
         | Result[Context]
         | Result[CapabilityView]
         | Result[CredentialCheck]
@@ -809,7 +811,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     renderer = _command_renderer(args)
     try:
-        if args.command == "inference" and args.stream:
+        if args.command == "inference" and getattr(args, "stream", False):
             from yorunge.cli.inference import stream
 
             return stream(args, renderer)
@@ -831,7 +833,7 @@ def _command_renderer(args: argparse.Namespace) -> OutputRenderer:
     return OutputRenderer(
         vars(args).get("output", "text"),
         upload_guidance=upload_guidance,
-        inference_stream=args.command == "inference" and args.stream,
+        inference_stream=args.command == "inference" and getattr(args, "stream", False),
         error_hints=hints,
         requested_operation_id=requested if isinstance(requested, str) else None,
     )

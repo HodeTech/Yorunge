@@ -85,12 +85,12 @@ llm_key_env = "TEST_NATIVE_INFERENCE_KEY"
     return path
 
 
-def rig(certificates, monkeypatch, response, *, task="chat"):
+def rig(certificates, monkeypatch, response, *, task="chat", endpoint=POST_PATH):
     server = TlsServer(
         certificates,
         {
             MODEL_PATH: reply({"id": MODEL, "task": task, "created": 1}),
-            POST_PATH: response,
+            endpoint: response,
         },
     )
     monkeypatch.setattr(
@@ -886,3 +886,200 @@ def test_stream_process_first_sigint_interrupts_an_unread_full_pipe(
             process.stdout.close()
             process.stderr.close()
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_embedding_vectors_restore_input_order_and_publish(
+    certificates, monkeypatch, profile, tmp_path, capsys
+):
+    query = tmp_path / "texts.json"
+    query.write_text('["birinci","ikinci"]', encoding="utf-8")
+    target = tmp_path / "vectors.json"
+    response = reply(
+        {
+            "model": MODEL,
+            "data": [
+                {"index": 1, "embedding": [0.4, 0]},
+                {"index": 0, "embedding": [0.1, -0.2]},
+            ],
+            "usage": {"prompt_tokens": 4, "total_tokens": 4},
+        },
+        request_id="vector-request",
+    )
+    with rig(
+        certificates, monkeypatch, response, task="embedding", endpoint="/v1/embeddings"
+    ) as server:
+        assert (
+            main(
+                [
+                    "inference",
+                    "embed",
+                    "--model-id",
+                    MODEL,
+                    "--input-file",
+                    str(query),
+                    "--config",
+                    str(profile),
+                    "--allow-unpriced",
+                    "--result-out",
+                    str(target),
+                    "--output",
+                    "json",
+                ]
+            )
+            == 0
+        )
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert captured.out.encode() == target.read_bytes()
+    result = json.loads(captured.out)["data"]
+    assert result["dimension"] == 2
+    assert result["vectors"] == [
+        {"index": 0, "values": [0.1, -0.2]},
+        {"index": 1, "values": [0.4, 0.0]},
+    ]
+    assert result["usage"]["completion_tokens"] is None
+    assert [(row.method, row.path) for row in server.requests] == [
+        ("GET", MODEL_PATH),
+        ("POST", "/v1/embeddings"),
+    ]
+    assert json.loads(server.requests[-1].body) == {"model": MODEL, "input": ["birinci", "ikinci"]}
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [{"index": 0, "embedding": [1]}],
+        [{"index": 0, "embedding": [1]}, {"index": 0, "embedding": [2]}],
+        [{"index": False, "embedding": [1]}, {"index": 1, "embedding": [2]}],
+        [{"index": 0, "embedding": [1]}, {"index": 2, "embedding": [2]}],
+        [{"index": 0, "embedding": [1]}, {"index": 1, "embedding": [1, 2]}],
+        [{"index": 0, "embedding": [1]}, {"index": 1, "embedding": [False]}],
+        [{"index": 0, "embedding": [1]}, {"index": 1, "embedding": [float("nan")]}],
+    ],
+)
+def test_bad_embedding_rows_are_uncertain_without_second_post(
+    certificates, monkeypatch, profile, rows
+):
+    response = reply({"model": MODEL, "data": rows}, request_id="bad-vector")
+    with rig(
+        certificates, monkeypatch, response, task="embedding", endpoint="/v1/embeddings"
+    ) as server:
+        with pytest.raises(YorungeError) as error:
+            api.embed(MODEL, ["first", "second"], allow_unpriced=True, config=profile)
+    assert error.value.code == "inference_uncertain"
+    assert len(server.requests) == 2
+
+
+def test_qwen_embedding_width_fits_bounded_json_result(certificates, monkeypatch, profile):
+    count, width = 12, 4096
+    response = reply(
+        {
+            "model": MODEL,
+            "data": [{"index": index, "embedding": [0.5] * width} for index in range(count)],
+        }
+    )
+    with rig(certificates, monkeypatch, response, task="embedding", endpoint="/v1/embeddings"):
+        data = api.embed(
+            MODEL, [f"item {i}" for i in range(count)], allow_unpriced=True, config=profile
+        ).data
+    assert len(data.vectors) == count and data.dimension == width
+    assert data.vectors[-1].index == count - 1
+    assert data.vectors[-1].values == (0.5,) * width
+
+
+@pytest.mark.parametrize("top_n", [1, 2, 3])
+def test_rerank_scores_all_documents_then_keeps_requested_prefix(
+    certificates, monkeypatch, profile, top_n
+):
+    response = reply(
+        {
+            "results": [
+                {"index": 2, "relevance_score": 0.2},
+                {"index": 1, "relevance_score": 0.7},
+                {"index": 0, "relevance_score": 0.7},
+            ],
+        }
+    )
+    with rig(certificates, monkeypatch, response, task="rerank", endpoint="/v1/rerank") as server:
+        data = api.rerank(
+            MODEL, "q", ("a", "b", "c"), top_n=top_n, allow_unpriced=True, config=profile
+        ).data
+    assert data.documents_scored == 3
+    assert [(row.index, row.score) for row in data.results] == [(0, 0.7), (1, 0.7), (2, 0.2)][
+        :top_n
+    ]
+    assert data.usage is None
+    assert json.loads(server.requests[-1].body) == {
+        "model": MODEL,
+        "query": "q",
+        "documents": ["a", "b", "c"],
+    }
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [{"index": 1, "relevance_score": 0.5}],
+        [{"index": 0, "relevance_score": 0.5}, {"index": 0, "relevance_score": 0.4}],
+        [{"index": 0, "relevance_score": 0.5}, {"index": 1, "relevance_score": float("inf")}],
+    ],
+)
+def test_rerank_rejects_incomplete_or_invalid_scores(certificates, monkeypatch, profile, rows):
+    with rig(
+        certificates, monkeypatch, reply({"results": rows}), task="rerank", endpoint="/v1/rerank"
+    ):
+        with pytest.raises(YorungeError) as error:
+            api.rerank(
+                MODEL, "q", ["first", "second"], top_n=1, allow_unpriced=True, config=profile
+            )
+    assert error.value.code == "inference_uncertain"
+
+
+def test_rerank_cli_shows_original_index_without_echoing_documents(
+    certificates, monkeypatch, profile, tmp_path, capsys
+):
+    source = tmp_path / "query.json"
+    source.write_text('{"query":"q","documents":["hidden phrase","text two"]}', encoding="utf-8")
+    response = reply(
+        {
+            "model": MODEL,
+            "results": [{"index": 0, "relevance_score": 0}, {"index": 1, "relevance_score": 1}],
+        }
+    )
+    with rig(certificates, monkeypatch, response, task="rerank", endpoint="/v1/rerank") as server:
+        assert (
+            main(
+                [
+                    "inference",
+                    "rerank",
+                    "--model-id",
+                    MODEL,
+                    "--input-file",
+                    str(source),
+                    "--top-n",
+                    "1",
+                    "--config",
+                    str(profile),
+                    "--allow-unpriced",
+                ]
+            )
+            == 0
+        )
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert "Belge 1 · skor 1.0" in captured.out
+    assert "hidden phrase" not in captured.out
+    assert [item.path for item in server.requests] == [MODEL_PATH, "/v1/rerank"]
+
+
+def test_batch_limits_and_cost_gate_are_checked_before_catalog(certificates, monkeypatch, profile):
+    with rig(certificates, monkeypatch, reply(completion())) as server:
+        with pytest.raises(YorungeError) as embed_cost:
+            api.embed(MODEL, ["valid"], config=profile)
+        with pytest.raises(YorungeError) as embed_count:
+            api.embed(MODEL, ["item"] * 13, allow_unpriced=True, config=profile)
+        with pytest.raises(YorungeError) as rerank_top:
+            api.rerank(MODEL, "q", ["item"], top_n=2, allow_unpriced=True, config=profile)
+    assert embed_cost.value.code == "approval_required"
+    assert embed_count.value.code == rerank_top.value.code == "invalid_request"
+    assert not server.requests

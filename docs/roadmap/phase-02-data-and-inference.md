@@ -106,8 +106,8 @@ Aşağıdaki alt ID’ler kapsam/bağımlılık sınırıdır; henüz hazır uyg
 | P02-4f | Katalogdan seçilen sürümün `models download --model/--version-tag` ile indirmeye bağlanması | P02-4e, P02-3n; [kart](tasks/p02-4f-selected-download-binding.md) | `verified` |
 | P02-5a | Tek nonstream metin görevi ve typed yanıt/kullanım sonucu | P02-4a LLM alt kabulü; [kart](tasks/p02-5a-native-chat.md) | `verified` |
 | P02-5b | Sağlayıcı SSE’sini doğrulanmış StreamEvent/terminal sonucuna dönüştürme | P02-5a; [kart](tasks/p02-5b-native-chat-stream.md) | `verified` |
-| P02-5c | Sıra/boyut/sonluluğu doğrulanmış embedding sonucu | P02-4a LLM alt kabulü, P02-5a ortak gönderim; [kart](tasks/p02-5c-native-embeddings.md) | `draft` |
-| P02-5d | İndeks/skor/top-n eşlemesi doğrulanmış rerank sonucu | P02-4a LLM alt kabulü, P02-5a ortak gönderim; [kart](tasks/p02-5d-native-rerank.md) | `draft` |
+| P02-5c | Sıra/boyut/sonluluğu doğrulanmış embedding sonucu | P02-4a LLM alt kabulü, P02-5a ortak gönderim; [kart](tasks/p02-5c-native-embeddings.md) | `in_review` |
+| P02-5d | İndeks/skor/top-n eşlemesi doğrulanmış rerank sonucu | P02-4a LLM alt kabulü, P02-5a ortak gönderim; [kart](tasks/p02-5d-native-rerank.md) | `in_review` |
 | P02-5e | Tek keşfedilmiş görsel modelde bounded predict ve typed sonuç | P02-4a, P02-4f ve P02-5a ortak gönderim; [kart](tasks/p02-5e-platform-vision-predict.md) | `draft` |
 | P02-6a | Kamu GPU/kuyruk/rezervasyon metadata görünümü | P02-0a; hesap endpoint’i varsa ilgili P02-0b kabulü | `draft` |
 | P02-6b | Hizmete bağlı hesap kotası/kredi/ledger okuması | P02-0a, ilgili P02-0b kabulü | `draft` |

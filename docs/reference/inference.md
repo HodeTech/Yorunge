@@ -49,3 +49,25 @@ async def read_model() -> None:
 P02-5b StreamEvent v2 kapalı anahtarları `schema_version=2`, `stream_id`, `sequence`, `operation_id=null`, `event` ve `payload` alanlarıdır. Yerel akış kimliği UUIDv4’tür. Sıra 1’den başlayıp kesintisiz ilerler. `delta` yükü yalnız `content`, `result` yükü aynı tipli `Result[ChatResult]` v1’dir. `error` güvenli hata zarfı ve `details.request_id` alanını taşır. Çıktı başlamadan önce oluşan hata stderr’deki tek hata zarfıdır. Başlamış NDJSON akışı başarısız olursa aynı akışta bir terminal hata bulunur. Diğer komutların [v1 akış sözleşmesi](stream-results.md) aynıdır.
 
 EVREN `text/event-stream` yanıtında terminal için bitiş nedeni, `[DONE]` ve temiz HTTP mesaj sonu birlikte gerekir. Kesik mesaj, eksik terminal, terminalden sonraki payload ve model uyuşmazlığı hata verir. Toplam upstream gövde 2 MiB, tek frame 64 KiB, frame sayısı 8.192, görünen metin 128 KiB ve ağ süresi 30 s ile sınırlıdır. Kullanım paketi sağlayıcıdan istenir ve geldiğinde doğrulanır. Python akışını açan task okur ve kapatır. Tüketici kendi işini yaparken uzak çağrı süresi geçebilir. Sonraki okuma kalan süreyi denetler, çağıranın aradaki işine yapay bir task iptali göndermez. Erken Python context çıkışı kaynakları yerelde kapatır. İptal ve kapalı stdout yeni gönderim, provider stop veya iade başlatmaz.
+
+## Embedding
+
+`texts.json` UTF-8 JSON metin dizisidir. Örneğin `["birinci metin", "ikinci metin"]`. `--input-file -` stdin okur. Modeli `yorunge models list --service evren-llm --task embedding` ile bulun.
+
+```sh
+yorunge inference embed --model-id MODEL_ID --input-file texts.json --allow-unpriced --output json
+```
+
+Python karşılığı `api.embed(model_id, texts, allow_unpriced=True)`. Yanıtın `vectors` dizisi girdi sırasındadır. Her öğede 0 tabanlı `index` ve `values`, sonuçta ortak `dimension` vardır. En çok 12 metin ve vektör başına 4.096 bileşen kabul edilir. Sayılar sonlu, boyutlar eşit ve her girdi indeksi tekil olmalıdır. Eksik, yinelenen veya aralık dışı indeks reddedilir. Metin kipi vektör adedi/boyutunu gösterir. Vektörleri almak için JSON/NDJSON veya `--result-out` kullanın.
+
+## Rerank
+
+`documents.json` UTF-8 JSON nesnesidir. Örneğin `{"query":"ağaç", "documents":["meşe", "kum"]}`. Modeli `yorunge models list --service evren-llm --task rerank` ile bulun.
+
+```sh
+yorunge inference rerank --model-id MODEL_ID --input-file documents.json --top-n 1 --allow-unpriced
+```
+
+Python karşılığı `api.rerank(model_id, query, documents, top_n=1, allow_unpriced=True)`. 1–64 belge kabul edilir. `top_n`, 1 ile gönderilen belge adedi arasındadır. Her belgenin skoru bütünüyle doğrulanır ve yerelde azalan skora göre sıralanır. Eşit skorda düşük 0 tabanlı girdi indeksi önce gelir. `documents_scored` işlenen belge adedi, `results` ilk N adet `{index, score}` kaydıdır. Sonuç sağlayıcıdan yansıyan belge metnini içermez.
+
+İki komut da aday başına ayrı çağrı açmadan, taze model görevi doğrulamasından sonra en çok bir POST gönderir. Girdi ve kodlanan JSON gövdesi 64 KiB, cevap ve çıktı 1 MiB, ortak ağ süresi 30 s ile sınırlıdır. Kullanım veya sağlayıcı request kimliği verilmezse bilinmiyor kalır. Dosya ve ücret onayı [metin çağrısıyla](#metin) aynıdır.
