@@ -1,7 +1,7 @@
 ---
 id: P02-5d
 phase: P02
-status: in_review
+status: verified
 size: S
 depends_on: [P02-5a, P02-4a]
 capabilities: [C06, C13]
@@ -36,4 +36,6 @@ Embedding ile aynı adımda katı cevap ve parametre testleri, gerçek TLS loopb
 
 ## Teslim kaydı
 
-Uygulama bu dalda. Bağımsız inceleme turları açık.
+- PR/commit: [07f8308](https://github.com/HodeTech/Yorunge/commit/07f8308), [10c8f15](https://github.com/HodeTech/Yorunge/commit/10c8f15) ve ikinci tur kabul düzeltmesi bu dalda.
+- Sonuç: İlk Sol/Terra ve ikinci Sol/Luna bağımsız turları tamamlandı. Tam skor kümesi, kararlı eşitlik, daha yüksek hassasiyetli sağlayıcı skorları, bozuk indeks/skor ve CLI belgeleri yansıtmayan çıktı doğrulandı.
+- Kalan sınır: Bu kart yerel/TLS kabulünü gösterir. Artifakt kurulumu, canlı kanıt ve CI epik kapanışında ayrıca kaydedilir.

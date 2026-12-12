@@ -640,13 +640,17 @@ def test_sse_early_exit_closes_without_terminal_or_replay(
 SUBPROCESS_CLIENT = """
 import socket,ssl,sys
 from tests.fixtures.http_server import LoopbackTransport,loopback_sockets
-from yorunge.adapters import inference_stream
+from yorunge.adapters import inference_http, inference_stream
+from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.http_transport import HttpxTransport
 from yorunge.cli import main
 ca, port, *argv = sys.argv[1:]
-inference_stream.HttpxTransport = lambda: HttpxTransport(
-    transport=LoopbackTransport(int(port),ssl.create_default_context(cafile=ca))
-)
+def transport():
+    return HttpxTransport(
+        transport=LoopbackTransport(int(port),ssl.create_default_context(cafile=ca))
+    )
+inference_stream.HttpxTransport = transport
+inference_http.HttpSession = lambda: HttpSession(transport_factory=transport)
 with loopback_sockets(socket.socket.connect,socket.socket.connect_ex,socket.getaddrinfo):
     raise SystemExit(main(argv))
 """
@@ -1105,8 +1109,8 @@ def test_embedding_model_field_is_optional_but_must_match_when_present(
     assert [item.path for item in server.requests] == [MODEL_PATH, "/v1/embeddings"]
 
 
-def test_embed_payload_byte_budget_matches_json_ndjson_and_result_file(
-    certificates, monkeypatch, profile, tmp_path, capsys
+def test_embed_payload_byte_budget_matches_ndjson_and_no_clobber_file_in_process(
+    certificates, monkeypatch, profile, tmp_path
 ):
     count = 12
     vector = [float("-1.2345678901234567e-7")] * 3548 + [0] * 548
@@ -1125,30 +1129,38 @@ def test_embed_payload_byte_budget_matches_json_ndjson_and_result_file(
     with rig(
         certificates, monkeypatch, response, task="embedding", endpoint="/v1/embeddings"
     ) as server:
-        assert (
-            main(
-                [
-                    "inference",
-                    "embed",
-                    "--model-id",
-                    MODEL,
-                    "--input-file",
-                    str(source),
-                    "--config",
-                    str(profile),
-                    "--allow-unpriced",
-                    "--result-out",
-                    str(out),
-                    "--output",
-                    "ndjson",
-                ]
-            )
-            == 0
-        )
-    captured = capsys.readouterr()
-    assert captured.err == ""
-    assert json.loads(captured.out)["payload"] == json.loads(out.read_bytes())
-    assert b'"payload":' + out.read_bytes().rstrip(b"\n") in captured.out.encode()
+        command = [
+            sys.executable,
+            "-c",
+            SUBPROCESS_CLIENT,
+            str(certificates[0]),
+            str(server.port),
+            "inference",
+            "embed",
+            "--model-id",
+            MODEL,
+            "--input-file",
+            str(source),
+            "--config",
+            str(profile),
+            "--allow-unpriced",
+            "--result-out",
+            str(out),
+            "--output",
+            "ndjson",
+        ]
+        env = {"PATH": os.environ["PATH"], "TEST_NATIVE_INFERENCE_KEY": KEY}
+        delivered = subprocess.run(command, env=env, capture_output=True, timeout=20)
+        assert delivered.returncode == 0, delivered.stderr
+        assert delivered.stderr == b""
+        original = out.read_bytes()
+        assert json.loads(delivered.stdout)["payload"] == json.loads(original)
+        assert b'"payload":' + original.rstrip(b"\n") in delivered.stdout
+        clash = subprocess.run(command, env=env, capture_output=True, timeout=20)
+        assert clash.returncode == 2
+        assert clash.stdout == b""
+        assert json.loads(clash.stderr)["code"] == "inference_output_exists"
+        assert out.read_bytes() == original
     assert [item.path for item in server.requests] == [MODEL_PATH, "/v1/embeddings"]
 
 
