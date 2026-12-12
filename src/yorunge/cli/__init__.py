@@ -41,6 +41,7 @@ if TYPE_CHECKING:
         ExecutionValidity,
         ForgottenExecutionPlan,
     )
+    from yorunge.domain.inference import ChatResult, EmbeddingResult, RerankResult
     from yorunge.domain.maintenance import Preview as MaintenancePreview
     from yorunge.domain.maintenance import Snapshot as IdentitySnapshot
     from yorunge.domain.models import CapabilityView, Context, Model, Plan, Result, ServiceId
@@ -54,9 +55,14 @@ if TYPE_CHECKING:
         UploadSummary,
     )
     from yorunge.domain.upload_resume_report import DatasetUploadResumeReport
+    from yorunge.domain.vision import VisionResult
 
     CliResult: TypeAlias = (
         Result[Plan]
+        | Result[ChatResult]
+        | Result[EmbeddingResult]
+        | Result[RerankResult]
+        | Result[VisionResult]
         | Result[Context]
         | Result[CapabilityView]
         | Result[CredentialCheck]
@@ -206,7 +212,14 @@ def parser() -> Parser:
         "Model kataloğunu oku ve model sürümü ağırlığı indir (ezmez; doğrulama seviyesi görünür)",
         _models_options,
     )
+    add("inference", "EVREN çıkarımı", _inference_options)
     return root
+
+
+def _inference_options(inference: Parser) -> None:
+    from yorunge.cli.inference import configure
+
+    configure(inference)
 
 
 def _datasets_options(datasets: Parser) -> None:
@@ -337,6 +350,10 @@ def _check_singletons(args: argparse.Namespace, arguments: Sequence[str]) -> Non
         _reject_duplicates(
             arguments, {"--manifest-out", "--manifest", "--output", "--non-interactive"}
         )
+    elif args.command == "inference":
+        from yorunge.cli.inference import SINGLETONS
+
+        _reject_duplicates(arguments, SINGLETONS)
     elif args.command == "models":
         from yorunge.cli.catalog import SINGLETONS as CATALOG_SINGLETONS
         from yorunge.cli.models import SINGLETONS as MODEL_SINGLETONS
@@ -523,6 +540,10 @@ def discovery_text_result(data: Model) -> str:
 def _result_text(args: argparse.Namespace, data: Model, warnings: tuple[str, ...] = ()) -> str:
     from yorunge.domain.catalog import CatalogReading
 
+    if args.command == "inference":
+        from yorunge.cli.inference import text as inference_text
+
+        return inference_text(data, args)
     if isinstance(data, CatalogReading):
         from yorunge.cli.catalog import catalog_text, options_suffix
 
@@ -792,6 +813,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     renderer = _command_renderer(args)
     try:
+        if args.command == "inference" and getattr(args, "stream", False):
+            from yorunge.cli.inference import stream
+
+            return stream(args, renderer)
         result = dispatch(args)
     except YorungeError as error:
         return renderer.error(error)
@@ -810,6 +835,8 @@ def _command_renderer(args: argparse.Namespace) -> OutputRenderer:
     return OutputRenderer(
         vars(args).get("output", "text"),
         upload_guidance=upload_guidance,
+        inference_stream=args.command == "inference" and getattr(args, "stream", False),
+        match_result_json=args.command == "inference",
         error_hints=hints,
         requested_operation_id=requested if isinstance(requested, str) else None,
     )
@@ -823,6 +850,36 @@ def _error_hints(
         from yorunge.cli.upload import RESUME_ERROR_HINTS
 
         return RESUME_ERROR_HINTS
+    if args.command == "inference":
+        from yorunge.cli.inference import request_id_hint
+
+        if args.action == "predict":
+            credential_hint = (
+                "Seçili profilde platform_key_env ve model_inference_key_env alanlarına "
+                "ayrı anahtar referansları verin."
+            )
+        else:
+            credential_hint = (
+                "Seçili profilde llm_key_env ve ilgili ortam değişkenini kontrol edin."
+            )
+        return {
+            "credential_unavailable": credential_hint,
+            "invalid_credential": credential_hint,
+            "approval_required": "Tek istek için --allow-unpriced seçeneğini açıkça verin.",
+            "inference_uncertain": request_id_hint,
+            "inference_cancelled": request_id_hint,
+            "inference_output_conflict": request_id_hint,
+            "inference_output_failed": request_id_hint,
+            "inference_output_uncertain": request_id_hint,
+            "inference_payment_required": request_id_hint,
+            "invalid_request": request_id_hint,
+            "remote_access_denied": request_id_hint,
+            "remote_rate_limited": request_id_hint,
+            "remote_failed": request_id_hint,
+            "output_closed": request_id_hint,
+            "output_write_failed": request_id_hint,
+            "stream_interrupted": request_id_hint,
+        }
     if args.command == "models":
         from yorunge.cli.models import error_hints
 
@@ -851,11 +908,20 @@ def _render_result(args: argparse.Namespace, renderer: OutputRenderer, result: C
         renderer.result(cast("Result[Model]", result), text=text)
         return 0
     except YorungeError as error:
-        return renderer.error(error)
+        failure = error
     except KeyboardInterrupt:
-        return renderer.error(YorungeError("request_cancelled"))
+        failure = YorungeError(
+            "inference_cancelled" if args.command == "inference" else "request_cancelled"
+        )
     except (OSError, UnicodeError) as error:
-        return renderer.error(renderer.output_failure(error))
+        failure = renderer.output_failure(error)
+    if args.command == "inference":
+        from yorunge.domain.errors import InferenceFailure
+        from yorunge.domain.inference import InferenceMetadata
+
+        assert isinstance(result.data, InferenceMetadata)
+        failure = InferenceFailure(failure.code, result.data.request_id)
+    return renderer.error(failure)
 
 
 def reject_context(args: argparse.Namespace, names: tuple[str, ...]) -> None:
@@ -954,6 +1020,10 @@ def dispatch(args: argparse.Namespace) -> CliResult:
         return datasets_result(args)
     if args.command == "state":
         return state_result(args)
+    if args.command == "inference":
+        from yorunge.cli.inference import dispatch as inference_result
+
+        return inference_result(args)
     if args.command == "models":
         from yorunge.cli.models import dispatch as models_result
 

@@ -1,6 +1,6 @@
 # P02-4 — Katalog, sabit referans ve seçilmiş ağırlık teslim planı
 
-**Tarih:** 2026-11-19; son güncelleme 2026-11-21. **Durum:** PR açık — [PR #18](https://github.com/HodeTech/Yorunge/pull/18) (`development` hedefi; birleştirme kullanıcıda). Her adım iki fresh review turundan geçti; 2026-11-21 incelemesinin doğrulanmış bulguları düzeltildi; K4 kısmi; K5 canlı indirme yapılmadı. Hazırlık belge turlarının bulguları da işlendi; [ADR-0035](../decisions/0035-catalog-reads-fixed-references-and-selection.md) Accepted (2026-11-19). ADR dışındaki kararlar aşağıdaki tabloda önerilerle uygulanır (kullanıcı talimatı). **Dal:** `feat/p02-4-catalog-and-selection`, `origin/development` `1a36c8d` tabanı. Tek development PR; Master ve release kullanıcıdadır.
+**Tarih:** 2026-11-19; son güncelleme 2026-11-21. **Durum:** [PR #18](https://github.com/HodeTech/Yorunge/pull/18) ve `561fd23` ile development’a teslim edildi. Her adım iki fresh review turundan geçti; 2026-11-21 incelemesinin doğrulanmış bulguları düzeltildi; K4 kısmi; K5 canlı indirme yapılmadı. Hazırlık belge turlarının bulguları da işlendi; [ADR-0035](../decisions/0035-catalog-reads-fixed-references-and-selection.md) Accepted (2026-11-19). ADR dışındaki kararlar aşağıdaki tabloda önerilerle uygulanır (kullanıcı talimatı). **Dal:** `feat/p02-4-catalog-and-selection`, `origin/development` `1a36c8d` tabanı. Tek development PR; Master ve release kullanıcıdadır.
 
 ## Kullanıcı sonucu
 
@@ -122,10 +122,16 @@ Her kod adımı: **geliştir → ilgili gerçek kontroller → commit → fresh 
 
 ## Teslim kaydı
 
-- **PR:** [PR #18](https://github.com/HodeTech/Yorunge/pull/18) `feat/p02-4-catalog-and-selection` dalından `development`e açık; birleştirme kullanıcıda. Master ve release kullanıcıdadır.
+- **PR:** [PR #18](https://github.com/HodeTech/Yorunge/pull/18) `feat/p02-4-catalog-and-selection` dalından `development`e [561fd23](https://github.com/HodeTech/Yorunge/commit/561fd23b760c19dba3a55190347e792f376d273a) ile 21 Kasım 2026 13:32:51 TRT’de birleştirildi. Master ve release kullanıcıdadır.
 - **Son commit’ler:** `0bf0753` (2026-11-21 kod incelemesi: sınıflandırma, sınırlar, yanıt durumu, yakalanmış kimlik, ipuçları, testler), `788901b` (görev indeksi durumu), `4bdb0a9` (-13 kaynak adları), ardından -13 referans arşivi ve kaydı.
 - **CI:** `4bdb0a9` üzerinde Linux 3.11 tam paketi geçti, ancak `-13` arşivi eklenene kadar startup referans kapısı ve `offline-core` kırmızıydı; bu arşiv bu commit ile eklenir ve sonuç PR’da izlenir.
 - **Kanıt:** `-13` referans serisi (altı aşama ve koşul kaydı) arşivlendi; beş doğrulayıcı ve genel `verify` geçti. Referans kaynak haritası değişirse seri yeniden alınır.
+
+### Development birleştirmesi ve kalıcı CI kanıtı
+
+21 Kasım’daki [son PR koşusu](https://github.com/HodeTech/Yorunge/actions/runs/44881290695) ve [development birleştirme koşusu](https://github.com/HodeTech/Yorunge/actions/runs/44894864098) başarılı. PR’da `branch-policy` ve SonarCloud da başarılı. `4bdb0a9` üzerindeki [44839917767](https://github.com/HodeTech/Yorunge/actions/runs/44839917767) ve [44843638117](https://github.com/HodeTech/Yorunge/actions/runs/44843638117) koşuları, gerekli `-13` referansı henüz depoda bulunmadığından Linux 3.11 başlangıç referansı doğrulamasında başarısız oldu.
+
+12 Aralık’ta P02-5 hazırlığında bu dört koşunun mevcut ölçüm, başlangıç tanısı, baseline seçim ve kurulum raporları özgün baytlarıyla arşivlendi. Başarılı koşu başına 9, önceki başarısız koşu başına 6 rapor kaydedildi. Başarısız koşularda stream, upload ve download adımlarına gelinmedi. Kimlikler [kanıt indeksinde](../research/evidence.md#p02-4-ci44839917767-linux311-startup) `p02-4-ci<koşu>-<hücre>-<rapor>` biçimindedir. [Son PR indirme raporu](../research/evidence.md#p02-4-ci44881290695-linux311-download) ve [merge indirme raporu](../research/evidence.md#p02-4-ci44894864098-linux311-download) ayrı koşulara aittir.
 - **Kart kabulleri:** P02-4a–f ve P02-R10 kartları kendi kabul bölümlerinde izlenir; bir maddenin karşılanmadığı kartta açıkça yazılır.
 - **K4 (canlı salt okuma):** kısmi. Veri setleri ve LLM okundu; Platform model detayı, sürüm listesi ve `scope=owned` etkisi bu anahtarda görünür model olmadığı için kanıtsız.
 - **K5 (canlı indirme):** yapılmadı; sürüm kimliği ve ek yetki verilmedi.

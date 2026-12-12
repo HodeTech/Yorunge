@@ -42,10 +42,41 @@ RESERVED_HEADERS = frozenset(
 )
 
 
-class HttpStatusFailure(YorungeError):
+def checked_request_id(value: str | None, secret: SecretValue | None = None) -> str | None:
+    """Keep only bounded, opaque identifiers that do not reflect a selected key."""
+    from yorunge.domain.catalog import plain_identifier
+
+    if not isinstance(value, str) or not 1 <= len(value) <= 256:
+        return None
+    try:
+        value.encode("utf-8", "strict")
+        identifier = plain_identifier(value)
+    except ValueError:
+        return None
+    if secret is not None and literal_secret_match(identifier, secret.reveal()):
+        return None
+    return identifier
+
+
+class HttpResponseFailure(YorungeError):
+    """Safe failure with optional checked metadata, without a private response object."""
+
+    def __init__(self, code: ErrorCode, *, request_id: str | None = None) -> None:
+        self.request_id = checked_request_id(request_id) if request_id is not None else None
+        super().__init__(code)
+
+
+class HttpBodyCleanupFailure(YorungeError):
+    """Response framing reached EOF before the body iterator failed to close."""
+
+    def __init__(self) -> None:
+        super().__init__("transport_failed")
+
+
+class HttpStatusFailure(HttpResponseFailure):
     """A safe status preserves endpoint semantics without retaining private HTTP objects."""
 
-    def __init__(self, status_code: int) -> None:
+    def __init__(self, status_code: int, *, request_id: str | None = None) -> None:
         if type(status_code) is not int or not 100 <= status_code <= 599:
             raise YorungeError("invalid_response")
         code: ErrorCode = "remote_failed"
@@ -54,7 +85,7 @@ class HttpStatusFailure(YorungeError):
         elif status_code == 429:
             code = "remote_rate_limited"
         self.status_code = status_code
-        super().__init__(code)
+        super().__init__(code, request_id=request_id)
 
 
 def _ascii_header(name: str, value: str) -> bool:

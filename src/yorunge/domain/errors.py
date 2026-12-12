@@ -2,6 +2,13 @@ from collections.abc import Sequence
 from typing import Literal
 
 ErrorCode = Literal[
+    "inference_uncertain",
+    "inference_cancelled",
+    "inference_output_conflict",
+    "inference_payment_required",
+    "inference_output_exists",
+    "inference_output_failed",
+    "inference_output_uncertain",
     "upload_plan_not_found",
     "upload_plan_not_valid",
     "upload_capacity_exceeded",
@@ -184,6 +191,25 @@ MESSAGES: dict[ErrorCode, str] = {
     "binding_write_uncertain": (
         "Sürüm bağı yayınlanmış olabilir. İstenen hedefi inceleyin; otomatik tekrar yapmayın."
     ),
+    "inference_uncertain": (
+        "Çıkarım isteği işlenmiş ve ücretlenmiş olabilir. Otomatik tekrar yapılmadı."
+    ),
+    "inference_cancelled": (
+        "Yerel çıkarım çağrısı bırakıldı. Uzak istek işlenmiş ve ücretlenmiş olabilir."
+    ),
+    "inference_output_conflict": (
+        "Sonuç dosyası çağrı sırasında başka bir yazıcı tarafından alındı. "
+        "Çıkarım tamamlandı; mevcut dosyaya dokunulmadı."
+    ),
+    "inference_payment_required": "Hizmet ödeme veya kredi nedeniyle çıkarımı reddetti.",
+    "inference_output_exists": "Sonuç dosyası zaten var. Yeni bir dosya adı seçin.",
+    "inference_output_failed": (
+        "Sonuç dosyası yazılamadı. İzinleri ve diski kontrol edin. "
+        "Çıkarım yapılmış olabilir; yeniden göndermeden önce durumu inceleyin."
+    ),
+    "inference_output_uncertain": (
+        "Çıkarım sonucu dosyaya yazılmış olabilir. Önce hedef dosyayı inceleyin."
+    ),
     "transport_timeout": "Ağ çağrısının süre bütçesi doldu. Sonucu inceleyin; otomatik tekrar yok.",
     "transport_failed": "Ağ bağlantısı veya güvenli taşıma tamamlanamadı. Hedefi kontrol edin.",
     "remote_access_denied": "Uzak hizmet erişimi reddetti. Seçili hizmet kimliğini kontrol edin.",
@@ -315,6 +341,8 @@ class YorungeError(Exception):
             "manifest_write_uncertain",
             "download_write_uncertain",
             "binding_write_uncertain",
+            "inference_uncertain",
+            "inference_output_uncertain",
         ):
             self.exit_code = 5
         elif code in (
@@ -326,12 +354,14 @@ class YorungeError(Exception):
             self.exit_code = 7
         elif code in ("credential_unavailable", "invalid_credential", "remote_access_denied"):
             self.exit_code = 3
-        elif code in ("request_cancelled", "output_closed"):
+        elif code in ("request_cancelled", "inference_cancelled", "output_closed"):
             self.exit_code = 6
         elif code in (
             "transport_timeout",
             "transport_failed",
             "remote_rate_limited",
+            "inference_payment_required",
+            "inference_output_failed",
             "remote_failed",
             "invalid_response",
             "model_not_visible",
@@ -351,6 +381,36 @@ class YorungeError(Exception):
             "retryable": False,
             "details": {},
         }
+
+
+class InferenceFailure(YorungeError):
+    """An inference failure can retain a checked provider request identifier."""
+
+    def __init__(self, code: ErrorCode, request_id: str | None = None) -> None:
+        from yorunge.domain.catalog import plain_identifier
+
+        if request_id is not None and (
+            not isinstance(request_id, str) or not 1 <= len(request_id) <= 256
+        ):
+            raise ValueError("invalid inference request identifier")
+        self.request_id = plain_identifier(request_id) if request_id is not None else None
+        super().__init__(code)
+        if code == "output_closed":
+            self.message = "Yerel çıktı alıcısı kapandı. Uzak çıkarım işlenmiş olabilir."
+            self.args = (self.message,)
+        elif code == "stream_interrupted":
+            self.message += " Uzak çıkarım işlenmiş ve ücretlenmiş olabilir."
+            self.args = (self.message,)
+
+    def envelope(self) -> dict[str, object]:
+        value = super().envelope()
+        value["details"] = {"request_id": self.request_id}
+        return value
+
+
+class InferenceUncertain(InferenceFailure):
+    def __init__(self, request_id: str | None = None) -> None:
+        super().__init__("inference_uncertain", request_id)
 
 
 class OperationError(YorungeError):

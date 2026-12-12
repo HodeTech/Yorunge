@@ -36,7 +36,7 @@ from yorunge.domain.catalog import (
     PlatformVersion,
     VersionListing,
 )
-from yorunge.domain.credentials import ResolvedCredential
+from yorunge.domain.credentials import ResolvedCredential, SecretValue
 from yorunge.domain.errors import YorungeError
 from yorunge.domain.models import Context, Profile, ServiceId
 
@@ -104,31 +104,33 @@ class _Call:
     window: _Window
 
 
+def service_credential(resolved: ResolvedCredential, service_id: ServiceId) -> HttpCredential:
+    if service_id == PLATFORM:
+        return HttpCredential(
+            "X-API-Key", resolved.secret, target=resolved.target, service_id=service_id
+        )
+    return HttpCredential(
+        "Authorization",
+        resolved.secret,
+        prefix="Bearer ",
+        target=resolved.target,
+        service_id=service_id,
+    )
+
+
 def _request(
     resolved: ResolvedCredential,
     service_id: ServiceId,
     endpoint: str,
     query: tuple[tuple[str, str], ...] = (),
 ) -> HttpRequest:
-    if service_id == PLATFORM:
-        header = HttpCredential(
-            "X-API-Key", resolved.secret, target=resolved.target, service_id=service_id
-        )
-    else:
-        header = HttpCredential(
-            "Authorization",
-            resolved.secret,
-            prefix="Bearer ",
-            target=resolved.target,
-            service_id=service_id,
-        )
     return HttpRequest(
         resolved.target,
         "GET",
         endpoint,
         query=query,
         service_id=service_id,
-        credential=header,
+        credential=service_credential(resolved, service_id),
         read_only=True,
         max_bytes=JSON_LIMIT,
     )
@@ -275,25 +277,58 @@ def resolve_platform_version(
     version_tag = catalog.version_tag(version_tag)
 
     async def steps(call: _Call) -> tuple[PlatformModel, PlatformVersion]:
-        detail = await _model_scoped(
-            call, _request(call.resolved, PLATFORM, f"models/{owner}/{slug}")
-        )
-        model = codec.platform_model(detail.body, call.resolved.secret)
-        catalog.owner_address(model.owner_username)  # no owner name: owner/slug cannot address it
-        catalog.detail_identity(model.owner_username, model.slug, owner, slug)
-        listed = await _model_scoped(
-            call,
-            _request(
-                call.resolved,
-                PLATFORM,
-                f"models/{catalog.provider_segment(model.model_id)}/versions",
-            ),
-        )
-        versions = codec.platform_versions(listed.body, call.resolved.secret, model.versions_count)
-        catalog.checked_versions(model.versions_count, len(versions.versions))
-        return model, catalog.resolve_version(versions.versions, version_tag)
+        model, version, _ = await _platform_selection(call, owner, slug, version_tag)
+        return model, version
 
     return _run(source, PLATFORM, steps)
+
+
+async def read_platform_detection(
+    transport: HttpTransport,
+    resolved: ResolvedCredential,
+    predict_secret: SecretValue,
+    deadline: float,
+    owner: str,
+    slug: str,
+    version_tag: str,
+) -> tuple[PlatformModel, PlatformVersion, bool]:
+    return await _platform_selection(
+        _Call(transport, resolved, deadline, _Window(SystemClock())),
+        owner,
+        slug,
+        version_tag,
+        predict_secret=predict_secret,
+    )
+
+
+async def _platform_selection(
+    call: _Call, owner: str, slug: str, tag: str, *, predict_secret: SecretValue | None = None
+) -> tuple[PlatformModel, PlatformVersion, bool]:
+    detail = await _model_scoped(call, _request(call.resolved, PLATFORM, f"models/{owner}/{slug}"))
+    if predict_secret is not None:
+        model, model_is_detect = codec.detection_model(
+            detail.body, call.resolved.secret, predict_secret
+        )
+    else:
+        model = codec.platform_model(detail.body, call.resolved.secret)
+        model_is_detect = False
+    catalog.owner_address(model.owner_username)
+    catalog.detail_identity(model.owner_username, model.slug, owner, slug)
+    listed = await _model_scoped(
+        call,
+        _request(
+            call.resolved, PLATFORM, f"models/{catalog.provider_segment(model.model_id)}/versions"
+        ),
+    )
+    version, version_is_detect = codec.select_platform_version(
+        listed.body,
+        call.resolved.secret,
+        model.versions_count,
+        tag,
+        expected_model_id=model.model_id,
+        predict_secret=predict_secret,
+    )
+    return model, version, model_is_detect or version_is_detect
 
 
 def list_platform_datasets(
@@ -326,12 +361,29 @@ def show_llm_model(loader: ContextLoader, model_id: str, *, task: str | None) ->
         task = catalog.task_argument(task)
 
     async def steps(call: _Call) -> LlmModel:
-        got = await _model_scoped(call, _request(call.resolved, LLM, f"models/{model_id}"))
-        model = codec.llm_model(got.body, call.resolved.secret)
-        if model.model_id != model_id:
-            raise YorungeError("invalid_response")  # another model than the one asked for
-        if task is not None:
-            catalog.task_matches(task, model.task)
-        return model
+        return await _llm_detail(call, model_id, task)
 
     return _run(loader, LLM, steps)
+
+
+async def read_llm_model(
+    transport: HttpTransport,
+    resolved: ResolvedCredential,
+    deadline: float,
+    model_id: str,
+    task: str,
+) -> LlmModel:
+    """Use the owned invocation's credential, transport and total budget for discovery."""
+    return await _llm_detail(
+        _Call(transport, resolved, deadline, _Window(SystemClock())), model_id, task
+    )
+
+
+async def _llm_detail(call: _Call, model_id: str, task: str | None) -> LlmModel:
+    got = await _model_scoped(call, _request(call.resolved, LLM, f"models/{model_id}"))
+    model = codec.llm_model(got.body, call.resolved.secret)
+    if model.model_id != model_id:
+        raise YorungeError("invalid_response")
+    if task is not None:
+        catalog.task_matches(task, model.task)
+    return model

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Collection
+from decimal import Decimal, InvalidOperation
 from enum import Enum
 from types import MethodType, UnionType
 from typing import Annotated, Literal, TypeVar, Union, get_args, get_origin
@@ -37,7 +38,9 @@ def _reject_constant(value: str) -> object:
 def _structure_children(item: object, depth: int) -> list[tuple[object, int]]:
     if isinstance(item, str):
         item.encode("utf-8", errors="strict")
-    elif isinstance(item, float) and not math.isfinite(item):
+    elif (isinstance(item, float) and not math.isfinite(item)) or (
+        isinstance(item, Decimal) and not item.is_finite()
+    ):
         raise ValueError("finite JSON number required")
     elif isinstance(item, (dict, list)):
         depth += 1
@@ -63,7 +66,7 @@ def _structure(value: object) -> None:
         pending.extend(_structure_children(item, depth))
 
 
-def parse_json(data: bytes, *, max_bytes: int = JSON_LIMIT) -> object:
+def parse_json(data: bytes, *, max_bytes: int = JSON_LIMIT, exact_decimals: bool = False) -> object:
     """Parse one strict JSON value under the shared byte/depth/node budget."""
     if (
         type(max_bytes) is not int
@@ -76,10 +79,15 @@ def parse_json(data: bytes, *, max_bytes: int = JSON_LIMIT) -> object:
     valid, result = False, None
     try:
         text = data.decode("utf-8", errors="strict")
-        result = json.loads(text, object_pairs_hook=_unique, parse_constant=_reject_constant)
+        result = json.loads(
+            text,
+            object_pairs_hook=_unique,
+            parse_constant=_reject_constant,
+            parse_float=Decimal if exact_decimals else float,
+        )
         _structure(result)
         valid = True
-    except (ValueError, RecursionError, OverflowError):
+    except (ValueError, RecursionError, OverflowError, InvalidOperation):
         pass
     if not valid:
         raise YorungeError("invalid_response")

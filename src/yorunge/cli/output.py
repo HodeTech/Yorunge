@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from pydantic import BaseModel
 
     from yorunge.domain.errors import ErrorCode, OperationError, YorungeError
+    from yorunge.domain.inference_events import ChatStreamEvent
     from yorunge.domain.models import Result
     from yorunge.domain.streams import StreamEvent
 
@@ -90,11 +91,15 @@ class OutputRenderer:
         stream_id: str | None = None,
         operation_id: str | None = None,
         upload_guidance: bool = False,
+        inference_stream: bool = False,
+        match_result_json: bool = False,
         error_hints: Mapping[str, str | Callable[[YorungeError], str | None]] | None = None,
         requested_operation_id: str | None = None,
     ) -> None:
         self.output = output
         self._upload_guidance = upload_guidance
+        self._inference_stream = inference_stream
+        self._match_result_json = match_result_json
         # The operation the person asked about, so that an error naming another one (the successor
         # of a source, the running one that blocks it) is not mistaken for it (text output only).
         self._requested = requested_operation_id
@@ -151,12 +156,20 @@ class OutputRenderer:
             "output_closed" if isinstance(error, BrokenPipeError) else "output_write_failed"
         )
 
-    def _write_stdout(self, message: str | bytes) -> None:
+    def _write_stdout(
+        self, message: str | bytes, *, terminal: bool | None = None, exit_code: int | None = None
+    ) -> None:
         if self._output_failed:
             raise self._failure("output_write_failed")
         failure: YorungeError | None = None
         try:
             write_utf8(message, self.stdout)
+            if terminal is not None:
+                self._sequence += 1
+                if exit_code is not None:
+                    self._exit_code = exit_code
+                self._terminal = terminal
+            self._published = True
         except (OSError, ValueError) as error:
             failure = self.output_failure(error)
         except KeyboardInterrupt:
@@ -167,7 +180,6 @@ class OutputRenderer:
             raise
         if failure is not None:
             raise failure
-        self._published = True
 
     def result(self, result: Result[T], *, text: str | None = None) -> None:
         if self.output == "ndjson":
@@ -195,7 +207,8 @@ class OutputRenderer:
                 pass
             if message is None:
                 raise self._failure("output_write_failed")
-            self._write_stdout(message + "\n")
+            terminal = self.output == "json" and (self._inference_stream or self._match_result_json)
+            self._write_stdout(message + "\n", terminal=True if terminal else None)
 
     def event(self, event: StreamEvent[T]) -> None:
         from yorunge.application.stream_results import encode_event
@@ -222,16 +235,44 @@ class OutputRenderer:
             pass
         if not valid:
             raise self._failure("invalid_response")
-        encoded = encode_event(event)
-        self._write_stdout(encoded)
-        self._sequence += 1
-        self._terminal = meta.event != "progress"
+        encoded = (
+            encode_event(event, match_result_json=True)
+            if self._match_result_json
+            else encode_event(event)
+        )
+        exit_code = None
         if meta.event == "error":
             from yorunge.domain.errors import YorungeError
             from yorunge.domain.streams import ErrorEvent
 
             assert isinstance(event, ErrorEvent)
-            self._exit_code = YorungeError(event.payload.code).exit_code
+            exit_code = YorungeError(event.payload.code).exit_code
+        self._write_stdout(encoded, terminal=meta.event != "progress", exit_code=exit_code)
+
+    def partial_text(self, value: str) -> None:
+        if self.output != "text" or not self._inference_stream:
+            raise self._failure("invalid_response")
+        self._write_stdout(value)
+
+    def chat_event(self, event: ChatStreamEvent) -> None:
+        from yorunge.application.response_json import parse_json
+        from yorunge.domain.inference_events import CHAT_EVENT, ChatErrorEvent
+        from yorunge.domain.wire_limits import FRAME_LIMIT
+
+        if not self._inference_stream or self.output != "ndjson" or self._terminal:
+            raise self._failure("invalid_response")
+        if self._stream_id is None:
+            self._stream_id = event.stream_id
+        if event.stream_id != self.stream_id or event.sequence != self._sequence:
+            raise self._failure("invalid_response")
+        try:
+            valid = CHAT_EVENT.validate_python(event.model_dump(), strict=True)
+            encoded = valid.model_dump_json().encode("utf-8")
+            parse_json(encoded, max_bytes=FRAME_LIMIT)
+        except ValueError:
+            raise self._failure("output_write_failed") from None
+        exit_code = valid.payload.error().exit_code if isinstance(valid, ChatErrorEvent) else None
+        self._write_stdout(encoded + b"\n", terminal=event.event != "delta", exit_code=exit_code)
 
     def finish(self) -> int:
         if self.output == "ndjson" and not self._terminal:
@@ -340,6 +381,11 @@ class OutputRenderer:
 
         failure: YorungeError | None = None
         try:
+            if self._inference_stream:
+                from yorunge.domain.inference_events import chat_error_event
+
+                self.chat_event(chat_error_event(error, self.stream_id, self._sequence))
+                return None
             self.event(
                 ErrorEvent(
                     schema_version=1,
@@ -362,6 +408,12 @@ class OutputRenderer:
 
     def _report_error(self, error: YorungeError) -> int:
         error = self._bound_error(error)
+        if (
+            self._terminal
+            and (self._inference_stream or self._match_result_json)
+            and error.code == "inference_cancelled"
+        ):
+            return self._exit_code
         if self._reported:
             return self._exit_code
         self._reported = True

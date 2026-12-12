@@ -1,6 +1,6 @@
 # Katalog sözleşmesi (P02-4c)
 
-**Durum:** P02-4c–f uygulandı; [PR #18](https://github.com/HodeTech/Yorunge/pull/18) development’a açık, birleştirme kullanıcıda. Domain ve dar codec (P02-4c) çevrimdışı contract testleriyle; ağ okuma (P02-4d), CLI yüzeyi (P02-4e) ve seçim bağı (P02-4f) aşağıdaki bölümlerde. Canlı kabul kısmidir (aşağıda K4). **Karar kaynağı:** [ADR-0035](../decisions/0035-catalog-reads-fixed-references-and-selection.md) (Accepted, 2026-11-19). **Kod:** [domain/catalog.py](../../src/yorunge/domain/catalog.py), [application/catalog.py](../../src/yorunge/application/catalog.py); testler `tests/contracts/test_catalog_contract.py`.
+**Durum:** P02-4c–f uygulandı; [PR #18](https://github.com/HodeTech/Yorunge/pull/18) ve `561fd23` ile development’a teslim edildi. Domain ve dar codec (P02-4c) çevrimdışı contract testleriyle; ağ okuma (P02-4d), CLI yüzeyi (P02-4e) ve seçim bağı (P02-4f) aşağıdaki bölümlerde. Canlı kabul kısmidir (aşağıda K4). **Karar kaynağı:** [ADR-0035](../decisions/0035-catalog-reads-fixed-references-and-selection.md) (Accepted, 2026-11-19). **Kod:** [domain/catalog.py](../../src/yorunge/domain/catalog.py), [application/catalog.py](../../src/yorunge/application/catalog.py); testler `tests/contracts/test_catalog_contract.py`.
 
 ## Kapsam
 

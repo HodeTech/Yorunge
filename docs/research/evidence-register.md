@@ -1,6 +1,6 @@
 # Kanıt ve referans kaydı
 
-**Güncellendi:** 2026-11-08. **Kapsam:** Başlangıç tasarımı ve tarihli kaynak kontrolleri; güncel canlı hesap sertifikası değildir.
+**Güncellendi:** 2026-12-12. **Kapsam:** Başlangıç tasarımı ve tarihli kaynak kontrolleri; güncel canlı hesap sertifikası değildir.
 
 ## Kanıt türleri
 
@@ -124,3 +124,22 @@ Postman api-discovery/Orbit public aramasında dönen5 kaynak EVREN’le eşleş
 | `/health`, `/v1/health` | HTTP 404 (ikisi de) | 95 | — |
 
 31 Ekim gövdesi 52.240 byte / `5ba9b1b…` idi (+1.409 byte; path sayısı 33, aynı). Eski gövde saklanmadığından yapısal fark çıkarılamaz; 26 Ekim başlangıç kaydındaki 30 path / `200e493…` da tarihsel kalır. Gövde bu kez de saklanmadı; yerine bir sonraki yeniden okumada diff alınabilen [yapısal özet](probes/llm-openapi-structure-20261108/README.md) (operasyonlar, bileşen alanları, tipler/nullability, zorunlu alanlar, açıklama özetleri) ve onu üreten betik kaydedildi. Şemada `securitySchemes` ve operasyon düzeyinde `security` yoktur; bu, anahtar gerektiren uçların anonim olduğu anlamına gelmez. Sağlık uçlarının anahtarsız 200 vermesi şemadan değil bu gözlemden çıkar. Şemada deprecation/sunset/replacement alanı, `terms_not_accepted` kodu, hız sınırı başlıkları, `Retry-After`, SSE keep-alive ve `include_usage` yoktur; dış incelemeler bunların bir kısmını varsayar. Bu varsayımlar doğrulanmamış dış gözlemdir ve P02-4a/5b/6b'de canlı doğrulanacak adaydır. Anahtarlı hiçbir çağrı yapılmadı.
+
+## 12 Aralık P02-5 kaynak yeniden okuması
+
+Yalnız kamuya açık HTTPS GET kaynakları kullanıldı. JSON ayrıştırıldı, yayımlanmış JavaScript ve wheel kaynakları metin olarak okundu. Bu çalışmada hesap ve çalışma zamanı erişimi kullanılmadı. Hash’ler okunan kaynak kimliğidir.
+
+| Kaynak | Byte | SHA-256 |
+|---|---:|---|
+| [LLM OpenAPI](https://evren-llmapi.ssyz.org.tr/openapi.json) | 58.149 | `ae9b135c4e6494b63c8bd350b4eee19c8ebf359efd2993c959e7c70f4873d628` |
+| [EVREN kılavuzu](https://evren.ssyz.org.tr/guide) | 10.576 | `540280f27dcaf620a240c801bb5b12e0b67655638d9e1ee6bf16e963574be8e1` |
+| [Kılavuz içeriği](https://evren.ssyz.org.tr/assets/UserGuidePage-CSK1AUN7.js) | 107.155 | `eb34d3a71bc3e793d43ed3497e8d3cc09e04de87786745a07a21b62b99706381` |
+| [Platform çıkarım istemcisi](https://evren.ssyz.org.tr/assets/InferencePage-BpdZmy4r.js) | 119.236 | `b0020d87caae7630cdaa15229b30ea82e15f52c95528c7b0cc5e098c9845a301` |
+| [SDK 0.14.0](https://pypi.org/project/evren-sdk/0.14.0/) wheel | 66.575 | `7f3cc1e015a484dced8dafadca021fbfe3148a54800732a2a3077ff224da82c3` |
+
+[Güncel yapısal özet](probes/llm-openapi-structure-20261212/structure.json), [8 Kasım aracı ve özetiyle](probes/llm-openapi-structure-20261108/README.md) karşılaştırıldı. 33 yol ve özetlenen tüm operasyonlar aynı. Chat, embedding ve rerank istek şemaları yapısal ve açıklama hash’i düzeyinde eş. Üç `200` yanıtı hâlâ boş JSON şemasıyla yayımlanıyor. `ModelInfo` kaynak model, parametre sayısı, mimari ve lisans alanlarını ekledi. `ModelCapabilities` görsel/video sınır alanlarını ekledi. `ModelPricing` cache ve reasoning fiyatı, tarife birimi ve `PeakPricingInfo` alanlarını gösteriyor. `free_until` açıklaması tahakkukun sayısal fiyatlardan olduğunu belirtiyor. `RequestStatusResponse` isteğe bağlı `credits_charged_cr` ekledi. Ses ve validation şemaları da değişti.
+
+- Sabit [SDK LLM tipleri ve meta başlıkları](https://github.com/speker/evren-sdk/blob/3a5bfdbd2235475dbe6fb0ac9a6196cbb590d21b/evren_sdk/llm_types.py) `X-Request-ID` ve yönlendirilen modeli ayrı okur. [SDK istemcisi](https://github.com/speker/evren-sdk/blob/3a5bfdbd2235475dbe6fb0ac9a6196cbb590d21b/evren_sdk/llm_client.py) SSE kullanım parametresini ve `top_n`’i gönderir. [SDK SSE decoder’ı](https://github.com/speker/evren-sdk/blob/3a5bfdbd2235475dbe6fb0ac9a6196cbb590d21b/evren_sdk/llm_sse.py) `[DONE]` ve gömülü hatayı tanır. Bunlar consumer kanıtıdır. OpenAPI `include_usage`, keep-alive içeriği, `top_n` ve hata gövdelerini kapalı wire olarak tanımlamıyor.
+- [Sabit SDK Platform istemcisi](https://github.com/speker/evren-sdk/blob/3a5bfdbd2235475dbe6fb0ac9a6196cbb590d21b/evren_sdk/client.py) ve güncel Platform istemcisi predict için `file`, `model_version_id`, `confidence_threshold`, `iou_threshold` ve `image_size` multipart alanlarında birleşiyor. Yayımlanmış API örnekleri `X-API-Key` başlığını gösteriyor. Kılavuzun genel API ipucu Bearer diyor, SDK ikisini anahtar önekinden seçiyor. Yörünge önerisi kayıtlı hedefte açık API-key yoludur. Canlı anahtar kapsamı, hata zarfı ve sürüm metadata’sında bağımsız tespit görevi kaynağı açık kalır. Kılavuzun batch fiyatı, pilot için uygulanabilir tahsilat tavanı sağlamıyor. İncelenen Platform istemcisi kutuyu ilk iki koordinattan konumlandırıyor ve son iki koordinattan bu konumu çıkararak boyutlandırıyor. Bu, `xyxy` sırası için consumer kanıtıdır. Canlı koordinat birimi açık kalır.
+
+Bu kayıt bir [P02-5 karar girdisidir](../decisions/0036-native-inference-admission-and-results.md). Kullanıcı hesabında model erişimi ve ücret gözlenmedi.

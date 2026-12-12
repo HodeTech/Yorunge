@@ -25,6 +25,10 @@
 | `yorunge datasets versions list/show/bind/check` | Development’ta salt okuma veri sürümü/bölme gözlemi, `--binding-out` ile değişmez bağ dosyası ve sapma denetimi (P02-3q; canlı kabul yok); [sözleşme](dataset-versions.md) |
 | `yorunge models download --version-id UUID --format onnx\|pt\|tflite --weights-out FILE` | Development’ta kesin model sürümü ağırlığını akışlı, no-clobber ve devam edilebilir indirir; kimliksiz imzalı GET, kapalı doğrulama seviyeleri (P02-3n; canlı kabul yok); [sözleşme](download-engine.md) |
 | `yorunge models download --model OWNER/SLUG --version-tag TAG --format onnx\|pt\|tflite --weights-out FILE` | Etiketle seçilen sürümü katalogdan tek eşleşmeyle çözer, sonra aynı motorla indirir; çözülen kimlik sonuçta görünür; `--version-id` ile birlikte verilemez (P02-4f); [sözleşme](download-engine.md#katalogdan-seçimle-indirme-p02-4f) |
+| `yorunge inference chat --model-id ID --prompt-file FILE --max-tokens N --allow-unpriced [--stream]` | EVREN LLM’ye tek metin isteği veya aşamalı metin akışı. [Çıkarım sözleşmesi](inference.md#metin) |
+| `yorunge inference embed --model-id ID --input-file FILE --allow-unpriced` | Girdi sırasına bağlı vektörler. [Embedding sözleşmesi](inference.md#embedding) |
+| `yorunge inference rerank --model-id ID --input-file FILE --top-n N --allow-unpriced` | Sorguya göre en yüksek N belge skoru ve girdi indeksi. [Rerank sözleşmesi](inference.md#rerank) |
+| `yorunge inference predict --model OWNER/SLUG --version-tag TAG --task detect --image FILE --allow-unpriced` | Tek Platform model sürümü ve tek yerel JPEG/PNG için tipli nesne tespiti. [Predict sözleşmesi](inference.md#platformda-nesne-tespiti) |
 | `yorunge models list --service evren-platform\|evren-llm [--page N] [--page-size M] [--task TASK]` | Salt okuma; Platform modelleri (tek sayfa, `complete`/`partial`/`last_page`/`unknown` tamlığı) ya da LLM modelleri (`--task` istemci tarafı süzme; JSON'da `data.task_filter`); profil ve gözlem penceresi gösterilir; [katalog sözleşmesi](catalog.md) (P02-4e) |
 | `yorunge models show --service evren-platform --model OWNER/SLUG [--versions]` ve `--service evren-platform --model-id UUID --versions` | Salt okuma; model detayı ve sürüm listesi; sahip adı olmayan model yalnız kimlikle, yalnız sürüm listesi (P02-4e) |
 | `yorunge models show --service evren-llm --model-id ID [--task TASK]` | Salt okuma; LLM modeli; `--task` beklenenle eşleşmezse `model_task_mismatch` (P02-4e) |
@@ -160,6 +164,13 @@ Bu bölüm **uygulanan kapalı kod/mesaj/exit kataloğudur; P01-5b review ve kab
 | transport_timeout | 1 | Shared total veya HTTP phase/pool timeout; arm sonrası aşağıdaki unknown öncelikli |
 | transport_failed | 1 | TLS/bağlantı/protokol taşıma hatası; ham URL/exception yok. DNS, bağlantı reddi ve sertifika doğrulama ayrılmaz; ortam proxy/özel CA kullanılmaz. Upload oturumunda çözülen adres genel değilse (private/CGNAT/loopback vb.) bağlanmadan `invalid_service_target` döner ve mesajı nedeni söylemez ([kurumsal ağ sınırı](http-transport.md#kurumsal-ağ-ve-ortam-proxysi)) |
 | remote_access_denied | 3 | HTTP 401/403; retry yok, hesabın hangi yetkisinin eksik olduğu uydurulmaz |
+| inference_payment_required | 1 | Çıkarım isteğine 402 |
+| inference_cancelled | 6 | POST sınırı aşıldıktan sonra yerel çıkarım çağrısı bırakıldı |
+| inference_output_conflict | 2 | Doğrulanmış çıkarımdan sonra sonuç dosyası adı başka yazıcı tarafından alındı |
+| inference_output_exists | 2 | İstenen sonuç dosyasının adı dolu |
+| inference_output_failed | 1 | Çıkarım sonucu dosyaya yazılamadı |
+| inference_output_uncertain | 5 | Çıkarım sonuç dosyasının yayın durumu belirsiz |
+| inference_uncertain | 5 | Gönderilmiş olabilecek çıkarımın cevabı doğrulanamadı. `details.request_id` varsa sağlayıcı kimliği, yoksa null |
 | remote_rate_limited | 1 | 429 ve izinli retry/bütçe sonrası ret; sınırsız bekleme yok |
 | remote_failed | 1 | Redirect dahil kabul edilmeyen diğer HTTP status veya endpoint'in doğrulanmış mantıksal başarısızlığı |
 | invalid_response | 1 | Encoding/content/size/strict domain schema veya stream sequence/ID/terminalsonrası veri bozukluğu; 2xx başarıya yetmez |

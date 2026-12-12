@@ -196,11 +196,12 @@ class TlsServer:
                     or any(name.lower() == "transfer-encoding" for name, _ in reply.headers)
                     else (("Content-Length", str(len(reply.body))),)
                 )
-                fields = (
-                    *length,
-                    ("Content-Type", "application/json"),
-                    *reply.headers,
+                default_type = (
+                    ()
+                    if any(name.lower() == "content-type" for name, _ in reply.headers)
+                    else (("Content-Type", "application/json"),)
                 )
+                fields = (*length, *default_type, *reply.headers)
                 headers = (
                     f"HTTP/1.1 {reply.status} {HTTPStatus(reply.status).phrase}\r\n"
                     + "".join(f"{name}: {value}\r\n" for name, value in fields)

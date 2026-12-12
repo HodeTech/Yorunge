@@ -23681,6 +23681,1230 @@
       }
     },
     {
+      "name": "p02-3-ci43306056720-linux311-download.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 578548,
+      "content_sha256": "afa2c241f2ae6b35c89abdc946f9a32c34f79d2447b7e4cec34187f528985e79",
+      "archive_bytes": 163779,
+      "archive_sha256": "2e3c5b4777e6d7bd0893997c8641e7c0b2cfeb553caf32d502d4d71549f13d9b",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 131072,
+          "passed": true
+        },
+        "max_elapsed_seconds": 15.426955800000542,
+        "max_extra_rss_upper_bound_bytes": 1441792
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-installation.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "58d8c9eb6b81100cc5e69281381dcd81698fdc7f85c9be5e139cf4de0fb29da8",
+      "archive_bytes": 517,
+      "archive_sha256": "1824a06069f4aa247c5bc1e0b9c90b24fe666b0e1bfa72af66ce5ad5ac67bbda",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "7cb4f086ffea6dba9f615246f1c26df30aa43e6a90b96e49d13ac44b64352478",
+      "archive_bytes": 245,
+      "archive_sha256": "5e97c1dc2766b7cb2958411c89a7bf2c1833c11d03028dca063754ef77ffa451",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "effective_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "report_sha256": "8045bea2314a1a1e423173e394b65ce0b5dd5e75e924b676b7e88358f30ce1e3",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 780,
+      "content_sha256": "e62c434c4d43d45c424c0157e597980a52d30517f8c3af2f0885220cc11c1fa5",
+      "archive_bytes": 441,
+      "archive_sha256": "c0e7cfe20bb86aae4f735866deba04ca3c68ac730537e35a6c25b60e9092b8ab",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "diagnostic_budget_exceeded",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/43306056720",
+        "passed": false,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 38.48482100056572,
+          "candidate/version": 33.54347799995594,
+          "candidate/context": 147.28183500028535,
+          "candidate/cache": 262.45407899932616,
+          "baseline/help": 35.72889499992016,
+          "baseline/version": 33.29709700028616,
+          "baseline/context": 135.52925400017557,
+          "baseline/cache": 238.2132590000765
+        },
+        "report_sha256": "8045bea2314a1a1e423173e394b65ce0b5dd5e75e924b676b7e88358f30ce1e3"
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-startup.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 399150,
+      "content_sha256": "8045bea2314a1a1e423173e394b65ce0b5dd5e75e924b676b7e88358f30ce1e3",
+      "archive_bytes": 123321,
+      "archive_sha256": "3e6e84c275856ba547a4fb15e6aeacf5715c084c4506ce5eeb21a674fd93c84e",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 38.48482100056572,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 33.54347799995594,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 147.28183500028535,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 262.45407899932616,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 35.72889499992016,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 33.29709700028616,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 135.52925400017557,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 238.2132590000765,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-stream.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 111454,
+      "content_sha256": "01f973840a0664c2811edd7ce2c311d97cc5c8d5473f696fcea28324ebd8f1ca",
+      "archive_bytes": 13486,
+      "archive_sha256": "7e637668d23c1eca2c0475dfc9a4c9704e2420e89db283f5b0145417f68f7fc4",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            655360,
+            524288
+          ],
+          "upper_bound_bytes": [
+            126976,
+            655360,
+            524288
+          ],
+          "span_upper_bound_bytes": 655360,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 50843648,
+            "pretransfer_peak_rss_bytes": 50970624,
+            "peak_rss_bytes": 50970624,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 126976,
+            "elapsed_seconds": 0.04955778600015037,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 45170688,
+            "pretransfer_peak_rss_bytes": 45170688,
+            "peak_rss_bytes": 45826048,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 0.7494097360004162,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 44920832,
+            "pretransfer_peak_rss_bytes": 44920832,
+            "peak_rss_bytes": 45445120,
+            "extra_rss_lower_bound_bytes": 524288,
+            "extra_rss_upper_bound_bytes": 524288,
+            "elapsed_seconds": 2.9777076979999038,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-upload.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1402112,
+      "content_sha256": "7932c28512e0fd784ac9677394e7ae17e37f461ddbb41e535608d2e3df1c495d",
+      "archive_bytes": 288103,
+      "archive_sha256": "0bc6466b6cc6992f1032704a666aa301c64e8edb43a4e6edad218b8f6019cdd9",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 1048576,
+          "passed": true
+        },
+        "max_elapsed_seconds": 119.7267711049999,
+        "max_extra_rss_upper_bound_bytes": 3842048
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux314-installation.json",
+      "archive": "raw/p02-3-ci43306056720-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "3b01c821b473c44374001164e81b760d333af60b093ac1a02f3ff443a1f2ff12",
+      "archive_bytes": 517,
+      "archive_sha256": "cbf62f7388cd605aaa3207959a35ada8c4628a46ee4f73a51359fae394e15904",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-macos311-installation.json",
+      "archive": "raw/p02-3-ci43306056720-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "09fc165c6f01b5ecb4393b16df2ae9d19e02ec60a2118cd5ea2a157e6b2c832c",
+      "archive_bytes": 523,
+      "archive_sha256": "81eba2bd7e65f1162c0ba0c429f7997b7b29d6b445a3064457c599cf6d8f83d5",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-download.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 578560,
+      "content_sha256": "370b14a1facbe35c879875e33e7affbee1ac755eb3f33662a362c2b0bbce4e7a",
+      "archive_bytes": 163770,
+      "archive_sha256": "5f9f31197f25710b2074c7347ef8f20ec671a3db3e34e0b3d1607637985ebca3",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 0,
+          "passed": true
+        },
+        "max_elapsed_seconds": 10.043339381999886,
+        "max_extra_rss_upper_bound_bytes": 1339392
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-installation.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "58d8c9eb6b81100cc5e69281381dcd81698fdc7f85c9be5e139cf4de0fb29da8",
+      "archive_bytes": 517,
+      "archive_sha256": "1824a06069f4aa247c5bc1e0b9c90b24fe666b0e1bfa72af66ce5ad5ac67bbda",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "dd0b9df65a8f1bea1610434d8a62c37561e9810b527c049771225435ee3362de",
+      "archive_bytes": 245,
+      "archive_sha256": "f5e4eb5bab419ee1c04369faad9d6faf5d6a4f4bfff8354a80919dcc536ca49f",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "effective_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "report_sha256": "edeefc33e9b428cbffe426134c6c56f88189afaa46a2ffebe9ce136078cf03b5",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 763,
+      "content_sha256": "76a0d4a89bedd4d18a53e9b5b364afc1f7cf22a8085f3c822e67e50a34c2d336",
+      "archive_bytes": 428,
+      "archive_sha256": "e54930a9a31350a2b31b9af315dd8ed82e518f5f7d84db612a0752a101866e20",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "passed",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/43306297045",
+        "passed": true,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 26.540413000020635,
+          "candidate/version": 26.24115999969945,
+          "candidate/context": 107.57033299978502,
+          "candidate/cache": 149.83434699979625,
+          "baseline/help": 26.684900999953243,
+          "baseline/version": 25.864410999929532,
+          "baseline/context": 107.31033100000786,
+          "baseline/cache": 148.6617830000796
+        },
+        "report_sha256": "edeefc33e9b428cbffe426134c6c56f88189afaa46a2ffebe9ce136078cf03b5"
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-startup.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 399119,
+      "content_sha256": "edeefc33e9b428cbffe426134c6c56f88189afaa46a2ffebe9ce136078cf03b5",
+      "archive_bytes": 123273,
+      "archive_sha256": "d8b24c9ef40cec4e62ca028eb1bc5b386d9d6064b9315b0fea08d554ec0fa813",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 26.540413000020635,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 26.24115999969945,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 107.57033299978502,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 149.83434699979625,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 26.684900999953243,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 25.864410999929532,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 107.31033100000786,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 148.6617830000796,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-stream.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 111453,
+      "content_sha256": "752350179199f13446b17b709a8f9511fd0b539ad356d655942c934140c08898",
+      "archive_bytes": 13482,
+      "archive_sha256": "76c17875b2fa912b410b7aa043b58d27d69fb5292d5e3e20894e6dba880fed68",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            655360,
+            524288
+          ],
+          "upper_bound_bytes": [
+            135168,
+            655360,
+            524288
+          ],
+          "span_upper_bound_bytes": 655360,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 51003392,
+            "pretransfer_peak_rss_bytes": 51138560,
+            "peak_rss_bytes": 51138560,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 135168,
+            "elapsed_seconds": 0.03573061299994151,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 45473792,
+            "pretransfer_peak_rss_bytes": 45473792,
+            "peak_rss_bytes": 46129152,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 0.5367324449998705,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 45568000,
+            "pretransfer_peak_rss_bytes": 45568000,
+            "peak_rss_bytes": 46092288,
+            "extra_rss_lower_bound_bytes": 524288,
+            "extra_rss_upper_bound_bytes": 524288,
+            "elapsed_seconds": 2.320426618000056,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-upload.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1401059,
+      "content_sha256": "7b3af6f2cfcb75ae117e5ab8a31a3b1111c18c4b9f97a96deac5fe30c6181aa0",
+      "archive_bytes": 287434,
+      "archive_sha256": "fabac1971e262caf5467a45b6f5be2b1de6e343d538887da25173abc316cbb0f",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 393216,
+          "passed": true
+        },
+        "max_elapsed_seconds": 62.53236772299988,
+        "max_extra_rss_upper_bound_bytes": 4587520
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux314-installation.json",
+      "archive": "raw/p02-3-ci43306297045-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "3b01c821b473c44374001164e81b760d333af60b093ac1a02f3ff443a1f2ff12",
+      "archive_bytes": 517,
+      "archive_sha256": "cbf62f7388cd605aaa3207959a35ada8c4628a46ee4f73a51359fae394e15904",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-macos311-installation.json",
+      "archive": "raw/p02-3-ci43306297045-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "09fc165c6f01b5ecb4393b16df2ae9d19e02ec60a2118cd5ea2a157e6b2c832c",
+      "archive_bytes": 523,
+      "archive_sha256": "81eba2bd7e65f1162c0ba0c429f7997b7b29d6b445a3064457c599cf6d8f83d5",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-download.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 578584,
+      "content_sha256": "913175623afb64691d1435c1d5de7f6500373b4fb3dddbe073451f7361f7fa41",
+      "archive_bytes": 163778,
+      "archive_sha256": "b59caa185dced3bcacec7158d1150d0383a98d977fee077e7006db1bee8c4d29",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 131072,
+          "passed": true
+        },
+        "max_elapsed_seconds": 11.756559074000506,
+        "max_extra_rss_upper_bound_bytes": 1441792
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-installation.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "de2351ced606a7bd13952244ecb3a64d2c4594b2156e74d842d6e919d629c2a5",
+      "archive_bytes": 516,
+      "archive_sha256": "a743abf8aca0f044e132494c2540ec8d38eeba092598b57d8d89a1f120263261",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "993b4a03c1e1640c43a884aa2f57b29104e218c33bdb99d0b607ac1811b1263f",
+      "archive_bytes": 247,
+      "archive_sha256": "4dd2aa7c1a46a9bd4bd7f0d6adca899ad16abfbce074d5b8ad1fd1a60ac4a160",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "effective_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "report_sha256": "23e0122e85b30c26c0db7e9cf42a31bb58ba6bdd4d4903526ee99a6fb7f6d60f",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 782,
+      "content_sha256": "e0fba059b5612c0240df15c1b9368a61a3ccb6f6e2677e66d522d8932e3d93ab",
+      "archive_bytes": 437,
+      "archive_sha256": "93f50aa1ca0a2754bc142310cf2432b504175b08417ece5d51e0133213258064",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "diagnostic_budget_exceeded",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/43417913536",
+        "passed": false,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 38.463199000034365,
+          "candidate/version": 37.396243999864964,
+          "candidate/context": 163.2390560002932,
+          "candidate/cache": 213.23915499988289,
+          "baseline/help": 38.74005799980296,
+          "baseline/version": 37.92171999975835,
+          "baseline/context": 163.46143900000243,
+          "baseline/cache": 213.74930299998596
+        },
+        "report_sha256": "23e0122e85b30c26c0db7e9cf42a31bb58ba6bdd4d4903526ee99a6fb7f6d60f"
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-startup.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 399134,
+      "content_sha256": "23e0122e85b30c26c0db7e9cf42a31bb58ba6bdd4d4903526ee99a6fb7f6d60f",
+      "archive_bytes": 123061,
+      "archive_sha256": "ea603310b3337cdffbffbe973b24530dadf14af0b62851642898aaf3e583b11d",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 38.463199000034365,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 37.396243999864964,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 163.2390560002932,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 213.23915499988289,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 38.74005799980296,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 37.92171999975835,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 163.46143900000243,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 213.74930299998596,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-stream.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 111453,
+      "content_sha256": "36270d05f2a3b78dbb5ed38254696b09a940d1f235f2211ad609c8a7567412e0",
+      "archive_bytes": 13452,
+      "archive_sha256": "f12663a51dfa97bf0ae74f6cbaa7127a87ebc7b9f4c655e02464c3e752148099",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            655360,
+            655360
+          ],
+          "upper_bound_bytes": [
+            405504,
+            655360,
+            655360
+          ],
+          "span_upper_bound_bytes": 655360,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 50241536,
+            "pretransfer_peak_rss_bytes": 50647040,
+            "peak_rss_bytes": 50647040,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 405504,
+            "elapsed_seconds": 0.07989526100027433,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 44630016,
+            "pretransfer_peak_rss_bytes": 44630016,
+            "peak_rss_bytes": 45285376,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 1.2658381090000148,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 44634112,
+            "pretransfer_peak_rss_bytes": 44634112,
+            "peak_rss_bytes": 45289472,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 5.033376483000211,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-upload.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1402018,
+      "content_sha256": "59f0192767e06ca4dff5e400b467eb1437c653cbf1a6c277d6b7f43144d38b9d",
+      "archive_bytes": 288028,
+      "archive_sha256": "3962fa3f6de4fd9f5fdca40410c0d555a2fd4a4d9156b8bb21a267384cfeceef",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 786432,
+          "passed": true
+        },
+        "max_elapsed_seconds": 106.73626833100025,
+        "max_extra_rss_upper_bound_bytes": 3981312
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux314-installation.json",
+      "archive": "raw/p02-3-ci43417913536-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "d6bfb072e821504f629047c0465ff9e4e8f557ab07e623399110f870aa659054",
+      "archive_bytes": 516,
+      "archive_sha256": "4cbe2ee91349601e9850ac2a3e9a7c2565db3d0234382ae887425ff6d6425fec",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-macos311-installation.json",
+      "archive": "raw/p02-3-ci43417913536-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "23b67d6de87e49ef46ee370f36f4ecf723b7bb11472d79a84d6e507041767990",
+      "archive_bytes": 524,
+      "archive_sha256": "43d1f7affc12969a8fc199bd345c3f2b1d5f8e97f6183302a56e3c9d6ed8979e",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
       "name": "p02-3-native1-conditions.json",
       "archive": "raw/p02-3-native1-conditions.json.gz",
       "original_commit": null,
@@ -27441,6 +28665,4072 @@
         },
         "max_elapsed_seconds": 63.30283970801975,
         "max_extra_rss_upper_bound_bytes": 4538368
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux311-installation.json",
+      "archive": "raw/p02-4-ci44839917767-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "75975b70ef251398eb3421bcf291850b0ab80df3f3a1d259ba4cd2c2463f1b1e",
+      "archive_bytes": 516,
+      "archive_sha256": "c68dabc19c1466028937ab39a1d22e557e340327b0b0bda23ed0f88baa4b9c24",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-4-ci44839917767-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "4f9700ff13d4b58cdb4f44640834e72335be512f2a79e769d90dbca2bfd38d8b",
+      "archive_bytes": 244,
+      "archive_sha256": "6942e272999288546354d51c07185aa8dbcc2d3d82838d2f79205c36c464a8a6",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "report_sha256": "1919388e94a262940cd197ce73ac124ca7e8c0cd1078e238fc536b0ecad0eb2e",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-4-ci44839917767-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 783,
+      "content_sha256": "238ea8620eb5bae24c3092d0eeb39f917a50293ed248b5a8b98308dffd917753",
+      "archive_bytes": 435,
+      "archive_sha256": "f4ed2e9c51e5a22e31e2add0369c722318e98332a114f23090b91504bcae50dc",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "diagnostic_budget_exceeded",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44839917767",
+        "passed": false,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 40.04426999995303,
+          "candidate/version": 40.15152099987063,
+          "candidate/context": 169.18959199983874,
+          "candidate/cache": 220.00629600006505,
+          "baseline/help": 40.008264999869425,
+          "baseline/version": 39.997782999989795,
+          "baseline/context": 169.09499899998082,
+          "baseline/cache": 219.67285599998831
+        },
+        "report_sha256": "1919388e94a262940cd197ce73ac124ca7e8c0cd1078e238fc536b0ecad0eb2e"
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux311-startup.json",
+      "archive": "raw/p02-4-ci44839917767-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 404506,
+      "content_sha256": "1919388e94a262940cd197ce73ac124ca7e8c0cd1078e238fc536b0ecad0eb2e",
+      "archive_bytes": 126367,
+      "archive_sha256": "6d7901fb7d7f63d5012d90dddf20fd54d04eaf378c193796ed151cb60b577a2c",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 40.04426999995303,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 40.15152099987063,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 169.18959199983874,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 220.00629600006505,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 40.008264999869425,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 39.997782999989795,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 169.09499899998082,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 219.67285599998831,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux314-installation.json",
+      "archive": "raw/p02-4-ci44839917767-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1403,
+      "content_sha256": "bc5650f30e963f3e3d3d74d91f294cc82ebdd6cf405fe679ebc69546eebcda53",
+      "archive_bytes": 515,
+      "archive_sha256": "3ef45b4e710854208fdab1c4dc5a3848ccb2d9b326fba1ad2eeba630fc5c254f",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-macos311-installation.json",
+      "archive": "raw/p02-4-ci44839917767-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "84847b9c087a42bb003ec1c1cdcc3e3de1ac6395da8132cd84203e7ad3537764",
+      "archive_bytes": 523,
+      "archive_sha256": "23aa9b00b49c319b87adbe87c1990175b8f6272aca69a8c11f6760ade4a220c5",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux311-installation.json",
+      "archive": "raw/p02-4-ci44843638117-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1403,
+      "content_sha256": "76175b5e332b28ef4e0c7e35ec3b018af3df760b14ef50e444af7ff55090d1e9",
+      "archive_bytes": 514,
+      "archive_sha256": "77ffc7248165e34c446d102fde8f5700b396486d0be768787bd7297edb081824",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-4-ci44843638117-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "d3871755f9fe7fc033b0ad484bb7639da044c0b02d3e87b2a198a66f1c70fef9",
+      "archive_bytes": 246,
+      "archive_sha256": "97654beed3621884f70979dc231d848e0e90483dc88990bed849ff0af3b4226d",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "report_sha256": "0a2464856a1adf9d3aa649239e7566bf90c0c61098ed541902d153f1cad00c2f",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-4-ci44843638117-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 761,
+      "content_sha256": "b59e3efa2e59fdae408477d1ceb0523e5a362d2460128f97f5ff34ee56391d1c",
+      "archive_bytes": 429,
+      "archive_sha256": "84e7bd3a39dda3b7286b4353b23cadb42f7358938e2d6152999a3af28a524877",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "passed",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44843638117",
+        "passed": true,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 28.355963999956657,
+          "candidate/version": 27.0060719999492,
+          "candidate/context": 120.08442900014415,
+          "candidate/cache": 155.21049099993434,
+          "baseline/help": 28.09150000007321,
+          "baseline/version": 27.03920399994786,
+          "baseline/context": 119.92043600002944,
+          "baseline/cache": 154.56256599986773
+        },
+        "report_sha256": "0a2464856a1adf9d3aa649239e7566bf90c0c61098ed541902d153f1cad00c2f"
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux311-startup.json",
+      "archive": "raw/p02-4-ci44843638117-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 404556,
+      "content_sha256": "0a2464856a1adf9d3aa649239e7566bf90c0c61098ed541902d153f1cad00c2f",
+      "archive_bytes": 126254,
+      "archive_sha256": "60befa75eb92c3498afd7047af3000d8d56f1c9b4cd2dc841ddf979921da2094",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 28.355963999956657,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 27.0060719999492,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 120.08442900014415,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 155.21049099993434,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 28.09150000007321,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 27.03920399994786,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 119.92043600002944,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 154.56256599986773,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux314-installation.json",
+      "archive": "raw/p02-4-ci44843638117-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "d58fae93644e131f0c7205206a9a7ddba8c3787b57532cc2568cdab0016b2b69",
+      "archive_bytes": 517,
+      "archive_sha256": "a19eb6660d12061a9202cbd31252a24d839677168ec01c92a99a2c8aa0f3aa51",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-macos311-installation.json",
+      "archive": "raw/p02-4-ci44843638117-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "84847b9c087a42bb003ec1c1cdcc3e3de1ac6395da8132cd84203e7ad3537764",
+      "archive_bytes": 523,
+      "archive_sha256": "23aa9b00b49c319b87adbe87c1990175b8f6272aca69a8c11f6760ade4a220c5",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-download.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 593658,
+      "content_sha256": "2303616a81fd385e693a0c6b0ce2bb438013df03791195b726ad8904704c3d88",
+      "archive_bytes": 169041,
+      "archive_sha256": "8d3ecb0fea729fd8fb403431be0468d2f420c9436cbb126c43773186a05718eb",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 131072,
+          "passed": true
+        },
+        "max_elapsed_seconds": 6.4541733140001725,
+        "max_extra_rss_upper_bound_bytes": 1478656
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-installation.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1403,
+      "content_sha256": "601f1209719800f4a85a460cc5fae60b472dbd31cd23a9fe296eec384aed48b4",
+      "archive_bytes": 514,
+      "archive_sha256": "abe35ec21f609f72f1e225412174b6e747f758797da7a7cb7f87283febda6e63",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "7712ce1e18bc244db581c948d38405db1aad11f0b9255e179bdb87ece95d78f2",
+      "archive_bytes": 245,
+      "archive_sha256": "c796c2ab96c5f71a4828419c1a9f6f53e9717da8cacbf3ad5f58f4f32766d763",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "report_sha256": "df032d095d4001c2f97c8dfa76aa4ec82b5de852e784c7243cc17da833a555fc",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 763,
+      "content_sha256": "f1dfb61860f8409d947da5007e24c4f0d6ae5169481f802b0b3da24bb65157b8",
+      "archive_bytes": 429,
+      "archive_sha256": "7ac7257241fe135ef1a5ef86f39e691d008cb65cead6336dd4be777a6deedbc4",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "passed",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44881290695",
+        "passed": true,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 26.05811300009009,
+          "candidate/version": 25.40145699981622,
+          "candidate/context": 111.47052699993765,
+          "candidate/cache": 144.52407399994627,
+          "baseline/help": 26.081266999881336,
+          "baseline/version": 25.534807999974873,
+          "baseline/context": 111.49391499998274,
+          "baseline/cache": 145.76431099999354
+        },
+        "report_sha256": "df032d095d4001c2f97c8dfa76aa4ec82b5de852e784c7243cc17da833a555fc"
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-startup.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 404503,
+      "content_sha256": "df032d095d4001c2f97c8dfa76aa4ec82b5de852e784c7243cc17da833a555fc",
+      "archive_bytes": 126045,
+      "archive_sha256": "88762a0d9f6c9d7257a144c102aa2876fe8232b82cb00c2d2188001f4afb32a7",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 26.05811300009009,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 25.40145699981622,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 111.47052699993765,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 144.52407399994627,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 26.081266999881336,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 25.534807999974873,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 111.49391499998274,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 145.76431099999354,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-stream.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 113753,
+      "content_sha256": "0d700deee4315c47191e71967d408afaabd9288a3451bbd9d561b7c2677af12e",
+      "archive_bytes": 13752,
+      "archive_sha256": "3dcc204f4f72fe5b0302bb88c02fc0bd9e0998f4a1f16b082c93f63ff3b9f928",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            655360,
+            524288
+          ],
+          "upper_bound_bytes": [
+            266240,
+            655360,
+            524288
+          ],
+          "span_upper_bound_bytes": 655360,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 50806784,
+            "pretransfer_peak_rss_bytes": 51073024,
+            "peak_rss_bytes": 51073024,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 266240,
+            "elapsed_seconds": 0.04962983599989457,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 45137920,
+            "pretransfer_peak_rss_bytes": 45137920,
+            "peak_rss_bytes": 45793280,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 0.7001785930001461,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 45072384,
+            "pretransfer_peak_rss_bytes": 45072384,
+            "peak_rss_bytes": 45596672,
+            "extra_rss_lower_bound_bytes": 524288,
+            "extra_rss_upper_bound_bytes": 524288,
+            "elapsed_seconds": 2.7953123730001153,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-upload.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1409955,
+      "content_sha256": "4bdc96e6178762884aa78df9eea97722785a2039401c02ff36847dee9240492d",
+      "archive_bytes": 291055,
+      "archive_sha256": "113f93294766a8270053fa4580f42810643a338110192bf11f80c9e969e97053",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 794624,
+          "passed": true
+        },
+        "max_elapsed_seconds": 68.6764190639999,
+        "max_extra_rss_upper_bound_bytes": 3821568
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux314-installation.json",
+      "archive": "raw/p02-4-ci44881290695-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "2ea314a5f8fd8729b9d0685929cb0a2d00d9f3082a5f61ad4a41a3d9ba047729",
+      "archive_bytes": 516,
+      "archive_sha256": "17f9c251448c2c9402d155057656f49180d09076cba449fea77267bf964054ca",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-macos311-installation.json",
+      "archive": "raw/p02-4-ci44881290695-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "54114237f1fcf60612df93e5189ff0fd0e8407bc945fc8bc4e7cfd4e6fbd1599",
+      "archive_bytes": 523,
+      "archive_sha256": "6df0ba01140bf3b4b7ef66a377aca781e83644ab021628bf0840ef95c7cc427f",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-download.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 593642,
+      "content_sha256": "457b1dbeae69546cd039bac367d9d4a19f078225810c641ee7cfe850c21f696f",
+      "archive_bytes": 169073,
+      "archive_sha256": "28928426d414b7fb32794f63a590bbcaab9fac88aa24e23ce4206ca127594716",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 131072,
+          "passed": true
+        },
+        "max_elapsed_seconds": 10.25502036800026,
+        "max_extra_rss_upper_bound_bytes": 1728512
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-installation.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "0104bd482709486d7ae4f3ed0ba39ededbe01a9c700cb894065e0440a6f329c1",
+      "archive_bytes": 518,
+      "archive_sha256": "d1fdfefb09767ad22ba34290ee4e4d792386c73c5a79f2cf831baa9f982d1801",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "0592afd675ef32232c6e64fdf2529ccb1ab4e61349af0b270c37767d16fd6acb",
+      "archive_bytes": 246,
+      "archive_sha256": "cc78cd0fff477ad29842bd4b1c183838be143e5c4d5dcca2cbeb5a831876f1da",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "report_sha256": "a60db7db635da29e6530dd5d7eb72fac9d9334bb1cacc59b6ac8de04873cd364",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 761,
+      "content_sha256": "0563f62e8a9aa863a9b04c3595d7864e4ac849c7c2eb65dcac174a128a8eaec2",
+      "archive_bytes": 428,
+      "archive_sha256": "0731f5cab74d83db2ed589056b63fd168fbc9040c5ae65d635b4be55b88462b3",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "passed",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44894864098",
+        "passed": true,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 31.13549799991233,
+          "candidate/version": 25.83549199994195,
+          "candidate/context": 125.30886800004737,
+          "candidate/cache": 155.57603999991443,
+          "baseline/help": 31.27482299987605,
+          "baseline/version": 25.85286100020312,
+          "baseline/context": 119.19593099992198,
+          "baseline/cache": 176.71491500004777
+        },
+        "report_sha256": "a60db7db635da29e6530dd5d7eb72fac9d9334bb1cacc59b6ac8de04873cd364"
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-startup.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 404565,
+      "content_sha256": "a60db7db635da29e6530dd5d7eb72fac9d9334bb1cacc59b6ac8de04873cd364",
+      "archive_bytes": 126361,
+      "archive_sha256": "0f29d3b2cdd2cd186d1e54ea17f9e4e32c8ddf322264e27a93df80596a9f80ec",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 31.13549799991233,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 25.83549199994195,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 125.30886800004737,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 155.57603999991443,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 31.27482299987605,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 25.85286100020312,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 119.19593099992198,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 176.71491500004777,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-stream.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 113759,
+      "content_sha256": "0496458d0ae18bae59aa0f0951b39e333252cb8dde2e0a638c5cae11dc622f93",
+      "archive_bytes": 13746,
+      "archive_sha256": "2001150a71b915de51ab0c2fa0ecf9585244278c92700c4820d4beabfda5c1bf",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            524288,
+            786432
+          ],
+          "upper_bound_bytes": [
+            106496,
+            524288,
+            786432
+          ],
+          "span_upper_bound_bytes": 786432,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 50536448,
+            "pretransfer_peak_rss_bytes": 50642944,
+            "peak_rss_bytes": 50642944,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 106496,
+            "elapsed_seconds": 0.04497816299999613,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 44965888,
+            "pretransfer_peak_rss_bytes": 44965888,
+            "peak_rss_bytes": 45490176,
+            "extra_rss_lower_bound_bytes": 524288,
+            "extra_rss_upper_bound_bytes": 524288,
+            "elapsed_seconds": 0.69805293599984,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 44990464,
+            "pretransfer_peak_rss_bytes": 44990464,
+            "peak_rss_bytes": 45776896,
+            "extra_rss_lower_bound_bytes": 786432,
+            "extra_rss_upper_bound_bytes": 786432,
+            "elapsed_seconds": 2.7032179930001803,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-upload.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1409919,
+      "content_sha256": "eefc26dd4f68a5043cb023dce5bad53c0eb31df9c6efc860268f063f3c827a8a",
+      "archive_bytes": 291471,
+      "archive_sha256": "1930bb53f21124ad5e8ff397b75319082caaab183d1caf3f30be90b05e4dd734",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 786432,
+          "passed": true
+        },
+        "max_elapsed_seconds": 71.7581376600001,
+        "max_extra_rss_upper_bound_bytes": 4063232
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux314-installation.json",
+      "archive": "raw/p02-4-ci44894864098-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "8bb392822a50f0960bfb322234c1aa07b3cc6520ffe5e95dc93bfd1aa713f6f3",
+      "archive_bytes": 518,
+      "archive_sha256": "1b1f5d0fca1f8237e6c93138f50c78d5c793075973ea4630b98bf1fd2efadd67",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-macos311-installation.json",
+      "archive": "raw/p02-4-ci44894864098-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "af23013abde801ecf19a74ef2c67da2a9541838bc1b20e44f1821e23435d7dee",
+      "archive_bytes": 525,
+      "archive_sha256": "01e417c23177fb235e2faf64e2326ffb6039984393e527c5f45ed475be89cd5c",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-installation.json",
+      "archive": "raw/p02-5-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1411,
+      "content_sha256": "3b34ec1fa6e1e4d53a68bc6b4618b0d9d9beff351bcf530ef43a881dfa968dbb",
+      "archive_bytes": 515,
+      "archive_sha256": "0dc5b7a276addd71c24701135a0987c6ab4b1be04d0d1611cfceb947114193a5",
+      "summary": {
+        "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-native14-conditions.json",
+      "archive": "raw/p02-5-native14-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 4864,
+      "content_sha256": "04e987ddb9edcd1d1e2be434598e29fbe7c2a30625741be182813f10763e97a9",
+      "archive_bytes": 836,
+      "archive_sha256": "5518a26ff90171c8870c3cfa7f9379443a50bae43480419c8be5f338c47266dd",
+      "summary": {
+        "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native15-conditions.json",
+      "archive": "raw/p02-5-native15-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 4225,
+      "content_sha256": "dd785f691a8ab844eb239a9627546d3f69e7f4422eeeb4623d1c1542145f9c97",
+      "archive_bytes": 752,
+      "archive_sha256": "e509952cd36d7a4e897f4e97c679cf9091a3a8000159c26d980f4bacaf19b7ec",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native15-host-observation.json",
+      "archive": "raw/p02-5-native15-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1266,
+      "content_sha256": "167c7bdd3169ad0c3e2acc59831daa833a68c66045188b0e618fa7a04afda42d",
+      "archive_bytes": 357,
+      "archive_sha256": "270b52eb3b42dfa4a10f9c73c278afb499cc60174330380fbbefd7e0a2dce860",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-native15-isolated-upload-conditions.json",
+      "archive": "raw/p02-5-native15-isolated-upload-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 7199,
+      "content_sha256": "88b69e20682565b3235c771d3283f157bd8f8e19d3e5e88a41b592ba8c3effda",
+      "archive_bytes": 776,
+      "archive_sha256": "93ae28b820fe3332880910a6fa7c0acff89db3191950efe75b80105868fa0c1f",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_upload_isolation_observation"
+      }
+    },
+    {
+      "name": "p02-5-native15-upload-host-conditions.json",
+      "archive": "raw/p02-5-native15-upload-host-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 10906,
+      "content_sha256": "e8a9a387da101cced8723719801404a0290733c5571f0f3b92693f7e9c3344ce",
+      "archive_bytes": 1016,
+      "archive_sha256": "b84c97f21767a37e300085fc1bfac463a2e33cf1b12d4dae0bc9934c1a707cc3",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_upload_isolation_observation"
+      }
+    },
+    {
+      "name": "p02-5-native16-conditions.json",
+      "archive": "raw/p02-5-native16-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 3841,
+      "content_sha256": "d296a38a548c7a98c5eda00c88258b2c875583dfc61e982cffc5c89848d8528c",
+      "archive_bytes": 628,
+      "archive_sha256": "39631a39d78876bb2a77cf0ff9447bea7fe64de166b633304d639909d0b7c50d",
+      "summary": {
+        "source_commit": "bbc1c842a2b63c6527275e5719240e90770ed6de",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native16-host-observation.json",
+      "archive": "raw/p02-5-native16-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 784,
+      "content_sha256": "3ef3040a76d60a09bddc7d79bb3ff0e73cb8fd2181a02347142b5f5a947ef454",
+      "archive_bytes": 279,
+      "archive_sha256": "80b25a1b30fa085dd86774b1c6f92e0a9e59ce4afae440f66c00d63c7605536f",
+      "summary": {
+        "source_commit": "bbc1c842a2b63c6527275e5719240e90770ed6de",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-native17-conditions.json",
+      "archive": "raw/p02-5-native17-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 3841,
+      "content_sha256": "885a4d96e85ef9f660ae663622a6c484f3a953e07f1306a3a552f92c9288a146",
+      "archive_bytes": 627,
+      "archive_sha256": "4ecf52a1fe98e0c18884eb9c9be59a80afe640950b0cdc503b497e7e77b0b264",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native17-host-observation.json",
+      "archive": "raw/p02-5-native17-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 782,
+      "content_sha256": "efccf39240418deaba50902f32fc0daa50e7f056ef28d1a22f50cd78f8bc3f68",
+      "archive_bytes": 277,
+      "archive_sha256": "66d0baf6535f89afe8d038c1282588899b6eb9b817714e57cc87df61301ea944",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-native18-conditions.json",
+      "archive": "raw/p02-5-native18-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 4946,
+      "content_sha256": "7603b60b307bf9d9fb3b623f5e4733b0cbdbeaff9231f4d940fff505a2b47b1d",
+      "archive_bytes": 751,
+      "archive_sha256": "305be7ec3e1959bc20227128abae7e432b7bc51027444126093119d53d00d844",
+      "summary": {
+        "source_commit": "46c962c2c7d2e782eb4b42f9cded40bf82e3adde",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native18-host-observation.json",
+      "archive": "raw/p02-5-native18-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1036,
+      "content_sha256": "5afdc4b480e36f9277b469fd02ff17ea72b523b9435e35c6b277e0abdf7acc18",
+      "archive_bytes": 322,
+      "archive_sha256": "d475948dc833283a3eaec6c4677ac145999889ea588ad947d09361c857a07a80",
+      "summary": {
+        "source_commit": "46c962c2c7d2e782eb4b42f9cded40bf82e3adde",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-conditions.json",
+      "archive": "raw/p02-5-native19-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 8714,
+      "content_sha256": "dfe34dbd5ab888152704f2bd3b62367954d75880a357c07ee15c04b41f46595e",
+      "archive_bytes": 1016,
+      "archive_sha256": "81f3effe53f04b59cdb1b49ca3d5f5605c1ee0cfd76b2f81536be278c1292a0a",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-host-observation.json",
+      "archive": "raw/p02-5-native19-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 2488,
+      "content_sha256": "ddb041d217a232200836ddf420f0c71d6c20e8116ec9437ddd084184c7d5bd03",
+      "archive_bytes": 426,
+      "archive_sha256": "d4f7d8811970cd376d01dee799a53ad549abf878505b8c7f8d968b6475a6ea57",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-retry1-conditions.json",
+      "archive": "raw/p02-5-native19-retry1-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 689,
+      "content_sha256": "61fe79cad0c01d454a789cb76c8159eaa12b6d79d2ad109078e4526828ca9b2c",
+      "archive_bytes": 387,
+      "archive_sha256": "c9d1aedcbd69992423e08d6160b7b7d9094dcca52654e3f08b5a09f9a586e422",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-retry1-host-observation.json",
+      "archive": "raw/p02-5-native19-retry1-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1594,
+      "content_sha256": "ceb96e6d4f41f00e27ee9e9ae2a091aa06237346130cf49b15c5dadd32b31869",
+      "archive_bytes": 352,
+      "archive_sha256": "bdc22a327ad08a96b707caeaa275d4b538a92e1d49785e27a60dc5f328a7c1a7",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-retry2-conditions.json",
+      "archive": "raw/p02-5-native19-retry2-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 690,
+      "content_sha256": "53810adbd26bca44e54892c6da61b9b6a3e8f01fa0cb05517be7d4dedee71480",
+      "archive_bytes": 388,
+      "archive_sha256": "b0a1dd44d9017a5fd63ca302301c7e7c31c54ad062beeaa7efbcc4019b1743e6",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-retry2-host-observation.json",
+      "archive": "raw/p02-5-native19-retry2-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1411,
+      "content_sha256": "762ba1183124d4a04b74124807e264a63bb0716e1b293c8a09e89405cfec76b7",
+      "archive_bytes": 338,
+      "archive_sha256": "b8f05634802a448bb3b2a4da629d7e70d7d8f30d64d625e410e85bdfb7b0ecc6",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-retry3-conditions.json",
+      "archive": "raw/p02-5-native19-retry3-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 526,
+      "content_sha256": "2783a784bf358bda0cdb68b1eba5a7aa247c1617147ab4b24fc09750121f54a2",
+      "archive_bytes": 356,
+      "archive_sha256": "0c85b987021c6f1d9c3da46403581dfe27ceda09450bb50c0798120a9d1c4f5a",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-retry3-host-observation.json",
+      "archive": "raw/p02-5-native19-retry3-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 714,
+      "content_sha256": "42229f9ff4178d96b4cbc325be3e79a3c2b61b3aca7cefab6b3f08615c54f2dc",
+      "archive_bytes": 284,
+      "archive_sha256": "53b44decb707d67d930f3c48aa3f558e54b10142b2a182f62fbdc1754d847558",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-retry4-conditions.json",
+      "archive": "raw/p02-5-native19-retry4-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 525,
+      "content_sha256": "b236be4617ccf57d088dfeb63b3da48d51897d263cc6e42bdc75a69c4d59284c",
+      "archive_bytes": 357,
+      "archive_sha256": "8fdf4ca787b499974a953db67ab48fdb98caae52ac9b9e2efc339bf398929807",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-retry4-host-observation.json",
+      "archive": "raw/p02-5-native19-retry4-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 343,
+      "content_sha256": "083c8daeab408afdf8d816d1491267391037ad2ac8ee0673dc89725deeeff8a4",
+      "archive_bytes": 227,
+      "archive_sha256": "33451fcf6f972963ec304f2ea4f09052abbab091737990d4a18981706b5985f3",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-native20-conditions.json",
+      "archive": "raw/p02-5-native20-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 3839,
+      "content_sha256": "4b5adbe87f37d87d210a75e9b9db2c3456793ea474255d5dd2542c07592081f3",
+      "archive_bytes": 625,
+      "archive_sha256": "8158bfc476652aae84bed0951fc2574f30d6bd7e4ad48c26c303111095e1f2eb",
+      "summary": {
+        "source_commit": "ac5a997c3cda1d8642e6bea38e5d12852a71ffe7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native20-host-observation.json",
+      "archive": "raw/p02-5-native20-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 762,
+      "content_sha256": "545fb88891f32fb694529edbb08315bd3b7f154b0f35e4d774f1bd7557174a20",
+      "archive_bytes": 263,
+      "archive_sha256": "319de683ffaae2075fde322d8443f69ea60ff3234603451fd44ac6b774c1f67b",
+      "summary": {
+        "source_commit": "ac5a997c3cda1d8642e6bea38e5d12852a71ffe7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
+      "name": "p02-5-reference-datasets-14.json",
+      "archive": "raw/p02-5-reference-datasets-14.json.gz",
+      "original_commit": null,
+      "content_bytes": 720859,
+      "content_sha256": "57e7682ea0c1cf38c688151d318a64ea7771c5aaed39ae71fc89ef685a65c085",
+      "archive_bytes": 68201,
+      "archive_sha256": "dc43801826c6a6d90d39eb82398b04620ee82346a7c80cb0eb7d399a0c763fd9",
+      "summary": {
+        "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb",
+        "diagnostic_only": false,
+        "kind": "dataset-hash",
+        "cases": 24,
+        "passed": true,
+        "max_elapsed_seconds": 0.713257540948689,
+        "max_extra_rss_upper_bound_bytes": 20594688,
+        "growth": {
+          "inspect": {
+            "span_upper_bound_bytes": 32768,
+            "passed": true
+          },
+          "verify": {
+            "span_upper_bound_bytes": 622592,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-datasets-15.json",
+      "archive": "raw/p02-5-reference-datasets-15.json.gz",
+      "original_commit": null,
+      "content_bytes": 720893,
+      "content_sha256": "c6301f9d34f8cef4a7addbbb8b6b6d7038ad6719a3998614e5dcf4a4d8f7e9d7",
+      "archive_bytes": 68279,
+      "archive_sha256": "f4fb388974389d552fe213f9d4c7be506ffa1b9b3fb80b6f42f89540a76a77c2",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": false,
+        "kind": "dataset-hash",
+        "cases": 24,
+        "passed": true,
+        "max_elapsed_seconds": 0.700344083015807,
+        "max_extra_rss_upper_bound_bytes": 20578304,
+        "growth": {
+          "inspect": {
+            "span_upper_bound_bytes": 32768,
+            "passed": true
+          },
+          "verify": {
+            "span_upper_bound_bytes": 311296,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-datasets-16.json",
+      "archive": "raw/p02-5-reference-datasets-16.json.gz",
+      "original_commit": null,
+      "content_bytes": 720873,
+      "content_sha256": "07792310a69a01559a84c9c2c01e5eb85088ba88c331d7ae28a46f677a0b2232",
+      "archive_bytes": 68270,
+      "archive_sha256": "5cdb74669d6a15d1fb2b708bf71b165bd77fa52c7830958d5e38c8fb846472a8",
+      "summary": {
+        "source_commit": "bbc1c842a2b63c6527275e5719240e90770ed6de",
+        "diagnostic_only": false,
+        "kind": "dataset-hash",
+        "cases": 24,
+        "passed": true,
+        "max_elapsed_seconds": 0.7444680839544162,
+        "max_extra_rss_upper_bound_bytes": 20611072,
+        "growth": {
+          "inspect": {
+            "span_upper_bound_bytes": 655360,
+            "passed": true
+          },
+          "verify": {
+            "span_upper_bound_bytes": 475136,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-datasets-17.json",
+      "archive": "raw/p02-5-reference-datasets-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 720880,
+      "content_sha256": "e55bd73ebf2a3df1fb91463298e009a062b6e5b3024c963b9ce0c820d977f757",
+      "archive_bytes": 68311,
+      "archive_sha256": "1f56f48b5de32a4ac80005eeeea59790ff90c5631218d0465cfe7b8092f934ea",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "dataset-hash",
+        "cases": 24,
+        "passed": true,
+        "max_elapsed_seconds": 0.8181350409286097,
+        "max_extra_rss_upper_bound_bytes": 22020096,
+        "growth": {
+          "inspect": {
+            "span_upper_bound_bytes": 524288,
+            "passed": true
+          },
+          "verify": {
+            "span_upper_bound_bytes": 327680,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-datasets-18.json",
+      "archive": "raw/p02-5-reference-datasets-18.json.gz",
+      "original_commit": null,
+      "content_bytes": 720929,
+      "content_sha256": "856d941d2072e5eb3032c4fc31aa1c3aa798863b74a4a1128d5353477811457e",
+      "archive_bytes": 68395,
+      "archive_sha256": "64f1a94084d2482a5b0629e4259abcd733f2eb1e04e32e5dfa99c32add09c548",
+      "summary": {
+        "source_commit": "46c962c2c7d2e782eb4b42f9cded40bf82e3adde",
+        "diagnostic_only": false,
+        "kind": "dataset-hash",
+        "cases": 24,
+        "passed": true,
+        "max_elapsed_seconds": 1.0915244169300422,
+        "max_extra_rss_upper_bound_bytes": 21430272,
+        "growth": {
+          "inspect": {
+            "span_upper_bound_bytes": 475136,
+            "passed": true
+          },
+          "verify": {
+            "span_upper_bound_bytes": 638976,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-datasets-19.json",
+      "archive": "raw/p02-5-reference-datasets-19.json.gz",
+      "original_commit": null,
+      "content_bytes": 720928,
+      "content_sha256": "eb0bdbc4ea54e115eb989632e366c637f7d94b138bbd505235dde5595906fd5a",
+      "archive_bytes": 68404,
+      "archive_sha256": "06fb9b284ec180c4f6d2d3d409c4ca6bd0a48f7da38316b33dcac9bdaf545f7a",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "dataset-hash",
+        "cases": 24,
+        "passed": true,
+        "max_elapsed_seconds": 2.1523648330476135,
+        "max_extra_rss_upper_bound_bytes": 22085632,
+        "growth": {
+          "inspect": {
+            "span_upper_bound_bytes": 311296,
+            "passed": true
+          },
+          "verify": {
+            "span_upper_bound_bytes": 294912,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-datasets-20.json",
+      "archive": "raw/p02-5-reference-datasets-20.json.gz",
+      "original_commit": null,
+      "content_bytes": 720859,
+      "content_sha256": "127e0e5343e549d1c2f05103c2f4b19886be5554d1079441d1acdae3aead6a5c",
+      "archive_bytes": 68225,
+      "archive_sha256": "fddb8f2aac8dcdbccf3c944a8f61b02e64e9c24da46acee8dc68fdb7b2dedb49",
+      "summary": {
+        "source_commit": "ac5a997c3cda1d8642e6bea38e5d12852a71ffe7",
+        "diagnostic_only": false,
+        "kind": "dataset-hash",
+        "cases": 24,
+        "passed": true,
+        "max_elapsed_seconds": 0.6924892500974238,
+        "max_extra_rss_upper_bound_bytes": 20611072,
+        "growth": {
+          "inspect": {
+            "span_upper_bound_bytes": 16384,
+            "passed": true
+          },
+          "verify": {
+            "span_upper_bound_bytes": 16384,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-download-14.json",
+      "archive": "raw/p02-5-reference-download-14.json.gz",
+      "original_commit": null,
+      "content_bytes": 612574,
+      "content_sha256": "00a159f647607e441e92a11f17ab5eb737e1b9457a89a9942b2c1e12e45f74a5",
+      "archive_bytes": 176285,
+      "archive_sha256": "58947bb76bcdaca42e4f4334e3851225e484ea2d50d891cc744dab5167c5bb24",
+      "summary": {
+        "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 1015808,
+          "passed": true
+        },
+        "max_elapsed_seconds": 3.239605625043623,
+        "max_extra_rss_upper_bound_bytes": 2113536
+      }
+    },
+    {
+      "name": "p02-5-reference-download-15.json",
+      "archive": "raw/p02-5-reference-download-15.json.gz",
+      "original_commit": null,
+      "content_bytes": 612566,
+      "content_sha256": "1a41836a6c78519d86fb375c16abfe954fa351790969c7f3409bd157f95bfdda",
+      "archive_bytes": 176281,
+      "archive_sha256": "52f08dfde79074a7bb30ad9c7ebb872c76065c4b5ff2503c331e1b5171a2858d",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 49152,
+          "passed": true
+        },
+        "max_elapsed_seconds": 3.248912457958795,
+        "max_extra_rss_upper_bound_bytes": 1720320
+      }
+    },
+    {
+      "name": "p02-5-reference-download-16.json",
+      "archive": "raw/p02-5-reference-download-16.json.gz",
+      "original_commit": null,
+      "content_bytes": 612482,
+      "content_sha256": "e9c94dfe44dede5a166f2e7ee0830b98dc1024711e8c3ac49bba9b14adde8f35",
+      "archive_bytes": 176260,
+      "archive_sha256": "a382c475397181217db16b0db7dd61c6ae5c7a01b4bad331140cef729af092e8",
+      "summary": {
+        "source_commit": "bbc1c842a2b63c6527275e5719240e90770ed6de",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 2424832,
+          "passed": true
+        },
+        "max_elapsed_seconds": 3.787860083975829,
+        "max_extra_rss_upper_bound_bytes": 5537792
+      }
+    },
+    {
+      "name": "p02-5-reference-download-17.json",
+      "archive": "raw/p02-5-reference-download-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 612565,
+      "content_sha256": "8a354ca0f272ed8069ce0a6163c3ec02037e9e9303bf044f6db5008dadfdfc47",
+      "archive_bytes": 176224,
+      "archive_sha256": "ba6d279da70fb710e3d3096d12b1aba23c688294ef7b0c2aa02dec369bfdb7fe",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 4112384,
+          "passed": true
+        },
+        "max_elapsed_seconds": 3.545310999965295,
+        "max_extra_rss_upper_bound_bytes": 5308416
+      }
+    },
+    {
+      "name": "p02-5-reference-download-18.json",
+      "archive": "raw/p02-5-reference-download-18.json.gz",
+      "original_commit": null,
+      "content_bytes": 612573,
+      "content_sha256": "0e0077da8acf375ad8970a8fae180bb88eba5b1ffd45cbc9abb835dcdae87e4c",
+      "archive_bytes": 176241,
+      "archive_sha256": "bd94843e20bdeedeba5c18c296a701cfe1d03905f52143d9f5ef7fd363f37baa",
+      "summary": {
+        "source_commit": "46c962c2c7d2e782eb4b42f9cded40bf82e3adde",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 3899392,
+          "passed": true
+        },
+        "max_elapsed_seconds": 3.6674786250805482,
+        "max_extra_rss_upper_bound_bytes": 5193728
+      }
+    },
+    {
+      "name": "p02-5-reference-download-19.json",
+      "archive": "raw/p02-5-reference-download-19.json.gz",
+      "original_commit": null,
+      "content_bytes": 612524,
+      "content_sha256": "e69e4fa402772131a5c94891469fc14b6672a378ba15ef991719c765e7df3374",
+      "archive_bytes": 176368,
+      "archive_sha256": "0de9238652bb80c95f28ba1c300e7a46f3268b05dfab80320fa3952a59cd5593",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 3555328,
+          "passed": true
+        },
+        "max_elapsed_seconds": 6.379154375055805,
+        "max_extra_rss_upper_bound_bytes": 4997120
+      }
+    },
+    {
+      "name": "p02-5-reference-download-20.json",
+      "archive": "raw/p02-5-reference-download-20.json.gz",
+      "original_commit": null,
+      "content_bytes": 612569,
+      "content_sha256": "e9e20d53980f7dc4211a03e8db747e5c7c869f853d1c46a6716b35b137543258",
+      "archive_bytes": 176332,
+      "archive_sha256": "6c956688bc25cb8a5c3706594f4f25f12f0f0266d2637ae9fdb747f4fc1c3c15",
+      "summary": {
+        "source_commit": "ac5a997c3cda1d8642e6bea38e5d12852a71ffe7",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 1196032,
+          "passed": true
+        },
+        "max_elapsed_seconds": 3.255259291967377,
+        "max_extra_rss_upper_bound_bytes": 2293760
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-14.json",
+      "archive": "raw/p02-5-reference-jobs-14.json.gz",
+      "original_commit": null,
+      "content_bytes": 254957,
+      "content_sha256": "2e9005512d5d2f8a825ad5426140e8946256381831f1b856550339d44afa2dbb",
+      "archive_bytes": 77254,
+      "archive_sha256": "9dd73271009ba4ff1a76672fc9ef8cc0c49eb7187ee7ebf502ff283aed727618",
+      "summary": {
+        "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 108.25695807579905,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 111.8001249851659,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 162.01854194514453,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 109.16841600555927,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-15.json",
+      "archive": "raw/p02-5-reference-jobs-15.json.gz",
+      "original_commit": null,
+      "content_bytes": 254884,
+      "content_sha256": "f70e25eda745b241910981d1da501b08757d8c8c5b9ab2b9b0151f5cba06850f",
+      "archive_bytes": 77209,
+      "archive_sha256": "6374f6dcfb6086bb75c3e16bd12dd4b4c1bc19ff5a8199104e0af1fd3a2ac24a",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 98.92391599714756,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 98.80787506699562,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 151.1109999846667,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 102.61054092552513,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-16.json",
+      "archive": "raw/p02-5-reference-jobs-16.json.gz",
+      "original_commit": null,
+      "content_bytes": 254950,
+      "content_sha256": "8d801d7b89d45ceec28a84f1123fd8e64d9a37c0ba2835e6e7f0c688d91463bc",
+      "archive_bytes": 77310,
+      "archive_sha256": "8c0294f56344bd381884fef62b8af211ae2db8dde79aa1a42e1121b21a89cd74",
+      "summary": {
+        "source_commit": "bbc1c842a2b63c6527275e5719240e90770ed6de",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 112.54224996082485,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 142.05483300611377,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 167.1724170446396,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 118.67770797107369,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-17.json",
+      "archive": "raw/p02-5-reference-jobs-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 254960,
+      "content_sha256": "0a0dc4983a3262acf22c99df51d0d2398f3021c230013e03da91481d69b8c49a",
+      "archive_bytes": 77317,
+      "archive_sha256": "4406a8bd7e4d6d7319185423fa63a4581f74a4bda6e0cac858df9627c652fd8c",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 123.4820419922471,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 117.59062495548278,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 185.03716692794114,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 146.27483405638486,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-18.json",
+      "archive": "raw/p02-5-reference-jobs-18.json.gz",
+      "original_commit": null,
+      "content_bytes": 254959,
+      "content_sha256": "3c324177207313949c6129a2936271844b62336e7cc456f1cdf75b02c7a61fb4",
+      "archive_bytes": 77298,
+      "archive_sha256": "e3dbbeddf7b4c449e0fd46913bfdcb3af96594ac4e001efdb4cdba2db5575fa5",
+      "summary": {
+        "source_commit": "46c962c2c7d2e782eb4b42f9cded40bf82e3adde",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 116.73508305102587,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 135.15999994706362,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 177.13649990037084,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 126.69283302966505,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-19-host-load-rejected.json",
+      "archive": "raw/p02-5-reference-jobs-19-host-load-rejected.json.gz",
+      "original_commit": null,
+      "content_bytes": 254931,
+      "content_sha256": "2029f9e990cca8ab2a6537b5dbc1bdf6e86a8722873539466bc268c2ee0b1aa3",
+      "archive_bytes": 77430,
+      "archive_sha256": "d3984c2a2365d948f7212831c74b4fbb7d518aac8b3b15ab6398e6d4d73540ae",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 546.0964580997825,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 463.13504222780466,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 324.68008319847286,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 246.33962498046458,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": false
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-19-retry-1.json",
+      "archive": "raw/p02-5-reference-jobs-19-retry-1.json.gz",
+      "original_commit": null,
+      "content_bytes": 254948,
+      "content_sha256": "94bb8c4318ff5b22827220bfbd57be75b5c144342ca3bcd92570e52f415e05e1",
+      "archive_bytes": 77397,
+      "archive_sha256": "4d12fd806af4bcd150e6eaa0dbc4e52cf0561a969f42d7ad1c1cd045b2ab857b",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 380.9239170514047,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 292.1591659542173,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 387.7100001554936,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 263.20162508636713,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": false
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-19.json",
+      "archive": "raw/p02-5-reference-jobs-19.json.gz",
+      "original_commit": null,
+      "content_bytes": 254986,
+      "content_sha256": "09ae39a8cb79690a5aa71003c32bc201776e31698089090cc9805091a5183b17",
+      "archive_bytes": 77355,
+      "archive_sha256": "c363a7cd841815e1a1c96bf4d7ecd78a46dd33ec4b03109a7a5c156e3a9aa810",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 132.0255829486996,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 125.61891693621874,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 187.6030839048326,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 160.9750830102712,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-20.json",
+      "archive": "raw/p02-5-reference-jobs-20.json.gz",
+      "original_commit": null,
+      "content_bytes": 254886,
+      "content_sha256": "41071f21f018c910430e0bdc0077884aed05ac92eb5cfaed495e323a2e2a3e45",
+      "archive_bytes": 77250,
+      "archive_sha256": "386f7ed9a40457ffa20ed5e6764b124b505f8e51a1bdd4c78355ea7e090de464",
+      "summary": {
+        "source_commit": "ac5a997c3cda1d8642e6bea38e5d12852a71ffe7",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 100.37233307957649,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 99.3934168945998,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 146.3264999911189,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 102.69404109567404,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "p02-5-reference-raw-14.json",
+      "archive": "raw/p02-5-reference-raw-14.json.gz",
+      "original_commit": null,
+      "content_bytes": 119740,
+      "content_sha256": "adf273846af572c43bf50ec7f532bd0e74dc0b64df8185c48aa9cd382c8b2f98",
+      "archive_bytes": 14345,
+      "archive_sha256": "2bd0ffca1540d0c14f5437b32310a318b852ab9b179cdb0c473d6d19606b2f2b",
+      "summary": {
+        "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "darwin.MACH_TASK_BASIC_INFO.resident_size",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "bytes",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            737280,
+            1261568
+          ],
+          "upper_bound_bytes": [
+            0,
+            737280,
+            1261568
+          ],
+          "span_upper_bound_bytes": 1261568,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 56311808,
+            "pretransfer_peak_rss_bytes": 56311808,
+            "peak_rss_bytes": 56311808,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 0,
+            "elapsed_seconds": 0.02541562495753169,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 48726016,
+            "pretransfer_peak_rss_bytes": 48726016,
+            "peak_rss_bytes": 49463296,
+            "extra_rss_lower_bound_bytes": 737280,
+            "extra_rss_upper_bound_bytes": 737280,
+            "elapsed_seconds": 0.40665283298585564,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 48873472,
+            "pretransfer_peak_rss_bytes": 48873472,
+            "peak_rss_bytes": 50135040,
+            "extra_rss_lower_bound_bytes": 1261568,
+            "extra_rss_upper_bound_bytes": 1261568,
+            "elapsed_seconds": 1.6174487080425024,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-raw-15.json",
+      "archive": "raw/p02-5-reference-raw-15.json.gz",
+      "original_commit": null,
+      "content_bytes": 119751,
+      "content_sha256": "991c34c667828187d121d8422d52e266de2a0c53c2575bc9a60147a3c3ca9807",
+      "archive_bytes": 14351,
+      "archive_sha256": "1fe44a3a2fea1e526c7846735be2858709fa545ac88b841f70f8e2f25fbdaf85",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "darwin.MACH_TASK_BASIC_INFO.resident_size",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "bytes",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            16384,
+            81920,
+            1277952
+          ],
+          "upper_bound_bytes": [
+            16384,
+            81920,
+            1277952
+          ],
+          "span_upper_bound_bytes": 1261568,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 56295424,
+            "pretransfer_peak_rss_bytes": 56295424,
+            "peak_rss_bytes": 56311808,
+            "extra_rss_lower_bound_bytes": 16384,
+            "extra_rss_upper_bound_bytes": 16384,
+            "elapsed_seconds": 0.025554416934028268,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 48660480,
+            "pretransfer_peak_rss_bytes": 48660480,
+            "peak_rss_bytes": 48742400,
+            "extra_rss_lower_bound_bytes": 81920,
+            "extra_rss_upper_bound_bytes": 81920,
+            "elapsed_seconds": 0.3917514589847997,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 48742400,
+            "pretransfer_peak_rss_bytes": 48742400,
+            "peak_rss_bytes": 50020352,
+            "extra_rss_lower_bound_bytes": 1277952,
+            "extra_rss_upper_bound_bytes": 1277952,
+            "elapsed_seconds": 1.581899999990128,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-raw-16.json",
+      "archive": "raw/p02-5-reference-raw-16.json.gz",
+      "original_commit": null,
+      "content_bytes": 119744,
+      "content_sha256": "5ae763a15a6e9013617f3baf17b53c56ac740f0a474b51e3f1c6b146dfb3b34a",
+      "archive_bytes": 14344,
+      "archive_sha256": "3b634b60bdb1028f168cd57e5200c95e4e5c3ff782ed2c139bff59174ea89e21",
+      "summary": {
+        "source_commit": "bbc1c842a2b63c6527275e5719240e90770ed6de",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "darwin.MACH_TASK_BASIC_INFO.resident_size",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "bytes",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            32768,
+            327680,
+            786432
+          ],
+          "upper_bound_bytes": [
+            32768,
+            327680,
+            786432
+          ],
+          "span_upper_bound_bytes": 753664,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 56459264,
+            "pretransfer_peak_rss_bytes": 56459264,
+            "peak_rss_bytes": 56492032,
+            "extra_rss_lower_bound_bytes": 32768,
+            "extra_rss_upper_bound_bytes": 32768,
+            "elapsed_seconds": 0.029004332958720624,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 48906240,
+            "pretransfer_peak_rss_bytes": 48906240,
+            "peak_rss_bytes": 49233920,
+            "extra_rss_lower_bound_bytes": 327680,
+            "extra_rss_upper_bound_bytes": 327680,
+            "elapsed_seconds": 0.4231258330401033,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 48939008,
+            "pretransfer_peak_rss_bytes": 48939008,
+            "peak_rss_bytes": 49725440,
+            "extra_rss_lower_bound_bytes": 786432,
+            "extra_rss_upper_bound_bytes": 786432,
+            "elapsed_seconds": 1.708509000018239,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-raw-17.json",
+      "archive": "raw/p02-5-reference-raw-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 119759,
+      "content_sha256": "962ae73b3d4e8534862356c6f7fc2b1c7e2fa97288e2783c4935b9ceed59d9b7",
+      "archive_bytes": 14364,
+      "archive_sha256": "62cce2618b0dc18a6e4bae499e2523cd31597381ec623c0d92b50dd8ecd1cffe",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "darwin.MACH_TASK_BASIC_INFO.resident_size",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "bytes",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            180224,
+            393216,
+            1048576
+          ],
+          "upper_bound_bytes": [
+            180224,
+            393216,
+            1048576
+          ],
+          "span_upper_bound_bytes": 868352,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 56623104,
+            "pretransfer_peak_rss_bytes": 56623104,
+            "peak_rss_bytes": 56803328,
+            "extra_rss_lower_bound_bytes": 180224,
+            "extra_rss_upper_bound_bytes": 180224,
+            "elapsed_seconds": 0.029361500055529177,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 48693248,
+            "pretransfer_peak_rss_bytes": 48693248,
+            "peak_rss_bytes": 49086464,
+            "extra_rss_lower_bound_bytes": 393216,
+            "extra_rss_upper_bound_bytes": 393216,
+            "elapsed_seconds": 0.4172485419549048,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 49070080,
+            "pretransfer_peak_rss_bytes": 49070080,
+            "peak_rss_bytes": 50118656,
+            "extra_rss_lower_bound_bytes": 1048576,
+            "extra_rss_upper_bound_bytes": 1048576,
+            "elapsed_seconds": 1.6845852920087054,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-raw-18.json",
+      "archive": "raw/p02-5-reference-raw-18.json.gz",
+      "original_commit": null,
+      "content_bytes": 119735,
+      "content_sha256": "ae271d0e683fd32cb9f946826772a2d4e5b90c3a8b3f389206b71f9eb8207aeb",
+      "archive_bytes": 14344,
+      "archive_sha256": "915372f28c83ad0fb7c7e8e26abca55351069ac809bab9d7a6d49a13117d9549",
+      "summary": {
+        "source_commit": "46c962c2c7d2e782eb4b42f9cded40bf82e3adde",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "darwin.MACH_TASK_BASIC_INFO.resident_size",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "bytes",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            393216,
+            458752
+          ],
+          "upper_bound_bytes": [
+            0,
+            393216,
+            458752
+          ],
+          "span_upper_bound_bytes": 458752,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 56836096,
+            "pretransfer_peak_rss_bytes": 56836096,
+            "peak_rss_bytes": 56836096,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 0,
+            "elapsed_seconds": 0.02769300004001707,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 48742400,
+            "pretransfer_peak_rss_bytes": 48742400,
+            "peak_rss_bytes": 49135616,
+            "extra_rss_lower_bound_bytes": 393216,
+            "extra_rss_upper_bound_bytes": 393216,
+            "elapsed_seconds": 0.43353308306541294,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 48693248,
+            "pretransfer_peak_rss_bytes": 48693248,
+            "peak_rss_bytes": 49152000,
+            "extra_rss_lower_bound_bytes": 458752,
+            "extra_rss_upper_bound_bytes": 458752,
+            "elapsed_seconds": 1.7032907080138102,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-raw-19.json",
+      "archive": "raw/p02-5-reference-raw-19.json.gz",
+      "original_commit": null,
+      "content_bytes": 119752,
+      "content_sha256": "86f5b8d410d5548816dccefef7ab26013ff90ebe62231d2c02c6509963aba1cc",
+      "archive_bytes": 14367,
+      "archive_sha256": "fcd77ee8b1449c757d5ec636b080ba1cd4cc6f1c74e20abe40004911549df5ec",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "darwin.MACH_TASK_BASIC_INFO.resident_size",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "bytes",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            442368,
+            933888,
+            966656
+          ],
+          "upper_bound_bytes": [
+            442368,
+            933888,
+            966656
+          ],
+          "span_upper_bound_bytes": 524288,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 56705024,
+            "pretransfer_peak_rss_bytes": 56705024,
+            "peak_rss_bytes": 57147392,
+            "extra_rss_lower_bound_bytes": 442368,
+            "extra_rss_upper_bound_bytes": 442368,
+            "elapsed_seconds": 0.04159637517295778,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 49119232,
+            "pretransfer_peak_rss_bytes": 49119232,
+            "peak_rss_bytes": 50053120,
+            "extra_rss_lower_bound_bytes": 933888,
+            "extra_rss_upper_bound_bytes": 933888,
+            "elapsed_seconds": 0.5259961248375475,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 49004544,
+            "pretransfer_peak_rss_bytes": 49004544,
+            "peak_rss_bytes": 49971200,
+            "extra_rss_lower_bound_bytes": 966656,
+            "extra_rss_upper_bound_bytes": 966656,
+            "elapsed_seconds": 2.88016074988991,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-raw-20.json",
+      "archive": "raw/p02-5-reference-raw-20.json.gz",
+      "original_commit": null,
+      "content_bytes": 119726,
+      "content_sha256": "4fc4910f4e07141cfef1fccc065d13474acf81a6394cc15745b6e3f21ce557bb",
+      "archive_bytes": 14343,
+      "archive_sha256": "c925bef85264f3152c239d7fb065ea4d1adbb90b367546e737c6747b2573862f",
+      "summary": {
+        "source_commit": "ac5a997c3cda1d8642e6bea38e5d12852a71ffe7",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "darwin.MACH_TASK_BASIC_INFO.resident_size",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "bytes",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            98304,
+            81920
+          ],
+          "upper_bound_bytes": [
+            0,
+            98304,
+            81920
+          ],
+          "span_upper_bound_bytes": 98304,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 56393728,
+            "pretransfer_peak_rss_bytes": 56393728,
+            "peak_rss_bytes": 56393728,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 0,
+            "elapsed_seconds": 0.026287916116416454,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 48906240,
+            "pretransfer_peak_rss_bytes": 48906240,
+            "peak_rss_bytes": 49004544,
+            "extra_rss_lower_bound_bytes": 98304,
+            "extra_rss_upper_bound_bytes": 98304,
+            "elapsed_seconds": 0.3987779160961509,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 48791552,
+            "pretransfer_peak_rss_bytes": 48791552,
+            "peak_rss_bytes": 48873472,
+            "extra_rss_lower_bound_bytes": 81920,
+            "extra_rss_upper_bound_bytes": 81920,
+            "elapsed_seconds": 1.5737307909876108,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-14.json",
+      "archive": "raw/p02-5-reference-startup-14.json.gz",
+      "original_commit": null,
+      "content_bytes": 413749,
+      "content_sha256": "7c50c736082dcc82be097976e37a42af079fa3d5f1bbb8cab7dd8a5231234073",
+      "archive_bytes": 129998,
+      "archive_sha256": "ac9d14832f86c81f322f5cca96da1b89bd36fa933257dd91ee301d8f6295f143",
+      "summary": {
+        "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 25.74087504763156,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 23.34162499755621,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 78.31616699695587,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 247.95816699042916,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 33.12791604548693,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 23.07204098906368,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 76.22049993369728,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 154.1425830218941,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-15.json",
+      "archive": "raw/p02-5-reference-startup-15.json.gz",
+      "original_commit": null,
+      "content_bytes": 413726,
+      "content_sha256": "9c4e02f168174740c9f8f7f11ef8f5ec7a0f76b29ccc074100197be9f6e8daf6",
+      "archive_bytes": 129764,
+      "archive_sha256": "afc3aba64e6ad2ea1cec9211c4e7f1d65c8084f661ef4c3918699a9a9f595b22",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 26.430958067066967,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 23.082667030394077,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 73.22750007733703,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 118.8993330579251,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 23.172082961536944,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 22.876332979649305,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 74.084333027713,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 116.4640000788495,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-16.json",
+      "archive": "raw/p02-5-reference-startup-16.json.gz",
+      "original_commit": null,
+      "content_bytes": 413760,
+      "content_sha256": "c577de6e35fdf3a23741300f582000ab4976a3f978d201770d04931b60b957f5",
+      "archive_bytes": 130140,
+      "archive_sha256": "0c65dfac97393ff40a05070b96b9faf018e8c337571aca71261f80c5968fd288",
+      "summary": {
+        "source_commit": "bbc1c842a2b63c6527275e5719240e90770ed6de",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 39.59916695021093,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 29.13304208777845,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 106.3879169523716,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 135.98824990913272,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 29.039166984148324,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 29.42754200194031,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 125.8030419703573,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 130.33941702451557,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-17.json",
+      "archive": "raw/p02-5-reference-startup-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 413734,
+      "content_sha256": "bcdaf14a031dfa9c1b32f5c9a1213a3f789ca7efd023665587de9d4cf8aa1195",
+      "archive_bytes": 130084,
+      "archive_sha256": "178d47f6f6bce0cd806f729b3ac74c31c05bf6999e333c98f04b4152bcac9e74",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 28.059500036761165,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 28.120458009652793,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 92.5111670512706,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 133.36758292280138,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 28.91666698269546,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 30.58841696474701,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 129.63579199276865,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 153.5200420767069,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-18.json",
+      "archive": "raw/p02-5-reference-startup-18.json.gz",
+      "original_commit": null,
+      "content_bytes": 413728,
+      "content_sha256": "fb31fa1fcdd3991086c5ed4a7e137dc96df558c967bdc41c81d6e03bab8ec6ef",
+      "archive_bytes": 130061,
+      "archive_sha256": "58fcc0b5fb08aea7cb79556e7a8b951a1135d6c24cebcee1c5dd1131f0f26ccb",
+      "summary": {
+        "source_commit": "46c962c2c7d2e782eb4b42f9cded40bf82e3adde",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 30.947083025239408,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 30.405082972720265,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 102.12012496776879,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 146.95287495851517,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 29.596833046525717,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 33.415416022762656,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 99.61204195860773,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 143.67270900402218,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-19-host-load-rejected.json",
+      "archive": "raw/p02-5-reference-startup-19-host-load-rejected.json.gz",
+      "original_commit": null,
+      "content_bytes": 414114,
+      "content_sha256": "2b641a58dbea194764468d90ddac464d4c104602a3d28bb49c345abcf44f46a6",
+      "archive_bytes": 130769,
+      "archive_sha256": "5d7429d65cdc4d8c380d2444c2ecbda4b5ca9cb3fe37892ea71f7266e2ab8473",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 93.58045784756541,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 132.58874998427927,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 358.34645782597363,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 465.62799997627735,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 111.13216588273644,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 147.28674991056323,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 446.4006251655519,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 430.4503749590367,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-19-retry-1.json",
+      "archive": "raw/p02-5-reference-startup-19-retry-1.json.gz",
+      "original_commit": null,
+      "content_bytes": 414277,
+      "content_sha256": "a548663d458e7c5490f2be4a1defe3c04dd651a96559530cd47dbca9235ef4f4",
+      "archive_bytes": 130712,
+      "archive_sha256": "cad12af63f22a240906e2eaa7dc9c4ca3d3798f5350a47056e9b4c1f544fac89",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 69.24341712146997,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 61.35224993340671,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 296.93337506614625,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 378.2340418547392,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 91.44712495617568,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 92.89595810696483,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 436.5679998882115,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 307.6313748024404,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-19-retry-2.json",
+      "archive": "raw/p02-5-reference-startup-19-retry-2.json.gz",
+      "original_commit": null,
+      "content_bytes": 414080,
+      "content_sha256": "dcf72fb7b6e16f7d5dd9d996d35989e60a7120e6d855ca64d592610ec762e7a3",
+      "archive_bytes": 130475,
+      "archive_sha256": "14b552b556269c238123a301e03983ffc3e8799166b7a829ee024594d75b5d4b",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 50.86054094135761,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 56.195582961663604,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 124.18220797553658,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 225.53679207339883,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 51.59487505443394,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 54.515166208148,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 105.908416910097,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 249.57950017414987,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-19-retry-3.json",
+      "archive": "raw/p02-5-reference-startup-19-retry-3.json.gz",
+      "original_commit": null,
+      "content_bytes": 414005,
+      "content_sha256": "246c387cfb30791fe6e7231aef8bc8d8a65a9dcc49affef7f753f0208c0bc9c1",
+      "archive_bytes": 130402,
+      "archive_sha256": "4e6f8e38b4c6685325d0a6289d9c0ee464d070a75f4fc53069f1271076cf1ad4",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 31.13933396525681,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 74.03975003398955,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 115.54837506264448,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 205.77333285473287,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 30.733624938875437,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 70.4427920281887,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 99.07749993726611,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 186.87829095870256,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-19.json",
+      "archive": "raw/p02-5-reference-startup-19.json.gz",
+      "original_commit": null,
+      "content_bytes": 414019,
+      "content_sha256": "ff1ae63e95366674c246ecc3c25470b0ca0304c45675e101365b0b509e474aa5",
+      "archive_bytes": 129807,
+      "archive_sha256": "f983ea5ea30490cd3c1348715166fb89f4abf456bc5974f867a69f6b938047a0",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 23.39950017631054,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 23.095207987353206,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 77.88549992255867,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 121.25937500968575,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 23.419833974912763,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 23.24116602540016,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 73.4539171680808,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 120.48670812509954,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-20.json",
+      "archive": "raw/p02-5-reference-startup-20.json.gz",
+      "original_commit": null,
+      "content_bytes": 413753,
+      "content_sha256": "4820b0d2ea977ee54b78c4b3dc4cbe06b05863d561e164e0a5511a09ac0e3cd1",
+      "archive_bytes": 129740,
+      "archive_sha256": "21caae2f6ef3a27faedec0993fdeb06c49e4d073bce3bcd57b51fca57d5db161",
+      "summary": {
+        "source_commit": "ac5a997c3cda1d8642e6bea38e5d12852a71ffe7",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 23.745083948597312,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 23.354625096544623,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 74.03554208576679,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 115.73508311994374,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 23.967124987393618,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 24.13183287717402,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 74.09895793534815,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 133.62620887346566,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-14.json",
+      "archive": "raw/p02-5-reference-upload-14.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430491,
+      "content_sha256": "a86a7be6ebdb78b91e288af6365a3ce6f689c9b33b7be20df7294b6b1a67f048",
+      "archive_bytes": 300540,
+      "archive_sha256": "2b6f2d71592374c214846bfc9960a782a11cdfc1cdc1b5b5276a2c4a9d6d8f0e",
+      "summary": {
+        "source_commit": "45dc9bd97af07b2cfe8e3f0e9ede5314be56dcdb",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 983040,
+          "passed": true
+        },
+        "max_elapsed_seconds": 64.45303087506909,
+        "max_extra_rss_upper_bound_bytes": 4456448
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-15-isolation-rejected.json",
+      "archive": "raw/p02-5-reference-upload-15-isolation-rejected.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430373,
+      "content_sha256": "01a22750f3b8c44703f08e4eeeee048014f7eeb245cd864910771aa0fa2443f1",
+      "archive_bytes": 300702,
+      "archive_sha256": "fa3b8402037471302817bceb0d24cf775283f004b6c4e2bfeb7817cd11b8690c",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 1294336,
+          "passed": true
+        },
+        "max_elapsed_seconds": 66.08703791699372,
+        "max_extra_rss_upper_bound_bytes": 4423680
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-15-overlap.json",
+      "archive": "raw/p02-5-reference-upload-15-overlap.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430420,
+      "content_sha256": "fdcc4ff4dd6e1e4a3230b8ef9728f261403b1b068fab2766c12a153841b2823a",
+      "archive_bytes": 300637,
+      "archive_sha256": "4ee97d033927930c904cfac3d06c703472724e226a5b32c88730b04da7c11e6d",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 933888,
+          "passed": true
+        },
+        "max_elapsed_seconds": 64.9051362919854,
+        "max_extra_rss_upper_bound_bytes": 4571136
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-15.json",
+      "archive": "raw/p02-5-reference-upload-15.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430415,
+      "content_sha256": "d1b5dd6b4bded3ffb5c1c4a87cbf5a906ff8c266b1b641fd4e3b83bffa10bf29",
+      "archive_bytes": 300725,
+      "archive_sha256": "f889afc0635230a73bc7630d010775b3714bd0f6699053ab22f9f96175ea0d9c",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 1196032,
+          "passed": true
+        },
+        "max_elapsed_seconds": 67.82021566596813,
+        "max_extra_rss_upper_bound_bytes": 4653056
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-16.json",
+      "archive": "raw/p02-5-reference-upload-16.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430346,
+      "content_sha256": "c30ae62bcf46b95cc971d11e17088728d970757988a7f9009424347246c75770",
+      "archive_bytes": 300845,
+      "archive_sha256": "a6a0ec381a7c354ca391f1bdb011cf95d4248309be49db7228efd95a3d96101a",
+      "summary": {
+        "source_commit": "bbc1c842a2b63c6527275e5719240e90770ed6de",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 589824,
+          "passed": true
+        },
+        "max_elapsed_seconds": 66.01151491701603,
+        "max_extra_rss_upper_bound_bytes": 4505600
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-17.json",
+      "archive": "raw/p02-5-reference-upload-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430436,
+      "content_sha256": "115f6b5a35376a2d70f130b5faf339a7504760deec7c82ac7ae3110fc0297bd3",
+      "archive_bytes": 300754,
+      "archive_sha256": "b9f10ebd1295fe6d546d7387ff8ee5d1311d374435dde25d8adf53fec5121e03",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 1540096,
+          "passed": true
+        },
+        "max_elapsed_seconds": 66.62097724992782,
+        "max_extra_rss_upper_bound_bytes": 4440064
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-18.json",
+      "archive": "raw/p02-5-reference-upload-18.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430292,
+      "content_sha256": "6b5ece83cdcdcfa326fc8b1345cc703ff4bc575ae97287b730a45ba9990ed63c",
+      "archive_bytes": 300842,
+      "archive_sha256": "c5d9ff0a1ca260f2c5122914663c4cdf8b15ebc542c98a048a2dc95087f8e07f",
+      "summary": {
+        "source_commit": "46c962c2c7d2e782eb4b42f9cded40bf82e3adde",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 573440,
+          "passed": true
+        },
+        "max_elapsed_seconds": 75.01961508300155,
+        "max_extra_rss_upper_bound_bytes": 4653056
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-19.json",
+      "archive": "raw/p02-5-reference-upload-19.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430655,
+      "content_sha256": "cd757148c94b6ec09ef9f4a3792d7486505b75caea044337386cdebe49367bb5",
+      "archive_bytes": 301504,
+      "archive_sha256": "68159945ab156a68acb51f21d8063c2d9bf241b0f8278f49cadbe1597d80e82b",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 1212416,
+          "passed": true
+        },
+        "max_elapsed_seconds": 92.1710786249023,
+        "max_extra_rss_upper_bound_bytes": 4472832
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-20.json",
+      "archive": "raw/p02-5-reference-upload-20.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430476,
+      "content_sha256": "ee75095977db48fee1cfcb49bbd5da22b8eb78973e392d77a0c95b639b069645",
+      "archive_bytes": 300878,
+      "archive_sha256": "26c409ae6d337156d4d458db56f1dcf815b06c42c2d5d70f4d0ed6d8e8d9815c",
+      "summary": {
+        "source_commit": "ac5a997c3cda1d8642e6bea38e5d12852a71ffe7",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 475136,
+          "passed": true
+        },
+        "max_elapsed_seconds": 64.1837225840427,
+        "max_extra_rss_upper_bound_bytes": 4554752
       }
     },
     {

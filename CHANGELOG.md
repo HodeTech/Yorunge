@@ -4,6 +4,10 @@ Yayımlanan değişiklikler sürüm bazında kaydedilir. Bu dosyadaki `Unrelease
 
 ## Unreleased
 
+### Added — 2026-12-12
+
+- EVREN LLM için `yorunge inference chat` (tek yanıt veya sürümlü akış), `embed` ve `rerank`. Platform için seçili sürüm ve tek JPEG/PNG ile `predict`. Dört komutun tipli Python karşılıkları, çağrı başına açık ücret onayı, tek POST ve güvenli dosya çıktısı. [Çıkarım sözleşmesi](docs/reference/inference.md).
+
 ### Added — 2026-11-19
 
 - P02-4 (katalog, sabit referans ve seçilmiş indirme; [ADR-0035](docs/decisions/0035-catalog-reads-fixed-references-and-selection.md); [PR #18](https://github.com/HodeTech/Yorunge/pull/18) ile development’a açıldı, birleştirme kullanıcıda; K5 canlı indirme yapılmadı): `models list --service evren-platform|evren-llm`, `models show` ve `datasets list` salt okuma komutları (sayfa tamlığı, gözlem penceresi, kapalı hata kodları); `models download --model OWNER/SLUG --version-tag TAG` ile katalogdan tek tam eşleşen sürümün indirilmesi (çözülen kimlik sonuçta görünür); `api.list_*`, `api.show_*`, `api.resolve_platform_version` ve `api.download_model_weights_by_tag`.

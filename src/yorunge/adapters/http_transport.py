@@ -12,7 +12,7 @@ import sys
 import threading
 import time
 from collections.abc import AsyncIterator, Iterator
-from contextlib import AbstractAsyncContextManager, asynccontextmanager, contextmanager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager, contextmanager, nullcontext
 from contextvars import ContextVar
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -25,8 +25,11 @@ import httpx
 
 from yorunge.application.http_transport import (
     CHUNK_SIZE,
+    HttpBodyCleanupFailure,
     HttpRequest,
+    HttpResponseFailure,
     HttpStatusFailure,
+    checked_request_id,
 )
 from yorunge.domain.errors import ErrorCode, YorungeError
 
@@ -116,10 +119,33 @@ def _tls_failure(error: BaseException) -> bool:
     return False
 
 
+def _bounded_headers(response: httpx.Response) -> bool:
+    raw = response.headers.raw
+    return (
+        len(raw) <= 64
+        and sum(len(key) + len(value) for key, value in raw) <= 65536
+        and all(len(key) <= 128 and len(value) <= 16384 for key, value in raw)
+    )
+
+
+def _response_request_id(response: httpx.Response, request: _BodyLimit) -> str | None:
+    if (
+        isinstance(request, HttpRequest)
+        and request.method == "POST"
+        and request.credential is not None
+        and _bounded_headers(response)
+    ):
+        ids = response.headers.get_list("x-request-id")
+        if len(ids) == 1:
+            return checked_request_id(ids[0], request.credential.secret)
+    return None
+
+
 class _Response:
     def __init__(self, response: httpx.Response, request: _BodyLimit) -> None:
         self.status_code = response.status_code
         self.headers = tuple(response.headers.multi_items())
+        self.pull_deadline: float | None = None
         self._raw_response, self._request = response, request
         self._task = asyncio.current_task()
         self._closed, self._used = False, False
@@ -136,16 +162,49 @@ class _Response:
         return _Chunks(self)
 
 
+class _BodyStream(httpx.AsyncByteStream):
+    def __init__(self, stream: httpx.AsyncByteStream) -> None:
+        self._stream = stream
+        self.exhausted = False
+
+    async def __aiter__(self) -> AsyncIterator[bytes]:
+        async for chunk in self._stream:
+            yield chunk
+        self.exhausted = True
+
+    async def aclose(self) -> None:
+        await self._stream.aclose()
+
+
 class _Chunks(AsyncIterator[bytes]):
     def __init__(self, response: _Response) -> None:
         self._response = response
+        raw = response._raw_response
+        self._body: _BodyStream | None = None
+        if isinstance(raw.stream, httpx.AsyncByteStream):
+            # HTTPX closes the response before aiter_raw() reports EOF. Record
+            # normal exhaustion first so a close failure stays distinct from a short body.
+            self._body = _BodyStream(raw.stream)
+            raw.stream = self._body
         # HTTPX's fixed-size chunker aggregates small reads until CHUNK_SIZE or
         # EOF. Preserve their latency, splitting only already available bytes.
-        self._raw = response._raw_response.aiter_raw()
+        self._raw = raw.aiter_raw()
         self._pending = b""
         self._size = 0
 
     async def __anext__(self) -> bytes:
+        deadline = self._response.pull_deadline
+        if deadline is None:
+            return await self._read()
+        try:
+            with _private_logs():
+                async with asyncio.timeout(_remaining(deadline)):
+                    return await self._read()
+        except TimeoutError:
+            pass
+        raise YorungeError("transport_timeout")
+
+    async def _read(self) -> bytes:
         self._response._owner()
         if self._pending:
             available, self._pending = self._pending[:CHUNK_SIZE], self._pending[CHUNK_SIZE:]
@@ -158,6 +217,8 @@ class _Chunks(AsyncIterator[bytes]):
             failure = "transport_timeout"
         except (httpx.HTTPError, OSError):
             failure = "transport_failed"
+        if failure == "transport_failed" and self._body is not None and self._body.exhausted:
+            raise HttpBodyCleanupFailure()
         if failure is not None:
             raise YorungeError(failure)
         assert chunk is not None
@@ -348,6 +409,10 @@ class HttpxTransport:
     def open(self, request: HttpRequest, *, deadline: float) -> _ResponseContext[_Response]:
         return _ResponseContext(self._open(request, deadline=deadline))
 
+    def open_pull(self, request: HttpRequest, *, deadline: float) -> _ResponseContext[_Response]:
+        """Use one deadline without cancelling caller work between explicit stream reads."""
+        return _ResponseContext(self._open(request, deadline=deadline, pull=True))
+
     async def _release(
         self,
         response: httpx.Response | None,
@@ -382,20 +447,22 @@ class HttpxTransport:
     @staticmethod
     def _view(response: httpx.Response, request: _BodyLimit) -> _Response:
         if not 200 <= response.status_code < 300:
-            raise HttpStatusFailure(response.status_code)
-        if (
-            len(response.headers) > 64
-            or sum(len(k) + len(v) for k, v in response.headers.raw) > 65536
-            or any(len(k) > 128 or len(v) > 16384 for k, v in response.headers.raw)
-        ):
+            raise HttpStatusFailure(
+                response.status_code, request_id=_response_request_id(response, request)
+            )
+        if not _bounded_headers(response):
             raise YorungeError("invalid_response")
         encoding = response.headers.get("content-encoding", "identity")
         if encoding.lower().strip() != "identity":
-            raise YorungeError("invalid_response")
+            raise HttpResponseFailure(
+                "invalid_response", request_id=_response_request_id(response, request)
+            )
         return _Response(response, request)
 
     @asynccontextmanager
-    async def _open(self, request: HttpRequest, *, deadline: float) -> AsyncIterator[_Response]:
+    async def _open(
+        self, request: HttpRequest, *, deadline: float, pull: bool = False
+    ) -> AsyncIterator[_Response]:
         self._owner()
         if self._closed or self._client is None or not isinstance(request, HttpRequest):
             raise YorungeError("invalid_request")
@@ -406,15 +473,19 @@ class HttpxTransport:
         view: _Response | None = None
         acquired = False
         failure: ErrorCode | None = None
-        with _private_logs():
+        with nullcontext() if pull else _private_logs():
             try:
-                async with asyncio.timeout_at(end):
-                    async with asyncio.timeout(min(1.0, _remaining(deadline))):
-                        await self._slots.acquire()
-                    acquired = True
-                    response = await self._send(request, deadline)
-                    self._responses.add(response)
-                    view = self._view(response, request)
+                async with asyncio.timeout_at(end) as timeout:
+                    with _private_logs() if pull else nullcontext():
+                        async with asyncio.timeout(min(1.0, _remaining(deadline))):
+                            await self._slots.acquire()
+                        acquired = True
+                        response = await self._send(request, deadline)
+                        self._responses.add(response)
+                        view = self._view(response, request)
+                    if pull:
+                        view.pull_deadline = deadline
+                        timeout.reschedule(None)
                     yield view
                     _remaining(deadline)
             except (TimeoutError, httpx.TimeoutException):
@@ -425,7 +496,8 @@ class HttpxTransport:
                 failure = "transport_failed"
             finally:
                 pending_error = sys.exc_info()[0] is not None
-                close_failed = await self._release(response, view, acquired)
+                with _private_logs() if pull else nullcontext():
+                    close_failed = await self._release(response, view, acquired)
                 if close_failed and not pending_error and failure is None:
                     failure = "transport_failed"
         # Raising outside except/finally removes private HTTPX request/context chains.

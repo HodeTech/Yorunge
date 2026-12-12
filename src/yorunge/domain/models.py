@@ -177,6 +177,7 @@ class Profile(Model):
     platform_url: str = "https://api.ssyz.org.tr/api/v1"
     llm_url: str = "https://evren-llmapi.ssyz.org.tr/v1"
     platform_key_env: EnvName | None = None
+    model_inference_key_env: EnvName | None = None
     llm_key_env: EnvName | None = None
     account_id: Identifier | None = None
     project_id: Identifier | None = None

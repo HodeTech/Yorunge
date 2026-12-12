@@ -146,7 +146,18 @@ def decode_event(
     return value
 
 
-def encode_event(event: StreamEvent[T], *, secrets: tuple[SecretValue, ...] = ()) -> bytes:
+def _event_bytes(event: BaseModel, match_result_json: bool) -> bytes:
+    if match_result_json:
+        return event.model_dump_json(warnings="error").encode("utf-8", "strict")
+    return _compact(event.model_dump(mode="json", warnings="error"))
+
+
+def encode_event(
+    event: StreamEvent[T],
+    *,
+    secrets: tuple[SecretValue, ...] = (),
+    match_result_json: bool = False,
+) -> bytes:
     """Validate the complete compact event before delivering any UTF-8/LF bytes."""
     encoded: bytes | None = None
     operation_id: str | None = None
@@ -160,7 +171,7 @@ def encode_event(event: StreamEvent[T], *, secrets: tuple[SecretValue, ...] = ()
         model: type[BaseModel] = BaseModel
         if isinstance(event, ResultEvent):
             model = _result_model_type(type(event))
-        raw = _compact(event.model_dump(mode="json", warnings="error"))
+        raw = _event_bytes(event, match_result_json)
         normalized = _validated_event(
             raw,
             model,
@@ -171,7 +182,7 @@ def encode_event(event: StreamEvent[T], *, secrets: tuple[SecretValue, ...] = ()
         )
         # In particular, an ErrorEvent constructed without validation may carry
         # a private message. Only the validated, locally rebuilt envelope is emitted.
-        candidate = _compact(normalized.model_dump(mode="json", warnings="error"))
+        candidate = _event_bytes(normalized, match_result_json)
         parse_json(candidate, max_bytes=FRAME_LIMIT)
         if isinstance(normalized, ResultEvent) and len(_payload_bytes(candidate)) > JSON_LIMIT:
             raise ValueError("normalized result payload byte limit")
