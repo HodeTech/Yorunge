@@ -1,6 +1,6 @@
 # LLM ve çıkarım modülü
 
-**Durum:** Planlandı. **Kapsam:** C06/C07/C15. **Faz:** P02–P04.
+**Durum:** [P02-5](../roadmap/p02-5-delivery-plan.md) hazırlıkta. [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) Proposed. **Kapsam:** C06/C07/C15. **Faz:** P02–P04.
 
 Metin/akış, embedding, rerank ve görsel çıkarım görevlerini hizmete uygun girdi/çıktı biçimiyle yürütür. OCR/ses gibi ileri servisler, model ve sözleşme desteği doğrulanınca aynı alana eklenir. Bu işlemler eğitim aracı kurulmasını gerektirmez.
 

@@ -1,6 +1,6 @@
 # Yakın iş kartları
 
-**Güncellendi:** 2026-11-19. Kartlar yalnız yaklaşan veya gerçekten başlanmış işler için oluşturulur; tablo tamamlanmış (`verified`) kartları da bulunabilir kılar, güncel durum her kartın `status` alanındadır. Planlama sözleşmesi [roadmap indeksindedir](../README.md#hazır-iş-paketi).
+**Güncellendi:** 2026-12-12. Kartlar yalnız yaklaşan veya gerçekten başlanmış işler için oluşturulur; tablo tamamlanmış (`verified`) kartları da bulunabilir kılar, güncel durum her kartın `status` alanındadır. Planlama sözleşmesi [roadmap indeksindedir](../README.md#hazır-iş-paketi).
 
 | Kart | Sonuç |
 |---|---|
@@ -63,6 +63,11 @@
 | [P02-4d](p02-4d-catalog-transport-api.md) | Katalog GET taşıması, tek sayfa sınırları ve Python API ([PR #18](https://github.com/HodeTech/Yorunge/pull/18)) |
 | [P02-4e](p02-4e-catalog-cli-acceptance.md) | `models list/show`, `datasets list`, CLI yüzeyi ve canlı salt okuma kabulü ([PR #18](https://github.com/HodeTech/Yorunge/pull/18)) |
 | [P02-4f](p02-4f-selected-download-binding.md) | `models download --model/--version-tag` çözüm bağı ([PR #18](https://github.com/HodeTech/Yorunge/pull/18)) |
+| [P02-5a](p02-5a-native-chat.md) | Tek gönderimli native metin |
+| [P02-5b](p02-5b-native-chat-stream.md) | SSE metin akışı ve terminal |
+| [P02-5c](p02-5c-native-embeddings.md) | Toplu embedding |
+| [P02-5d](p02-5d-native-rerank.md) | Sıralı rerank |
+| [P02-5e](p02-5e-platform-vision-predict.md) | Seçili Platform sürümüyle nesne tespiti |
 | [P02-3a](p02-3a-upload-resume-acceptance.md) | Etkili resume üst kabulü (ADR-0031 Accepted); adımlar d–i, r ve t–y |
 | [P02-3b](p02-3b-download-acceptance.md) | Ortak indirme üst kabulü (ADR-0032 Accepted); adımlar j–o |
 | [P02-3c](p02-3c-dataset-version-acceptance.md) | Veri sürümü referansı üst kabulü (ADR-0033 Accepted); adımlar p–q |
