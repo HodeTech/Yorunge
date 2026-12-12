@@ -30197,6 +30197,36 @@
       }
     },
     {
+      "name": "p02-5-native17-conditions.json",
+      "archive": "raw/p02-5-native17-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 3841,
+      "content_sha256": "885a4d96e85ef9f660ae663622a6c484f3a953e07f1306a3a552f92c9288a146",
+      "archive_bytes": 627,
+      "archive_sha256": "4ecf52a1fe98e0c18884eb9c9be59a80afe640950b0cdc503b497e7e77b0b264",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native17-host-observation.json",
+      "archive": "raw/p02-5-native17-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 782,
+      "content_sha256": "efccf39240418deaba50902f32fc0daa50e7f056ef28d1a22f50cd78f8bc3f68",
+      "archive_bytes": 277,
+      "archive_sha256": "66d0baf6535f89afe8d038c1282588899b6eb9b817714e57cc87df61301ea944",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
       "name": "p02-5-reference-datasets-14.json",
       "archive": "raw/p02-5-reference-datasets-14.json.gz",
       "original_commit": null,
@@ -30281,6 +30311,34 @@
       }
     },
     {
+      "name": "p02-5-reference-datasets-17.json",
+      "archive": "raw/p02-5-reference-datasets-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 720880,
+      "content_sha256": "e55bd73ebf2a3df1fb91463298e009a062b6e5b3024c963b9ce0c820d977f757",
+      "archive_bytes": 68311,
+      "archive_sha256": "1f56f48b5de32a4ac80005eeeea59790ff90c5631218d0465cfe7b8092f934ea",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "dataset-hash",
+        "cases": 24,
+        "passed": true,
+        "max_elapsed_seconds": 0.8181350409286097,
+        "max_extra_rss_upper_bound_bytes": 22020096,
+        "growth": {
+          "inspect": {
+            "span_upper_bound_bytes": 524288,
+            "passed": true
+          },
+          "verify": {
+            "span_upper_bound_bytes": 327680,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
       "name": "p02-5-reference-download-14.json",
       "archive": "raw/p02-5-reference-download-14.json.gz",
       "original_commit": null,
@@ -30350,6 +30408,30 @@
         },
         "max_elapsed_seconds": 3.787860083975829,
         "max_extra_rss_upper_bound_bytes": 5537792
+      }
+    },
+    {
+      "name": "p02-5-reference-download-17.json",
+      "archive": "raw/p02-5-reference-download-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 612565,
+      "content_sha256": "8a354ca0f272ed8069ce0a6163c3ec02037e9e9303bf044f6db5008dadfdfc47",
+      "archive_bytes": 176224,
+      "archive_sha256": "ba6d279da70fb710e3d3096d12b1aba23c688294ef7b0c2aa02dec369bfdb7fe",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 4112384,
+          "passed": true
+        },
+        "max_elapsed_seconds": 3.545310999965295,
+        "max_extra_rss_upper_bound_bytes": 5308416
       }
     },
     {
@@ -30478,6 +30560,52 @@
           "dense/show": {
             "samples": 30,
             "p95_ms": 118.67770797107369,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        },
+        "source_unchanged_during_measurement": true,
+        "installed_unchanged_during_measurement": true,
+        "fixtures_unchanged_during_measurement": true,
+        "unchanged": true,
+        "isolated_python": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "p02-5-reference-jobs-17.json",
+      "archive": "raw/p02-5-reference-jobs-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 254960,
+      "content_sha256": "0a0dc4983a3262acf22c99df51d0d2398f3021c230013e03da91481d69b8c49a",
+      "archive_bytes": 77317,
+      "archive_sha256": "4406a8bd7e4d6d7319185423fa63a4581f74a4bda6e0cac858df9627c652fd8c",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "jobs",
+        "measurements": {
+          "normal/list": {
+            "samples": 30,
+            "p95_ms": 123.4820419922471,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "normal/show": {
+            "samples": 30,
+            "p95_ms": 117.59062495548278,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/list": {
+            "samples": 30,
+            "p95_ms": 185.03716692794114,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "dense/show": {
+            "samples": 30,
+            "p95_ms": 146.27483405638486,
             "budget_ms": 200.0,
             "passed": true
           }
@@ -30746,6 +30874,91 @@
       }
     },
     {
+      "name": "p02-5-reference-raw-17.json",
+      "archive": "raw/p02-5-reference-raw-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 119759,
+      "content_sha256": "962ae73b3d4e8534862356c6f7fc2b1c7e2fa97288e2783c4935b9ceed59d9b7",
+      "archive_bytes": 14364,
+      "archive_sha256": "62cce2618b0dc18a6e4bae499e2523cd31597381ec623c0d92b50dd8ecd1cffe",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "darwin.MACH_TASK_BASIC_INFO.resident_size",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "bytes",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            180224,
+            393216,
+            1048576
+          ],
+          "upper_bound_bytes": [
+            180224,
+            393216,
+            1048576
+          ],
+          "span_upper_bound_bytes": 868352,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 56623104,
+            "pretransfer_peak_rss_bytes": 56623104,
+            "peak_rss_bytes": 56803328,
+            "extra_rss_lower_bound_bytes": 180224,
+            "extra_rss_upper_bound_bytes": 180224,
+            "elapsed_seconds": 0.029361500055529177,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 48693248,
+            "pretransfer_peak_rss_bytes": 48693248,
+            "peak_rss_bytes": 49086464,
+            "extra_rss_lower_bound_bytes": 393216,
+            "extra_rss_upper_bound_bytes": 393216,
+            "elapsed_seconds": 0.4172485419549048,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 49070080,
+            "pretransfer_peak_rss_bytes": 49070080,
+            "peak_rss_bytes": 50118656,
+            "extra_rss_lower_bound_bytes": 1048576,
+            "extra_rss_upper_bound_bytes": 1048576,
+            "elapsed_seconds": 1.6845852920087054,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
       "name": "p02-5-reference-startup-14.json",
       "archive": "raw/p02-5-reference-startup-14.json.gz",
       "original_commit": null,
@@ -30944,6 +31157,72 @@
       }
     },
     {
+      "name": "p02-5-reference-startup-17.json",
+      "archive": "raw/p02-5-reference-startup-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 413734,
+      "content_sha256": "bcdaf14a031dfa9c1b32f5c9a1213a3f789ca7efd023665587de9d4cf8aa1195",
+      "archive_bytes": 130084,
+      "archive_sha256": "178d47f6f6bce0cd806f729b3ac74c31c05bf6999e333c98f04b4152bcac9e74",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 28.059500036761165,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 28.120458009652793,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 92.5111670512706,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 133.36758292280138,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 28.91666698269546,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 30.58841696474701,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 129.63579199276865,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 153.5200420767069,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
       "name": "p02-5-reference-upload-14.json",
       "archive": "raw/p02-5-reference-upload-14.json.gz",
       "original_commit": null,
@@ -31051,6 +31330,28 @@
         },
         "max_elapsed_seconds": 66.01151491701603,
         "max_extra_rss_upper_bound_bytes": 4505600
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-17.json",
+      "archive": "raw/p02-5-reference-upload-17.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430436,
+      "content_sha256": "115f6b5a35376a2d70f130b5faf339a7504760deec7c82ac7ae3110fc0297bd3",
+      "archive_bytes": 300754,
+      "archive_sha256": "b9f10ebd1295fe6d546d7387ff8ee5d1311d374435dde25d8adf53fec5121e03",
+      "summary": {
+        "source_commit": "a6fa09a285d0a871c0c0055f62592d5d85253f15",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 1540096,
+          "passed": true
+        },
+        "max_elapsed_seconds": 66.62097724992782,
+        "max_extra_rss_upper_bound_bytes": 4440064
       }
     },
     {

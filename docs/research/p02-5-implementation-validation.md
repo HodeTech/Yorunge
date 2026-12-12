@@ -57,9 +57,9 @@ Kullanıcının bu koşuya özel talimatıyla düşük yük ön denetimi beklenm
 
 [Ayrı branch-policy koşusu](https://github.com/HodeTech/Yorunge/actions/runs/48943470931) iş oluşmadan `startup_failure` aldı. Depo public ve Actions politikasında açık bir kural yoktu. GitHub’ın 2 Aralık’ta yürürlüğe aldığı varsayılan politika bu tetikleyiciyi engelliyor. [GitHub değişiklik duyurusu](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) · [GitHub güvenlik rehberi](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
 
-Kullanıcı yalnız `.github/workflows/pr-policy.yml` için izin verdi. [Depo Actions politikası](https://github.com/HodeTech/Yorunge/settings/actions/policies) `30327` etkin ve yalnız bu dosyanın `pull_request_target` olayını kabul ediyor. API’den hem dosya kapsamı hem `development` dalının strict `offline-core` ve `branch-policy` zorunluluğu doğrulandı.
+Kullanıcı yalnız `.github/workflows/pr-policy.yml` için izin verdi. [Depo Actions politikası](https://github.com/HodeTech/Yorunge/settings/actions/policies) `30327` etkin ve yalnız bu dosyanın `pull_request_target` olayını kabul ediyor. API’den hem dosya kapsamı hem `development` dalının strict `offline-core` ve `branch-policy` zorunluluğu doğrulandı. Yeni kuralın ardından [branch-policy işi](https://github.com/HodeTech/Yorunge/actions/runs/48944793451/job/150537935767) başarıyla çalıştı.
 
-## Son kaynak performans referansları
+## Temiz tip denetimi sonrası performans referansları
 
 Tip denetimi düzeltmesi kaynak kapsamına girdiği için `-15` raporları geçmiş kayıt olarak korundu. `bbc1c84` üzerine alınan `-16` serisi, kullanıcının talimatı doğrultusunda mevcut makine yükünde başladı. Başlangıç, işler, veri seti, ham akış, yükleme ve indirme bütçeleri geçti. Başlangıç p95 değerleri yardım 39,60 ms, sürüm 29,13 ms, context 106,39 ms ve cache 135,99 ms. Üç saniyelik host örneklemesinde yükleme sırasında bir `node` örneği gözlendi. [Seri koşulları](evidence.md#p02-5-native16-conditions) · [Host örneklemesi](evidence.md#p02-5-native16-host-observation).
 
@@ -70,3 +70,7 @@ PR’daki otomatik inceleme bulguları bağımsız olarak doğrulandı. Yalnızc
 Kısa anahtar yansıması hakkındaki iki bulguda aynı politika doğrulandı. Sekiz UTF-8 bayttan kısa değerler için [ADR-0017](../decisions/0017-bounded-http-transport.md) dinamik alanda tam eşitlik arar. JSON alanına veya birleştirilmiş metne tam olarak yansıyan kısa anahtar reddedilir.
 
 Takip incelemesi, stdout baytlarının yazımı ile CLI durum kaydı arasındaki kesinti sınırını ayırdı. Bu sınırda stdout aynı terminali bir kez taşır ve süreç yerel kesinti bildirebilir. Durum kaydı tamamlandıktan sonraki SIGINT, yazılmış terminalin çıkış kodunu korur. Tek yanıt ve akış için iki sınır da dört regresyon vakasında doğrulandı.
+
+## İnceleme sonrası kaynak referansları
+
+Son kaynak `a6fa09a` ile `-17` serisinin altı sayısal kapısı geçti. Başlangıç p95 yardım 28,06 ms, sürüm 28,12 ms, context 92,51 ms ve cache 133,37 ms. Ölçüm kullanıcının seçtiği koşulla mevcut makine yükünde başladı. Üç saniyelik örneklemede işler ölçümü sırasında bir `rg` süreci görüldü. CI bu serinin kaynak bağlı referanslarını kullanır. [Seri koşulları](evidence.md#p02-5-native17-conditions) · [Host örneklemesi](evidence.md#p02-5-native17-host-observation).
