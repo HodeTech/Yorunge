@@ -66,6 +66,7 @@ if TYPE_CHECKING:
         ExecutionValidity,
         ForgottenExecutionPlan,
     )
+    from yorunge.domain.inference import ChatResult
     from yorunge.domain.maintenance import Preview as MaintenancePreview
     from yorunge.domain.operations import JobsPage, JobView
     from yorunge.domain.platform_discovery import PlatformContextDiscovery
@@ -1729,3 +1730,35 @@ def show_llm_model(
             data=observed.value,
         )
     )
+
+
+def chat(
+    model_id: str,
+    prompt: str,
+    *,
+    max_tokens: int,
+    allow_unpriced: bool = False,
+    result_out: Path | None = None,
+    config: Path | None = None,
+    profile: str | None = None,
+) -> Result[ChatResult]:
+    """Send one explicitly approved text-only chat request to the selected EVREN profile."""
+    from yorunge.adapters.inference_files import result_writer
+    from yorunge.adapters.inference_http import run_llm
+    from yorunge.application.inference import chat_request, chat_result
+    from yorunge.domain.catalog import segment
+    from yorunge.domain.inference import ChatResult, require_approval
+    from yorunge.domain.wire_limits import JSON_LIMIT
+
+    require_approval(allow_unpriced)
+    model_id = segment(model_id)
+    body = chat_request(model_id, prompt, max_tokens)
+    with result_writer(result_out) as writer:
+        data = run_llm(_platform_loader(config, profile), "chat", model_id, body, chat_result)
+        result = Result[ChatResult](data=data)
+        encoded = result.model_dump_json().encode("utf-8")
+        if len(encoded) + 1 > JSON_LIMIT:
+            raise YorungeError("inference_output_failed")
+        if writer is not None:
+            writer.publish_bytes(encoded + b"\n")
+    return result

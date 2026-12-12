@@ -1,7 +1,7 @@
 ---
 id: P02-5a
 phase: P02
-status: draft
+status: in_review
 size: M
 depends_on: [P02-4a, P02-0c]
 capabilities: [C06, C13]
@@ -20,7 +20,7 @@ Tek yerel UTF-8 kullanıcı mesajı, açık üretim tavanı, CLI/Python ve tipli
 
 ## Bağımlılıklar ve kararlar
 
-LLM katalog okuması ve LLM context kabulü development’ta. ADR-0036 onayı ücretli POST açılmadan önce gerekir.
+LLM katalog okuması ve LLM context kabulü development’ta. ADR-0036 kullanıcı tarafından 12 Aralık’ta onaylandı.
 
 ## Sözleşme ve uygulama sınırı
 
@@ -36,4 +36,4 @@ Contract, gerçek TLS loopback ve CLI/Python yolculuğu. Ortak istek, yanıt, s�
 
 ## Teslim kaydı
 
-Uygulama ve kabul kaydı henüz oluşmadı.
+Uygulama bu dalda. İki bağımsız inceleme turu ve kabul kaydı açık.

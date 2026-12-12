@@ -41,6 +41,7 @@ if TYPE_CHECKING:
         ExecutionValidity,
         ForgottenExecutionPlan,
     )
+    from yorunge.domain.inference import ChatResult
     from yorunge.domain.maintenance import Preview as MaintenancePreview
     from yorunge.domain.maintenance import Snapshot as IdentitySnapshot
     from yorunge.domain.models import CapabilityView, Context, Model, Plan, Result, ServiceId
@@ -57,6 +58,7 @@ if TYPE_CHECKING:
 
     CliResult: TypeAlias = (
         Result[Plan]
+        | Result[ChatResult]
         | Result[Context]
         | Result[CapabilityView]
         | Result[CredentialCheck]
@@ -206,7 +208,14 @@ def parser() -> Parser:
         "Model kataloğunu oku ve model sürümü ağırlığı indir (ezmez; doğrulama seviyesi görünür)",
         _models_options,
     )
+    add("inference", "EVREN çıkarımı", _inference_options)
     return root
+
+
+def _inference_options(inference: Parser) -> None:
+    from yorunge.cli.inference import configure
+
+    configure(inference)
 
 
 def _datasets_options(datasets: Parser) -> None:
@@ -337,6 +346,10 @@ def _check_singletons(args: argparse.Namespace, arguments: Sequence[str]) -> Non
         _reject_duplicates(
             arguments, {"--manifest-out", "--manifest", "--output", "--non-interactive"}
         )
+    elif args.command == "inference":
+        from yorunge.cli.inference import SINGLETONS
+
+        _reject_duplicates(arguments, SINGLETONS)
     elif args.command == "models":
         from yorunge.cli.catalog import SINGLETONS as CATALOG_SINGLETONS
         from yorunge.cli.models import SINGLETONS as MODEL_SINGLETONS
@@ -523,6 +536,10 @@ def discovery_text_result(data: Model) -> str:
 def _result_text(args: argparse.Namespace, data: Model, warnings: tuple[str, ...] = ()) -> str:
     from yorunge.domain.catalog import CatalogReading
 
+    if args.command == "inference":
+        from yorunge.cli.inference import text as inference_text
+
+        return inference_text(data, args)
     if isinstance(data, CatalogReading):
         from yorunge.cli.catalog import catalog_text, options_suffix
 
@@ -823,6 +840,13 @@ def _error_hints(
         from yorunge.cli.upload import RESUME_ERROR_HINTS
 
         return RESUME_ERROR_HINTS
+    if args.command == "inference":
+        from yorunge.cli.inference import request_id_hint
+
+        return {
+            "approval_required": "Tek istek için --allow-unpriced seçeneğini açıkça verin.",
+            "inference_uncertain": request_id_hint,
+        }
     if args.command == "models":
         from yorunge.cli.models import error_hints
 
@@ -954,6 +978,10 @@ def dispatch(args: argparse.Namespace) -> CliResult:
         return datasets_result(args)
     if args.command == "state":
         return state_result(args)
+    if args.command == "inference":
+        from yorunge.cli.inference import dispatch as inference_result
+
+        return inference_result(args)
     if args.command == "models":
         from yorunge.cli.models import dispatch as models_result
 

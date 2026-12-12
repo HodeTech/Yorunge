@@ -1,6 +1,6 @@
 # ADR-0036 — Native çıkarımda gönderim, maliyet ve sonuç
 
-**Durum** Proposed. **Tarih** 2026-12-12. **İş** P02-5. Kullanıcı kararı bekleniyor.
+**Durum** Accepted. **Tarih** 2026-12-12. **İş** P02-5. Kullanıcı uygulamayı onayladı.
 
 ## Bağlam
 
@@ -33,4 +33,4 @@ P02-5, EVREN’e içerik gönderip ücret doğurabilen ilk native çıkarım yol
 
 ## Sonuçlar ve kabul
 
-CLI ve Python aynı uygulama kurallarıyla bir gönderimi sınırlar. Ürün kararı, test hesabına girişe veya ücretli pilot çağrısına yetki vermez. Pilot açılması için kullanıcı izinli profil/modeli ve hesapta uygulanabilir toplam CR tavanını belirler. Tavan çalıştırma anında doğrulanamazsa çevrimdışı ve TLS loopback kabulü ilerler, canlı kabul açık kalır. [Teslim planı](../roadmap/p02-5-delivery-plan.md) adımları, bütçeleri ve pilot durma koşullarını tanımlar.
+CLI ve Python aynı uygulama kurallarıyla bir gönderimi sınırlar. Ürün kararı, test hesabına girişe veya ücretli pilot çağrısına yetki vermez. 12 Aralık canlı LLM kabulü için kullanıcı gerekli harcamaya ayrıca izin verdi. Uygulama, pilotun beş görev kotasını ve görev başına tek gönderim kuralını korur. LLM pilotu için ayrı belirlenmiş parasal tavan yoktur. Platform görsel pilotu uygun model, Platform yetkisi ve model çıkarım anahtarı gerektirir. [Teslim planı](../roadmap/p02-5-delivery-plan.md) adımları, bütçeleri ve pilot durma koşullarını tanımlar.

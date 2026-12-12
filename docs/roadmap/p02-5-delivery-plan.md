@@ -1,6 +1,6 @@
 # P02-5 — Native LLM ve temel çıkarım teslim planı
 
-**Tarih** 2026-12-12. **Durum** Taslak, [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) kullanıcı onayında. `feat/p02-5-native-inference`, `origin/development` üzerindeki `561fd23` tabanından açıldı. Tek `development` PR’ı, beş alt kart ve dört uygulama adımı.
+**Tarih** 2026-12-12. **Durum** Uygulama başladı. [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) Accepted. `feat/p02-5-native-inference`, `origin/development` üzerindeki `561fd23` tabanından açıldı. Tek `development` PR’ı, beş alt kart ve dört uygulama adımı.
 
 ## Belge incelemesi
 
@@ -32,6 +32,6 @@ Chat ortak ağ ve uygulama yolunu teslim eder. Embedding ve rerank ayrı sonuç 
 
 ## Canlı kabul ve teslim kanıtı
 
-Canlı pilot için başlangıçta istenecek bilgi, uygun profil adı veya yerel env **adı**, izinli üç LLM model kimliği, nesne tespiti model/etiketi ve sağlanabiliyorsa sağlayıcı tarafından uygulanabilir toplam CR tavanıdır. Kullanıcı anahtar değeri paylaşmaz. Pilot bir görev için bir POST, otomatik tekrar sıfır, en çok beş POST; chat ve stream ayrı ayrı en çok 32 üretim token’ı, embedding iki kısa sentetik metin, rerank iki kısa sentetik belge, vision tek sentetik JPEG/PNG ≤256 KiB. Görev başına ağ 30 s. Kota, fiyat, şart, beklenmeyen etki veya cevabın belirsizliği görüldüğünde pilot durur. Ayrı yetki ve doğrulanabilir toplam maliyet tavanı olmadan ücretli pilot yapılmaz. Başarı ve hata makbuzu yalnız yapı/ölçü ve gerekli güvenli metadata ile kaydedilir.
+Canlı pilot için başlangıçta istenecek bilgi, uygun profil adı veya yerel env **adı**, izinli üç LLM model kimliği, nesne tespiti model/etiketi ve sağlanabiliyorsa sağlayıcı tarafından uygulanabilir toplam CR tavanıdır. Kullanıcı anahtar değeri paylaşmaz. Pilot bir görev için bir POST, otomatik tekrar sıfır, en çok beş POST; chat ve stream ayrı ayrı en çok 32 üretim token’ı, embedding iki kısa sentetik metin, rerank iki kısa sentetik belge, vision tek sentetik JPEG/PNG ≤256 KiB. Görev başına ağ 30 s. Kota, fiyat, şart, beklenmeyen etki veya cevabın belirsizliği görüldüğünde pilot durur. 12 Aralık’ta kullanıcı LLM pilotuna gerekli harcama için ayrı yetki verdi. Uygulanabilir bir CR cap bildirilmedi. Bu çalışma için açık yetki ve görev başına dar istek/girdi sınırları kullanılır. Platform pilotu uygun model ve ayrı yetkili anahtar gerektirir. Başarı ve hata makbuzu yalnız yapı/ölçü ve gerekli güvenli metadata ile kaydedilir.
 
 Bağımsız çevrimdışı işler canlı pilotu beklemez. Çevrimdışı ve gerçek TLS loopback kabulü, sabit SDK/OpenAPI kaynakları, ayrı süreç iptal/pipe testleri, Ruff/strict mypy/tam test, belge ve ajan rehberi denetimi, wheel/sdist temiz kurulum ile [kaynağa bağlı başlangıç ve aktarım referansları](../standards/performance.md) kapanışta ayrı kaydedilir. PR CI ve kanıt arşivi gözlemlendiğinde kaydedilir. Canlı contract veya hesap kanıtı eksik kalırsa üst kabul bunu açık gösterir. ADR-0030’un P02-7/yayın sınırı sürer.

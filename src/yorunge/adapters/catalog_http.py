@@ -104,31 +104,33 @@ class _Call:
     window: _Window
 
 
+def service_credential(resolved: ResolvedCredential, service_id: ServiceId) -> HttpCredential:
+    if service_id == PLATFORM:
+        return HttpCredential(
+            "X-API-Key", resolved.secret, target=resolved.target, service_id=service_id
+        )
+    return HttpCredential(
+        "Authorization",
+        resolved.secret,
+        prefix="Bearer ",
+        target=resolved.target,
+        service_id=service_id,
+    )
+
+
 def _request(
     resolved: ResolvedCredential,
     service_id: ServiceId,
     endpoint: str,
     query: tuple[tuple[str, str], ...] = (),
 ) -> HttpRequest:
-    if service_id == PLATFORM:
-        header = HttpCredential(
-            "X-API-Key", resolved.secret, target=resolved.target, service_id=service_id
-        )
-    else:
-        header = HttpCredential(
-            "Authorization",
-            resolved.secret,
-            prefix="Bearer ",
-            target=resolved.target,
-            service_id=service_id,
-        )
     return HttpRequest(
         resolved.target,
         "GET",
         endpoint,
         query=query,
         service_id=service_id,
-        credential=header,
+        credential=service_credential(resolved, service_id),
         read_only=True,
         max_bytes=JSON_LIMIT,
     )
@@ -326,12 +328,29 @@ def show_llm_model(loader: ContextLoader, model_id: str, *, task: str | None) ->
         task = catalog.task_argument(task)
 
     async def steps(call: _Call) -> LlmModel:
-        got = await _model_scoped(call, _request(call.resolved, LLM, f"models/{model_id}"))
-        model = codec.llm_model(got.body, call.resolved.secret)
-        if model.model_id != model_id:
-            raise YorungeError("invalid_response")  # another model than the one asked for
-        if task is not None:
-            catalog.task_matches(task, model.task)
-        return model
+        return await _llm_detail(call, model_id, task)
 
     return _run(loader, LLM, steps)
+
+
+async def read_llm_model(
+    transport: HttpTransport,
+    resolved: ResolvedCredential,
+    deadline: float,
+    model_id: str,
+    task: str,
+) -> LlmModel:
+    """Use the owned invocation's credential, transport and total budget for discovery."""
+    return await _llm_detail(
+        _Call(transport, resolved, deadline, _Window(SystemClock())), model_id, task
+    )
+
+
+async def _llm_detail(call: _Call, model_id: str, task: str | None) -> LlmModel:
+    got = await _model_scoped(call, _request(call.resolved, LLM, f"models/{model_id}"))
+    model = codec.llm_model(got.body, call.resolved.secret)
+    if model.model_id != model_id:
+        raise YorungeError("invalid_response")
+    if task is not None:
+        catalog.task_matches(task, model.task)
+    return model
