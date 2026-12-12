@@ -180,9 +180,9 @@ def test_predict_cli_uses_exact_selected_version_separate_key_and_bounded_multip
     msg = BytesParser(policy=policy.default).parsebytes(
         b"Content-Type: " + wire_type.encode() + b"\r\n\r\n" + records[-1].body
     )
-    parts = {
-        item.get_param("name", header="Content-Disposition"): item for item in msg.iter_parts()
-    }
+    wire_parts = tuple(msg.iter_parts())
+    assert len(wire_parts) == 5
+    parts = {item.get_param("name", header="Content-Disposition"): item for item in wire_parts}
     assert set(parts) == {
         "model_version_id",
         "confidence_threshold",
@@ -190,7 +190,14 @@ def test_predict_cli_uses_exact_selected_version_separate_key_and_bounded_multip
         "image_size",
         "file",
     }
-    assert parts["model_version_id"].get_payload(decode=True).decode() == VERSION
+    assert {
+        name: part.get_payload(decode=True) for name, part in parts.items() if name != "file"
+    } == {
+        "model_version_id": VERSION.encode(),
+        "confidence_threshold": b"0.25",
+        "iou_threshold": b"0.45",
+        "image_size": b"640",
+    }
     assert parts["file"].get_filename() == "image.png"
     assert parts["file"].get_payload(decode=True) == image.read_bytes()
     assert image.name.encode() not in records[-1].body
@@ -203,7 +210,15 @@ def test_predict_cli_uses_exact_selected_version_separate_key_and_bounded_multip
     assert data["detections"][0]["class_name"] == "leaf"
 
 
-@pytest.mark.parametrize("contents", [b"not-an-image", png()[:-1], png() + b"trailing"])
+@pytest.mark.parametrize(
+    "contents",
+    [
+        b"not-an-image",
+        png()[:-1],
+        png() + b"trailing",
+        png()[:33] + png_chunk(b"tEX1", b"") + png()[33:],
+    ],
+)
 def test_invalid_image_precedes_network(certificates, monkeypatch, setup, contents):
     config, image = setup
     image.write_bytes(contents)
@@ -463,6 +478,22 @@ def test_jpeg_rejects_empty_scan():
     with pytest.raises(YorungeError) as error:
         image(_JPEG[:end] + b"\xff\xd9")
     assert error.value.code == "input_invalid"
+
+
+def test_jpeg_missing_referenced_table_is_rejected_before_network(certificates, monkeypatch, setup):
+    config, source = setup
+    first = _JPEG.index(b"\xff\xdb")
+    length = int.from_bytes(_JPEG[first + 2 : first + 4], "big")
+    shortened = _JPEG[:first] + _JPEG[first + 2 + length :]
+    assert b"\xff\xdb" in shortened
+    source.write_bytes(shortened)
+    with rig(certificates, monkeypatch, response(detected())) as server:
+        with pytest.raises(YorungeError) as error:
+            api.predict(
+                "owner/demo", "v1", source, task="detect", allow_unpriced=True, config=config
+            )
+    assert error.value.code == "input_invalid"
+    assert not server.requests
 
 
 @pytest.mark.parametrize("marker,offset,selector", [(0xDA, 3, 255), (0xDA, 5, 1), (0xC0, 11, 1)])

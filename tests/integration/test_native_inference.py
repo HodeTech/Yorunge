@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import io
 import json
 import os
 import selectors
@@ -23,6 +24,7 @@ from yorunge.adapters import inference_http, inference_stream
 from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.http_transport import HttpxTransport
 from yorunge.cli import main
+from yorunge.cli.output import OutputRenderer
 from yorunge.domain.errors import YorungeError
 
 CONNECT = socket.socket.connect
@@ -128,6 +130,35 @@ def test_chat_api_binds_model_and_single_post(certificates, monkeypatch, profile
     assert result.data.completion_id == "completion-a"
     assert result.data.usage.total_tokens == 9
     assert json.loads(out.read_bytes()) == result.model_dump(mode="json")
+
+
+@pytest.mark.parametrize(("source", "expected"), [("-", "stdin"), ("./-", "file")])
+def test_chat_cli_recognizes_only_literal_stdin_marker(
+    certificates, monkeypatch, profile, tmp_path, source, expected
+):
+    (tmp_path / "-").write_text("file", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(b"stdin"), encoding="utf-8"))
+    with rig(certificates, monkeypatch, reply(completion())) as server:
+        assert (
+            main(
+                [
+                    "inference",
+                    "chat",
+                    "--model-id",
+                    MODEL,
+                    "--max-tokens",
+                    "16",
+                    "--allow-unpriced",
+                    "--config",
+                    str(profile),
+                    "--prompt-file",
+                    source,
+                ]
+            )
+            == 0
+        )
+    assert json.loads(server.requests[-1].body)["messages"][0]["content"] == expected
 
 
 def test_chat_local_gates_precede_all_network(certificates, monkeypatch, profile, tmp_path):
@@ -382,19 +413,49 @@ def test_fixed_request_role_is_not_user_input(certificates, monkeypatch, profile
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
 
 
-def test_session_cleanup_error_preserves_paid_request_context(certificates, monkeypatch, profile):
+@pytest.mark.parametrize("streaming", [False, True])
+@pytest.mark.parametrize("phase", ["session", "response"])
+def test_cleanup_error_preserves_verified_result(
+    certificates, monkeypatch, profile, tmp_path, streaming, phase
+):
+    target = tmp_path / "verified.json"
     close = HttpxTransport.__aexit__
+    release = HttpxTransport._release
 
     async def failed_close(self, *args):
         await close(self, *args)
         raise YorungeError("transport_failed")
 
-    monkeypatch.setattr(HttpxTransport, "__aexit__", failed_close)
-    with rig(certificates, monkeypatch, reply(completion(), request_id="cleanup")) as server:
-        with pytest.raises(YorungeError) as error:
-            api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
-    assert error.value.code == "inference_uncertain"
-    assert error.value.envelope()["details"] == {"request_id": "cleanup"}
+    async def failed_release(self, response, *args, **kwargs):
+        failed = await release(self, response, *args, **kwargs)
+        return failed or (response is not None and response.request.method == "POST")
+
+    if phase == "session":
+        monkeypatch.setattr(HttpxTransport, "__aexit__", failed_close)
+    else:
+        monkeypatch.setattr(HttpxTransport, "_release", failed_release)
+
+    async def stream_result():
+        async with api.chat_stream(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile, result_out=target
+        ) as stream:
+            records = [item async for item in stream]
+        assert [item.event for item in records] == ["delta", "result"]
+        return records[-1].payload
+
+    if streaming:
+        message = sse_delta("Merhaba", finish="stop") + b"data: [DONE]\n\n"
+        with sse_rig(certificates, monkeypatch, sse_reply(message)) as server:
+            result = asyncio.run(stream_result())
+        assert result.data.request_id == "sse-id"
+    else:
+        with rig(certificates, monkeypatch, reply(completion(), request_id="cleanup")) as server:
+            result = api.chat(
+                MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile, result_out=target
+            )
+        assert result.data.request_id == "cleanup"
+    assert result.data.content == "Merhaba"
+    assert json.loads(target.read_bytes()) == result.model_dump(mode="json")
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
 
 
@@ -569,6 +630,73 @@ def test_stream_cli_ndjson_keeps_v2_and_usage_for_split_frames(
     assert json.loads(server.requests[-1].body)["stream_options"] == {"include_usage": True}
 
 
+@pytest.mark.parametrize("streaming", [False, True])
+def test_cli_commit_survives_interrupt_after_terminal_write(
+    certificates, monkeypatch, profile, tmp_path, capsys, streaming
+):
+    prompt = tmp_path / "prompt.txt"
+    prompt.write_text("test", encoding="utf-8")
+    write_stdout = OutputRenderer._write_stdout
+
+    def interrupt_after_write(self, message, **kwargs):
+        write_stdout(self, message, **kwargs)
+        if kwargs.get("terminal"):
+            signal.raise_signal(signal.SIGINT)
+
+    monkeypatch.setattr(OutputRenderer, "_write_stdout", interrupt_after_write)
+    args = [
+        "inference",
+        "chat",
+        "--model-id",
+        MODEL,
+        "--max-tokens",
+        "16",
+        "--allow-unpriced",
+        "--config",
+        str(profile),
+        "--prompt-file",
+        str(prompt),
+        "--output",
+        "ndjson",
+    ]
+    if streaming:
+        args.append("--stream")
+        body = sse_delta("önce ") + sse_delta("sonra", finish="stop") + b"data: [DONE]\n\n"
+        server = sse_rig(certificates, monkeypatch, sse_reply(body))
+    else:
+        server = rig(certificates, monkeypatch, reply(completion()))
+    with server:
+        assert main(args) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    kinds = [json.loads(line)["event"] for line in captured.out.splitlines()]
+    assert kinds == (["delta", "delta", "result"] if streaming else ["result"])
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_sse_preserves_first_delta_after_split_bom(certificates, monkeypatch, profile):
+    message = (
+        b"\xef\xbb\xbf"
+        + sse_delta("ilk")
+        + sse_delta(" ikinci", finish="stop")
+        + b"data: [DONE]\n\n"
+    )
+
+    async def read():
+        async with api.chat_stream(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
+        ) as stream:
+            return [item async for item in stream]
+
+    with sse_rig(certificates, monkeypatch, sse_reply(message, chunk_size=1)):
+        records = asyncio.run(read())
+    assert records[-1].event == "result"
+    assert all(item.event == "delta" for item in records[:-1])
+    assert records[0].payload.content == "ilk"
+    assert "".join(item.payload.content for item in records[:-1]) == "ilk ikinci"
+    assert records[-1].payload.data.content == "ilk ikinci"
+
+
 @pytest.mark.parametrize(
     "second, expected",
     [
@@ -624,10 +752,11 @@ def test_sse_early_exit_closes_without_terminal_or_replay(
     )
 
     async def read():
-        async with api.chat_stream(
-            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
-        ) as stream:
-            assert (await anext(stream)).payload.content == "first"
+        async with asyncio.timeout(4):
+            async with api.chat_stream(
+                MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
+            ) as stream:
+                assert (await anext(stream)).payload.content == "first"
 
     with sse_rig(certificates, monkeypatch, wire) as server:
         try:

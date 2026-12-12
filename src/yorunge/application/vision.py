@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import struct
 import zlib
 from collections.abc import Sequence
@@ -17,6 +18,7 @@ from yorunge.domain.vision import DETECTIONS_LIMIT, IMAGE_BYTES, IMAGE_EDGE, Vis
 from yorunge.domain.wire_limits import JSON_LIMIT
 
 _PNG = b"\x89PNG\r\n\x1a\n"
+_PNG_CHUNK_NAME = re.compile(rb"[A-Za-z]{4}")
 _JPEG_FRAMES = frozenset({0xC0, 0xC1, 0xC2})
 _PNG_DEPTHS = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
 _JPEG_RESTARTS = range(0xD0, 0xD8)
@@ -103,7 +105,7 @@ def _png_size(data: bytes) -> tuple[int, int]:
     while position + 12 <= len(data):
         size, kind = struct.unpack_from(">I4s", view, position)
         end = position + 12 + size
-        if end > len(data):
+        if end > len(data) or _PNG_CHUNK_NAME.fullmatch(kind) is None:
             break
         crc = struct.unpack_from(">I", view, end - 4)[0]
         if zlib.crc32(view[position + 4 : end - 4]) != crc:
@@ -146,13 +148,27 @@ def _png_size(data: bytes) -> tuple[int, int]:
     raise YorungeError("input_invalid")
 
 
+def _jpeg_quantization_tables(data: bytes, start: int, end: int, tables: set[int]) -> None:
+    if start == end:
+        raise YorungeError("input_invalid")
+    while start < end:
+        precision, table = divmod(data[start], 16)
+        if precision > 1 or table > 3:
+            raise YorungeError("input_invalid")
+        start += 1 + 64 * (precision + 1)
+        if start > end:
+            raise YorungeError("input_invalid")
+        tables.add(table)
+
+
 def _jpeg_size(data: bytes) -> tuple[int, int]:
     position = 2
     size: tuple[int, int] | None = None
     scan = False
     has_scan = False
     scan_has_data = False
-    frame_components: set[int] = set()
+    frame_components: dict[int, int] = {}
+    tables: set[int] = set()
     while position + 2 <= len(data):
         if scan:
             marker_offset = data.find(b"\xff", position)
@@ -190,10 +206,14 @@ def _jpeg_size(data: bytes) -> tuple[int, int]:
             components = data[position + 8]
             if components not in (1, 3, 4) or length != 8 + components * 3:
                 break
-            frame_components = set(data[position + 9 : end : 3])
+            frame_components = dict(
+                zip(data[position + 9 : end : 3], data[position + 11 : end : 3], strict=True)
+            )
             if len(frame_components) != components:
                 break
             size = _dimensions(width, height)
+        if marker == 0xDB:
+            _jpeg_quantization_tables(data, position + 3, end, tables)
         if marker == 0xDA:
             if size is None or length < 6:
                 break
@@ -204,7 +224,11 @@ def _jpeg_size(data: bytes) -> tuple[int, int]:
             ):
                 break
             selectors = set(data[position + 4 : position + 4 + scan_components * 2 : 2])
-            if len(selectors) != scan_components or not selectors <= frame_components:
+            if (
+                len(selectors) != scan_components
+                or not selectors <= frame_components.keys()
+                or any(frame_components[selector] not in tables for selector in selectors)
+            ):
                 break
             scan = has_scan = True
             scan_has_data = False

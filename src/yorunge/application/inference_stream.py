@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from codecs import BOM_UTF8
 from collections.abc import Iterator, Sequence
 
 from yorunge.application.http_transport import checked_request_id
@@ -36,6 +37,7 @@ class SseFrames:
         self.total = 0
         self.after_cr = False
         self.skip_lf = False
+        self._first_line = True
 
     def feed(self, chunk: bytes) -> Iterator[bytes]:
         self.total += len(chunk)
@@ -68,6 +70,11 @@ class SseFrames:
     def _complete_line(self, delimiter: int) -> bytes | None:
         line = bytes(self.line)
         self.line.clear()
+        if self._first_line:
+            self._first_line = False
+            if line.startswith(BOM_UTF8):
+                line = line[len(BOM_UTF8) :]
+                delimiter += len(BOM_UTF8)
         return self._line(line, delimiter)
 
     def _append(self, piece: bytes) -> None:

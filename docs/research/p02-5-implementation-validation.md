@@ -62,3 +62,9 @@ Kullanıcı yalnız `.github/workflows/pr-policy.yml` için izin verdi. [Depo Ac
 ## Son kaynak performans referansları
 
 Tip denetimi düzeltmesi kaynak kapsamına girdiği için `-15` raporları geçmiş kayıt olarak korundu. `bbc1c84` üzerine alınan `-16` serisi, kullanıcının talimatı doğrultusunda mevcut makine yükünde başladı. Başlangıç, işler, veri seti, ham akış, yükleme ve indirme bütçeleri geçti. Başlangıç p95 değerleri yardım 39,60 ms, sürüm 29,13 ms, context 106,39 ms ve cache 135,99 ms. Üç saniyelik host örneklemesinde yükleme sırasında bir `node` örneği gözlendi. [Seri koşulları](evidence.md#p02-5-native16-conditions) · [Host örneklemesi](evidence.md#p02-5-native16-host-observation).
+
+## PR incelemesinin takip düzeltmeleri
+
+PR’daki otomatik inceleme bulguları bağımsız olarak doğrulandı. Yalnızca tam `-` argümanı stdin seçer. Başındaki tek UTF-8 BOM’a rağmen ilk SSE verisi korunur ve CR ile biten ilk olayın sonraki baytlar gelmeden okunduğu sınanır. Doğrulanmış HTTP sonucu bağlantı temizliği hatasından sonra kullanılabilir kalır. NDJSON terminali yazıldıktan sonra gelen SIGINT ikinci terminal üretmez. PNG chunk adı, JPEG taramasının nicemleme tablosu ve multipart alanlarının tekliği denetlenir. 197 hedefli sözleşme ve gerçek TLS testi geçti. [WHATWG SSE](https://html.spec.whatwg.org/multipage/server-sent-events.html#interpreting-an-event-stream) · [W3C PNG](https://www.w3.org/TR/png-3/#5Chunk-layout) · [ITU-T T.81 JPEG](https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=44).
+
+Kısa anahtar yansıması hakkındaki iki bulguda aynı politika doğrulandı. Sekiz UTF-8 bayttan kısa değerler için [ADR-0017](../decisions/0017-bounded-http-transport.md) dinamik alanda tam eşitlik arar. JSON alanına veya birleştirilmiş metne tam olarak yansıyan kısa anahtar reddedilir.

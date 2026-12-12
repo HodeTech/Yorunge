@@ -39,6 +39,7 @@ def run_predict(
     result_out: Path | None,
 ) -> VisionResult:
     state = Dispatch()
+    result: VisionResult | None = None
     try:
         with HttpSession() as session:
             context, profile = loader()
@@ -104,12 +105,15 @@ def run_predict(
                     extra_secret=catalog_credential.secret,
                 )
 
-            return session.call(exchange)
+            result = session.call(exchange)
     except KeyboardInterrupt:
         if state.started:
             raise InferenceFailure("inference_cancelled", state.request_id) from None
         raise
     except YorungeError as error:
-        if not state.started or isinstance(error, InferenceFailure):
-            raise
-        raise InferenceUncertain(state.request_id) from None
+        if result is None or error.code != "transport_failed":
+            if not state.started or isinstance(error, InferenceFailure):
+                raise
+            raise InferenceUncertain(state.request_id) from None
+    assert result is not None
+    return result

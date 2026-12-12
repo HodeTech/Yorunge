@@ -64,16 +64,14 @@ def configure(parser: Parser) -> None:
         return sub
 
     chat = add("chat", "Ücret doğurabilen tek EVREN LLM metin isteği", "chat")
-    chat.add_argument("--prompt-file", type=Path, required=True, help="UTF-8 metin dosyası veya -")
+    chat.add_argument("--prompt-file", required=True, help="UTF-8 metin dosyası veya -")
     chat.add_argument("--max-tokens", required=True, type=int, help="Üretim sınırı (1–4096)")
     chat.add_argument("--stream", action="store_true", help="Metni geldikçe göster")
 
     embed = add("embed", "Metinleri sırasıyla vektöre dönüştür", "embedding")
-    embed.add_argument("--input-file", type=Path, required=True, help="JSON metin dizisi veya -")
+    embed.add_argument("--input-file", required=True, help="JSON metin dizisi veya -")
     rerank = add("rerank", "Belgeleri sorguyla ilgilerine göre sırala", "rerank")
-    rerank.add_argument(
-        "--input-file", type=Path, required=True, help="query ve documents içeren JSON veya -"
-    )
+    rerank.add_argument("--input-file", required=True, help="query ve documents içeren JSON veya -")
     rerank.add_argument("--top-n", type=int, required=True, help="Dönecek belge sayısı")
 
     predict = add("predict", "Seçili Platform sürümüyle tek görselde nesne tespiti", None)
@@ -98,13 +96,13 @@ def _preflight(args: Namespace) -> None:
     segment(args.model_id)
 
 
-def _read_source(path: Path) -> bytes:
+def _read_source(source_name: str) -> bytes:
     from yorunge.adapters.inference_files import read_file
     from yorunge.domain.errors import YorungeError
     from yorunge.domain.inference import INPUT_LIMIT
 
-    if path != Path("-"):
-        return read_file(path, INPUT_LIMIT)
+    if source_name != "-":
+        return read_file(Path(source_name), INPUT_LIMIT)
     if sys.stdin is None or sys.stdin.isatty():
         raise YorungeError("input_invalid")
     source = getattr(sys.stdin, "buffer", None)

@@ -117,6 +117,7 @@ async def read_json(
     extra_secret: SecretValue | None = None,
 ) -> T:
     state.start(deadline)
+    result: T | None = None
     try:
         async with transport.open(request, deadline=deadline) as response:
             headers = response.headers
@@ -133,8 +134,12 @@ async def read_json(
                 if len(content) + len(part) > JSON_LIMIT:
                     raise YorungeError("invalid_response")
                 content.extend(part)
-            return decode(bytes(content), headers)
+            result = decode(bytes(content), headers)
+        return result
     except YorungeError as error:
+        if result is not None and error.code == "transport_failed":
+            # The body and its identity were verified before response cleanup failed.
+            return result
         failure = post_failure(error, state, extra_secret)
     raise failure
 
@@ -173,8 +178,9 @@ def run_llm(
             raise InferenceFailure("inference_cancelled", state.request_id) from None
         raise
     except YorungeError as error:
-        if not state.started or isinstance(error, InferenceFailure):
-            raise
-        raise InferenceUncertain(state.request_id) from None
+        if result is None or error.code != "transport_failed":
+            if not state.started or isinstance(error, InferenceFailure):
+                raise
+            raise InferenceUncertain(state.request_id) from None
     assert result is not None
     return result

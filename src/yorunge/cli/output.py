@@ -156,12 +156,20 @@ class OutputRenderer:
             "output_closed" if isinstance(error, BrokenPipeError) else "output_write_failed"
         )
 
-    def _write_stdout(self, message: str | bytes) -> None:
+    def _write_stdout(
+        self, message: str | bytes, *, terminal: bool | None = None, exit_code: int | None = None
+    ) -> None:
         if self._output_failed:
             raise self._failure("output_write_failed")
         failure: YorungeError | None = None
         try:
             write_utf8(message, self.stdout)
+            if terminal is not None:
+                self._sequence += 1
+                if exit_code is not None:
+                    self._exit_code = exit_code
+                self._terminal = terminal
+            self._published = True
         except (OSError, ValueError) as error:
             failure = self.output_failure(error)
         except KeyboardInterrupt:
@@ -172,7 +180,6 @@ class OutputRenderer:
             raise
         if failure is not None:
             raise failure
-        self._published = True
 
     def result(self, result: Result[T], *, text: str | None = None) -> None:
         if self.output == "ndjson":
@@ -232,15 +239,14 @@ class OutputRenderer:
             if self._match_result_json
             else encode_event(event)
         )
-        self._write_stdout(encoded)
-        self._sequence += 1
-        self._terminal = meta.event != "progress"
+        exit_code = None
         if meta.event == "error":
             from yorunge.domain.errors import YorungeError
             from yorunge.domain.streams import ErrorEvent
 
             assert isinstance(event, ErrorEvent)
-            self._exit_code = YorungeError(event.payload.code).exit_code
+            exit_code = YorungeError(event.payload.code).exit_code
+        self._write_stdout(encoded, terminal=meta.event != "progress", exit_code=exit_code)
 
     def partial_text(self, value: str) -> None:
         if self.output != "text" or not self._inference_stream:
@@ -264,11 +270,8 @@ class OutputRenderer:
             parse_json(encoded, max_bytes=FRAME_LIMIT)
         except ValueError:
             raise self._failure("output_write_failed") from None
-        self._write_stdout(encoded + b"\n")
-        self._sequence += 1
-        self._terminal = event.event != "delta"
-        if isinstance(valid, ChatErrorEvent):
-            self._exit_code = valid.payload.error().exit_code
+        exit_code = valid.payload.error().exit_code if isinstance(valid, ChatErrorEvent) else None
+        self._write_stdout(encoded + b"\n", terminal=event.event != "delta", exit_code=exit_code)
 
     def finish(self) -> int:
         if self.output == "ndjson" and not self._terminal:
@@ -404,6 +407,12 @@ class OutputRenderer:
 
     def _report_error(self, error: YorungeError) -> int:
         error = self._bound_error(error)
+        if (
+            self._terminal
+            and (self._inference_stream or self._match_result_json)
+            and error.code == "inference_cancelled"
+        ):
+            return self._exit_code
         if self._reported:
             return self._exit_code
         self._reported = True

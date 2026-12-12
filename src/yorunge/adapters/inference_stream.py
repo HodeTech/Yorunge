@@ -117,53 +117,66 @@ async def _events(
                 limit=SSE_LIMIT,
             )
             secret = llm.resolved.secret
-            async with HttpxTransport() as transport:
-                await read_llm_model(transport, llm.resolved, llm.deadline, model_id, "chat")
-                frames = SseFrames(secret)
-                seen_frame = False
-                state.start(llm.deadline)
-                try:
-                    async with transport.open_pull(llm.request, deadline=llm.deadline) as response:
-                        state.request_id = request_id(response.headers, secret)
-                        media = field_header(response.headers, "content-type", secret)
-                        if (
-                            response.status_code != 200
-                            or media is None
-                            or media.split(";", 1)[0].strip().lower() != "text/event-stream"
-                        ):
-                            raise YorungeError("invalid_response")
-                        decoder = ChatSse(model_id, llm.profile, response.headers, secret)
-                        async for chunk in response.chunks():
-                            for frame in frames.feed(chunk):
-                                if time.monotonic() >= llm.deadline:
-                                    raise YorungeError("transport_timeout")
-                                part = decoder.accept(frame)
-                                if time.monotonic() >= llm.deadline:
-                                    raise YorungeError("transport_timeout")
-                                seen_frame = True
-                                if part:
-                                    yield ChatDeltaEvent(
-                                        stream_id=stream_id,
-                                        sequence=sequence,
-                                        payload=ChatDelta(content=part),
-                                    )
-                                    sequence += 1
-                        if time.monotonic() >= llm.deadline:
-                            raise YorungeError("transport_timeout")
-                        final_frame = frames.finish()
-                        if final_frame is not None:
-                            decoder.accept(final_frame)
-                        candidate, tail = decoder.finish()
-                        check_response_secrets(candidate, (secret,))
-                except YorungeError as error:
-                    if error.code == "stream_interrupted" or (
-                        error.code == "transport_failed"
-                        and seen_frame
-                        and not frames.line
-                        and not frames.frame_bytes
-                    ):
-                        raise InferenceFailure("stream_interrupted", state.request_id) from None
-                    raise post_failure(error, state) from None
+            candidate: ChatResult | None = None
+            tail = ""
+            try:
+                async with HttpxTransport() as transport:
+                    await read_llm_model(transport, llm.resolved, llm.deadline, model_id, "chat")
+                    frames = SseFrames(secret)
+                    seen_frame = False
+                    state.start(llm.deadline)
+                    try:
+                        async with transport.open_pull(
+                            llm.request, deadline=llm.deadline
+                        ) as response:
+                            state.request_id = request_id(response.headers, secret)
+                            media = field_header(response.headers, "content-type", secret)
+                            if (
+                                response.status_code != 200
+                                or media is None
+                                or media.split(";", 1)[0].strip().lower() != "text/event-stream"
+                            ):
+                                raise YorungeError("invalid_response")
+                            decoder = ChatSse(model_id, llm.profile, response.headers, secret)
+                            async for chunk in response.chunks():
+                                for frame in frames.feed(chunk):
+                                    if time.monotonic() >= llm.deadline:
+                                        raise YorungeError("transport_timeout")
+                                    part = decoder.accept(frame)
+                                    if time.monotonic() >= llm.deadline:
+                                        raise YorungeError("transport_timeout")
+                                    seen_frame = True
+                                    if part:
+                                        yield ChatDeltaEvent(
+                                            stream_id=stream_id,
+                                            sequence=sequence,
+                                            payload=ChatDelta(content=part),
+                                        )
+                                        sequence += 1
+                            if time.monotonic() >= llm.deadline:
+                                raise YorungeError("transport_timeout")
+                            final_frame = frames.finish()
+                            if final_frame is not None:
+                                decoder.accept(final_frame)
+                            decoded, tail = decoder.finish()
+                            check_response_secrets(decoded, (secret,))
+                            candidate = decoded
+                    except YorungeError as error:
+                        if candidate is None or error.code != "transport_failed":
+                            if error.code == "stream_interrupted" or (
+                                error.code == "transport_failed"
+                                and seen_frame
+                                and not frames.line
+                                and not frames.frame_bytes
+                            ):
+                                raise InferenceFailure(
+                                    "stream_interrupted", state.request_id
+                                ) from None
+                            raise post_failure(error, state) from None
+            except YorungeError as error:
+                if candidate is None or error.code != "transport_failed":
+                    raise
+            assert candidate is not None
             data = candidate
             result = Result[ChatResult](data=data)
             encoded = result.model_dump_json().encode("utf-8") + b"\n"
