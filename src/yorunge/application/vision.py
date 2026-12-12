@@ -36,6 +36,60 @@ def _dimensions(width: int, height: int) -> tuple[int, int]:
     return width, height
 
 
+_PNG_CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+_ADAM7 = (
+    (0, 0, 8, 8),
+    (4, 0, 8, 8),
+    (0, 4, 4, 8),
+    (2, 0, 4, 4),
+    (0, 2, 2, 4),
+    (1, 0, 2, 2),
+    (0, 1, 1, 2),
+)
+_PNG_BLOCK = 32 * 1024
+
+
+class _PngScanlines:
+    """Verify the compressed stream and scanline boundaries without retaining pixels."""
+
+    def __init__(self, width: int, height: int, pixel_bits: int, interlace: int) -> None:
+        passes = _ADAM7 if interlace else ((0, 0, 1, 1),)
+        layout = []
+        for x, y, dx, dy in passes:
+            columns = (width - x + dx - 1) // dx
+            rows = (height - y + dy - 1) // dy
+            if columns > 0 and rows > 0:
+                layout.append((rows, (columns * pixel_bits + 7) // 8 + 1))
+        self.expected = sum(rows * size for rows, size in layout)
+        self.rows = (size for rows, size in layout for _ in range(rows))
+        self.filter_offset = 0
+        self.produced = 0
+        self.inflater = zlib.decompressobj()
+
+    def add(self, chunk: memoryview) -> None:
+        pending: bytes | memoryview = chunk
+        while pending:
+            try:
+                block = self.inflater.decompress(pending, _PNG_BLOCK)
+            except zlib.error:
+                raise YorungeError("input_invalid") from None
+            if self.inflater.unused_data:
+                raise YorungeError("input_invalid")
+            end = self.produced + len(block)
+            if end > self.expected:
+                raise YorungeError("input_invalid")
+            while self.filter_offset < end:
+                if block[self.filter_offset - self.produced] > 4:
+                    raise YorungeError("input_invalid")
+                self.filter_offset += next(self.rows)
+            self.produced = end
+            pending = self.inflater.unconsumed_tail
+
+    def finish(self) -> None:
+        if not self.inflater.eof or self.produced != self.expected:
+            raise YorungeError("input_invalid")
+
+
 def _png_size(data: bytes) -> tuple[int, int]:
     view = memoryview(data)
     position = len(_PNG)
@@ -44,7 +98,8 @@ def _png_size(data: bytes) -> tuple[int, int]:
     started_data = False
     past_data = False
     palette = False
-    color = 0
+    color = depth = 0
+    pixels: _PngScanlines | None = None
     while position + 12 <= len(data):
         size, kind = struct.unpack_from(">I4s", view, position)
         end = position + 12 + size
@@ -60,16 +115,28 @@ def _png_size(data: bytes) -> tuple[int, int]:
             depth, color, compression, filtering, interlace = data[position + 16 : end - 4]
             if depth not in _PNG_DEPTHS.get(color, ()) or compression or filtering or interlace > 1:
                 break
+            pixels = _PngScanlines(width, height, depth * _PNG_CHANNELS[color], interlace)
         elif kind == b"PLTE":
-            if started_data or palette or not 3 <= size <= 768 or size % 3 or color in (0, 4):
+            max_palette = (1 << depth) if color == 3 else 256
+            if (
+                started_data
+                or palette
+                or not 3 <= size <= max_palette * 3
+                or size % 3
+                or color in (0, 4)
+            ):
                 break
             palette = True
         elif kind == b"IDAT":
             if past_data or (color == 3 and not palette):
                 break
+            assert pixels is not None
+            pixels.add(view[position + 8 : end - 4])
             started_data = True
             has_data = has_data or size > 0
         elif kind == b"IEND" and has_data and size == 0 and end == len(data):
+            assert pixels is not None
+            pixels.finish()
             return width, height
         elif kind in (b"IHDR", b"IEND", b"acTL", b"fcTL", b"fdAT") or kind[0] & 0x20 == 0:
             break
@@ -84,12 +151,14 @@ def _jpeg_size(data: bytes) -> tuple[int, int]:
     size: tuple[int, int] | None = None
     scan = False
     has_scan = False
+    scan_has_data = False
     components = 0
     while position + 2 <= len(data):
         if scan:
             marker_offset = data.find(b"\xff", position)
             if marker_offset < 0:
                 break
+            scan_has_data = scan_has_data or marker_offset > position
             position = marker_offset
         if data[position] != 0xFF:
             break
@@ -99,8 +168,11 @@ def _jpeg_size(data: bytes) -> tuple[int, int]:
             break
         marker = data[position]
         if scan and (marker == 0 or marker in _JPEG_RESTARTS):
+            scan_has_data = scan_has_data or marker == 0
             position += 1
             continue
+        if scan and not scan_has_data:
+            break
         if marker == 0xD9:
             if size is not None and has_scan and position == len(data) - 1:
                 return size
@@ -126,6 +198,7 @@ def _jpeg_size(data: bytes) -> tuple[int, int]:
             if not 1 <= scan_components <= components or length != 6 + scan_components * 2:
                 break
             scan = has_scan = True
+            scan_has_data = False
         else:
             scan = False
         position = end
@@ -223,7 +296,17 @@ def vision_result(
     root = payload(data, secret)
     scan_for_secret(root, catalog_secret)
     if "data" in root:
-        if "predictions" in root or "model_version_id" in root:
+        assertions = (
+            "predictions",
+            "model_version_id",
+            "model_id",
+            "task",
+            "image_width",
+            "image_height",
+            "inference_ms",
+            "usage",
+        )
+        if any(key in root for key in assertions):
             raise YorungeError("invalid_response")
         root = object_value(root["data"])
         if root.get("error") is not None or ("success" in root and root["success"] is not True):

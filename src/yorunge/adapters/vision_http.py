@@ -70,7 +70,7 @@ def run_predict(
 
             async def exchange(transport: HttpTransport) -> VisionResult:
                 model, version, detected = await read_platform_detection(
-                    transport, catalog_credential, deadline, owner, slug, version_tag
+                    transport, catalog_credential, secret, deadline, owner, slug, version_tag
                 )
                 validate_request_values((model.model_id, version.version_id), secret)
                 body, content_type = multipart(image, version.version_id)
@@ -94,7 +94,15 @@ def run_predict(
                     source=image,
                     detected_task=detected,
                 )
-                return await read_json(transport, request, deadline, secret, decode, state)
+                return await read_json(
+                    transport,
+                    request,
+                    deadline,
+                    secret,
+                    decode,
+                    state,
+                    extra_secret=catalog_credential.secret,
+                )
 
             return session.call(exchange)
     except KeyboardInterrupt:

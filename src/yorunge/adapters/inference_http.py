@@ -91,9 +91,11 @@ def prepare_llm(
     return LlmExchange(context.profile, resolved, request, time.monotonic() + SECONDS)
 
 
-def post_failure(error: YorungeError, state: Dispatch) -> InferenceFailure:
+def post_failure(
+    error: YorungeError, state: Dispatch, extra_secret: SecretValue | None = None
+) -> InferenceFailure:
     if isinstance(error, HttpResponseFailure):
-        state.request_id = error.request_id
+        state.request_id = checked_request_id(error.request_id, extra_secret)
     if isinstance(error, HttpStatusFailure):
         if error.status_code == 402:
             return InferenceFailure("inference_payment_required", state.request_id)
@@ -111,12 +113,14 @@ async def read_json(
     secret: SecretValue,
     decode: Callable[[bytes, Sequence[tuple[str, str]]], T],
     state: Dispatch,
+    *,
+    extra_secret: SecretValue | None = None,
 ) -> T:
     state.start(deadline)
     try:
         async with transport.open(request, deadline=deadline) as response:
             headers = response.headers
-            state.request_id = request_id(headers, secret)
+            state.request_id = checked_request_id(request_id(headers, secret), extra_secret)
             content_type = field_header(headers, "content-type", secret)
             if (
                 response.status_code != 200
@@ -131,7 +135,8 @@ async def read_json(
                 content.extend(part)
             return decode(bytes(content), headers)
     except YorungeError as error:
-        raise post_failure(error, state) from None
+        failure = post_failure(error, state, extra_secret)
+    raise failure
 
 
 def run_llm(

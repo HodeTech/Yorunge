@@ -307,10 +307,14 @@ def detection_task(item: dict[str, object]) -> bool:
     return True
 
 
-def detection_model(data: bytes, secret: SecretValue) -> tuple[catalog.PlatformModel, bool]:
+def detection_model(
+    data: bytes, secret: SecretValue, predict_secret: SecretValue
+) -> tuple[catalog.PlatformModel, bool]:
     item = _object(read(data, secret))
+    scan_for_secret(item, predict_secret)
     model = _platform_model(item)
     _guard(model, secret)
+    _guard(model, predict_secret)
     if model.modality is None or model.modality.casefold() not in ("vision", "image"):
         raise YorungeError("model_task_mismatch")
     return model, detection_task(item)
@@ -325,9 +329,15 @@ def _platform_version(raw: object) -> catalog.PlatformVersion:
 
 
 def _read_platform_versions(
-    data: bytes, secret: SecretValue, versions_count: object
+    data: bytes,
+    secret: SecretValue,
+    versions_count: object,
+    *,
+    predict_secret: SecretValue | None = None,
 ) -> tuple[catalog.VersionListing, list[object]]:
     items = _array(read(data, secret), catalog.MAX_VERSION_ROWS)
+    if predict_secret is not None:
+        scan_for_secret(items, predict_secret)
     listed = [_platform_version(item).model_dump() for item in items]
     result = _validate(
         catalog.VersionListing,
@@ -337,6 +347,8 @@ def _read_platform_versions(
         },
     )
     _guard(result, secret)
+    if predict_secret is not None:
+        _guard(result, predict_secret)
     return result, items
 
 
@@ -347,12 +359,19 @@ def platform_versions(
 
 
 def select_platform_version(
-    data: bytes, secret: SecretValue, versions_count: object, tag: str, *, detect: bool
+    data: bytes,
+    secret: SecretValue,
+    versions_count: object,
+    tag: str,
+    *,
+    predict_secret: SecretValue | None = None,
 ) -> tuple[catalog.PlatformVersion, bool]:
-    listing, rows = _read_platform_versions(data, secret, versions_count)
+    listing, rows = _read_platform_versions(
+        data, secret, versions_count, predict_secret=predict_secret
+    )
     catalog.checked_versions(versions_count, len(listing.versions))
     selected = catalog.resolve_version(listing.versions, tag)
-    if not detect:
+    if predict_secret is None:
         return selected, False
     matching = [_object(row) for row in rows if _object(row).get("id") == selected.version_id]
     if len(matching) != 1:

@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import socket
 import struct
+import subprocess
+import sys
 import zlib
 from email import policy
 from email.parser import BytesParser
@@ -19,6 +22,7 @@ from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.http_transport import HttpxTransport
 from yorunge.cli import main
 from yorunge.domain.errors import YorungeError
+from yorunge.domain.vision import IMAGE_BYTES
 
 CONNECT = socket.socket.connect
 CONNECT_EX = socket.socket.connect_ex
@@ -339,3 +343,213 @@ def test_ambiguous_vision_version_does_not_start_post(certificates, monkeypatch,
             )
     assert error.value.code == "model_ambiguous"
     assert [item.path for item in server.requests] == [DETAIL, VERSIONS]
+
+
+@pytest.mark.parametrize("status", [200, 402])
+def test_catalog_key_reflected_in_predict_request_id_is_removed(
+    certificates, monkeypatch, setup, status
+):
+    config, image = setup
+    reply = Reply(
+        status=status,
+        body=json.dumps(detected()).encode(),
+        headers=(("X-Request-ID", CATALOG_KEY),),
+    )
+    with rig(certificates, monkeypatch, reply) as server:
+        with pytest.raises(YorungeError) as error:
+            api.predict(
+                "owner/demo", "v1", image, task="detect", allow_unpriced=True, config=config
+            )
+    assert error.value.code == (
+        "inference_uncertain" if status == 200 else "inference_payment_required"
+    )
+    assert error.value.envelope()["details"] == {"request_id": None}
+    assert CATALOG_KEY not in str(error.value.envelope())
+    assert [item.path for item in server.requests] == [DETAIL, VERSIONS, PREDICT]
+
+
+@pytest.mark.parametrize("reflection", ["detail", "ambiguous"])
+def test_predict_key_reflected_by_catalog_never_reaches_another_url_or_error(
+    certificates, monkeypatch, setup, reflection
+):
+    config, image = setup
+    matches = [version(), version(id=KEY)]
+    model = detail(id=KEY, versions_count=2) if reflection == "detail" else detail(versions_count=2)
+    with rig(
+        certificates, monkeypatch, response(detected()), model=model, versions=matches
+    ) as server:
+        with pytest.raises(YorungeError) as error:
+            api.predict(
+                "owner/demo", "v1", image, task="detect", allow_unpriced=True, config=config
+            )
+    assert error.value.code == "invalid_response"
+    assert KEY not in str(error.value.envelope())
+    assert [item.path for item in server.requests] == (
+        [DETAIL] if reflection == "detail" else [DETAIL, VERSIONS]
+    )
+
+
+def test_outer_detection_assertions_cannot_disagree_with_envelope_data(
+    certificates, monkeypatch, setup
+):
+    config, image = setup
+    wrapped = {"success": True, "model_id": "wrong", "task": "segment", "data": detected()}
+    with rig(certificates, monkeypatch, response(wrapped)) as server:
+        with pytest.raises(YorungeError) as error:
+            api.predict(
+                "owner/demo", "v1", image, task="detect", allow_unpriced=True, config=config
+            )
+    assert error.value.code == "inference_uncertain"
+    assert [item.path for item in server.requests] == [DETAIL, VERSIONS, PREDICT]
+
+
+@pytest.mark.parametrize(
+    "idat",
+    [
+        b"not-zlib",
+        zlib.compress(b"\x00\x00"),
+        zlib.compress(b"\x05\x00\x00\x00"),
+        zlib.compress(b"\x00\x00\x00\x00" + b"extra"),
+    ],
+)
+def test_png_checks_idat_stream_dimensions_and_filter(idat):
+    from yorunge.application.vision import image
+
+    wire = (
+        b"\x89PNG\r\n\x1a\n"
+        + png_chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0))
+        + png_chunk(b"IDAT", idat)
+        + png_chunk(b"IEND", b"")
+    )
+    with pytest.raises(YorungeError) as error:
+        image(wire)
+    assert error.value.code == "input_invalid"
+
+
+def test_indexed_png_palette_cannot_exceed_bit_depth():
+    from yorunge.application.vision import image
+
+    wire = (
+        b"\x89PNG\r\n\x1a\n"
+        + png_chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 1, 3, 0, 0, 0))
+        + png_chunk(b"PLTE", b"\x00\x00\x00" * 3)
+        + png_chunk(b"IDAT", zlib.compress(b"\x00\x00"))
+        + png_chunk(b"IEND", b"")
+    )
+    with pytest.raises(YorungeError) as error:
+        image(wire)
+    assert error.value.code == "input_invalid"
+
+
+def test_jpeg_rejects_empty_scan():
+    from yorunge.application.vision import image
+
+    sos = _JPEG.index(b"\xff\xda") + 2
+    end = sos + int.from_bytes(_JPEG[sos : sos + 2], "big")
+    with pytest.raises(YorungeError) as error:
+        image(_JPEG[:end] + b"\xff\xd9")
+    assert error.value.code == "input_invalid"
+
+
+def test_predict_uncertain_when_post_response_is_truncated(certificates, monkeypatch, setup):
+    config, image = setup
+    reply = Reply(
+        body=json.dumps(detected()).encode(),
+        truncate_at=6,
+        headers=(("X-Request-ID", "short-vision"),),
+    )
+    with rig(certificates, monkeypatch, reply) as server:
+        with pytest.raises(YorungeError) as error:
+            api.predict(
+                "owner/demo", "v1", image, task="detect", allow_unpriced=True, config=config
+            )
+    assert error.value.code == "inference_uncertain"
+    assert error.value.envelope()["details"] == {"request_id": "short-vision"}
+    assert [item.path for item in server.requests] == [DETAIL, VERSIONS, PREDICT]
+
+
+_PREDICT_CLIENT = """
+import json,resource,socket,ssl,sys,time
+from pathlib import Path
+from tests.fixtures.http_server import LoopbackTransport,loopback_sockets
+from yorunge.adapters import vision_http
+from yorunge.adapters.http_session import HttpSession
+from yorunge.adapters.http_transport import HttpxTransport
+from yorunge.cli import main
+ca, port, metrics, *argv = sys.argv[1:]
+def transport():
+    context = ssl.create_default_context(cafile=ca)
+    return HttpxTransport(transport=LoopbackTransport(int(port), context))
+vision_http.HttpSession = lambda: HttpSession(transport_factory=transport)
+start = time.monotonic()
+before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+with loopback_sockets(socket.socket.connect,socket.socket.connect_ex,socket.getaddrinfo):
+    code = main(argv)
+after = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+factor = 1 if sys.platform == "darwin" else 1024
+Path(metrics).write_text(json.dumps({
+    "before_rss_bytes": before * factor, "after_rss_bytes": after * factor,
+    "elapsed_seconds": time.monotonic() - start,
+}))
+raise SystemExit(code)
+"""
+
+
+def test_instantiated_cli_process_image_byte_cap_and_output_race(
+    certificates, monkeypatch, setup, tmp_path
+):
+    config, source = setup
+    target = tmp_path / "result.json"
+    sample = png()
+    padding = png_chunk(b"tEXt", b"comment\x00" + b"x" * (IMAGE_BYTES - len(sample) - 20))
+    limit = sample[:33] + padding + sample[33:]
+    assert len(limit) == IMAGE_BYTES
+
+    def take_file(_request, _count):
+        target.write_bytes(b"keep")
+        return response(detected(), request_id="race")
+
+    with rig(certificates, monkeypatch, take_file) as server:
+        args = [
+            sys.executable,
+            "-c",
+            _PREDICT_CLIENT,
+            str(certificates[0]),
+            str(server.port),
+            str(tmp_path / "vision-boundary-metrics.json"),
+            "inference",
+            "predict",
+            "--model",
+            "owner/demo",
+            "--version-tag",
+            "v1",
+            "--task",
+            "detect",
+            "--image",
+            str(source),
+            "--config",
+            str(config),
+            "--allow-unpriced",
+            "--result-out",
+            str(target),
+            "--output",
+            "json",
+        ]
+        env = {
+            "PATH": os.environ["PATH"],
+            "TEST_PLATFORM_CATALOG_KEY": CATALOG_KEY,
+            "TEST_PLATFORM_DETECT_KEY": KEY,
+        }
+        source.write_bytes(limit + b"x")
+        rejected = subprocess.run(args, env=env, capture_output=True, timeout=20)
+        assert rejected.returncode == 2
+        assert json.loads(rejected.stderr)["code"] == "input_budget_exceeded"
+        assert not server.requests
+        source.write_bytes(limit)
+        result = subprocess.run(args, env=env, capture_output=True, timeout=20)
+        assert result.returncode == 2
+        assert result.stdout == b""
+        assert json.loads(result.stderr)["code"] == "inference_output_conflict"
+        assert target.read_bytes() == b"keep"
+        assert len(server.requests[-1].body) < 1024 * 1024
+    assert [item.path for item in server.requests] == [DETAIL, VERSIONS, PREDICT]

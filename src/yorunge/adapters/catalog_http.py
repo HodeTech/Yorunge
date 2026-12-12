@@ -36,7 +36,7 @@ from yorunge.domain.catalog import (
     PlatformVersion,
     VersionListing,
 )
-from yorunge.domain.credentials import ResolvedCredential
+from yorunge.domain.credentials import ResolvedCredential, SecretValue
 from yorunge.domain.errors import YorungeError
 from yorunge.domain.models import Context, Profile, ServiceId
 
@@ -277,7 +277,7 @@ def resolve_platform_version(
     version_tag = catalog.version_tag(version_tag)
 
     async def steps(call: _Call) -> tuple[PlatformModel, PlatformVersion]:
-        model, version, _ = await _platform_selection(call, owner, slug, version_tag, detect=False)
+        model, version, _ = await _platform_selection(call, owner, slug, version_tag)
         return model, version
 
     return _run(source, PLATFORM, steps)
@@ -286,6 +286,7 @@ def resolve_platform_version(
 async def read_platform_detection(
     transport: HttpTransport,
     resolved: ResolvedCredential,
+    predict_secret: SecretValue,
     deadline: float,
     owner: str,
     slug: str,
@@ -296,16 +297,18 @@ async def read_platform_detection(
         owner,
         slug,
         version_tag,
-        detect=True,
+        predict_secret=predict_secret,
     )
 
 
 async def _platform_selection(
-    call: _Call, owner: str, slug: str, tag: str, *, detect: bool
+    call: _Call, owner: str, slug: str, tag: str, *, predict_secret: SecretValue | None = None
 ) -> tuple[PlatformModel, PlatformVersion, bool]:
     detail = await _model_scoped(call, _request(call.resolved, PLATFORM, f"models/{owner}/{slug}"))
-    if detect:
-        model, model_is_detect = codec.detection_model(detail.body, call.resolved.secret)
+    if predict_secret is not None:
+        model, model_is_detect = codec.detection_model(
+            detail.body, call.resolved.secret, predict_secret
+        )
     else:
         model = codec.platform_model(detail.body, call.resolved.secret)
         model_is_detect = False
@@ -318,7 +321,7 @@ async def _platform_selection(
         ),
     )
     version, version_is_detect = codec.select_platform_version(
-        listed.body, call.resolved.secret, model.versions_count, tag, detect=detect
+        listed.body, call.resolved.secret, model.versions_count, tag, predict_secret=predict_secret
     )
     return model, version, model_is_detect or version_is_detect
 
