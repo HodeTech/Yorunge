@@ -4,7 +4,7 @@
 
 [Ham ölçüm indeksi](evidence.md) ve [manifest](evidence-manifest.json), kayıpsız arşivlerin review girişidir. Python ölçüm betikleri, bu raporlar ve testlerin okuduğu sabit JSON vektörleri normal incelemede kalır; `raw/` gzip dosyaları ayrı araçla doğrulanır. [Saklama/review/paket standardı](../standards/research-evidence.md). Önceki fazların kökteki ham kayıtları bu bakımda taşınmadı. İndeks bütün kayıtları listeler, hangisinin güncel olduğunu söylemez: aynı hat için kaynak değişince yeni adlı bir seri (`-N`) alınır, öncekiler tarihsel kalır ve güncel seriyi ilgili uygulama kaydı adlandırır (örnek: [P02-3 kaydı](p02-3-implementation-validation.md)).
 
-- [P02-5 uygulama doğrulaması](p02-5-implementation-validation.md). Dört uygulama adımı, bağımsız incelemeler, yerel TLS/süreç kabulü ve canlı EVREN pilotu.
+- [P02-5 uygulama doğrulaması](p02-5-implementation-validation.md). Dört uygulama adımı, bağımsız incelemeler, yerel TLS ve süreç kabulü, canlı EVREN pilotu ve [development kapanışı](p02-5-implementation-validation.md#development-merge-kapanışı).
 - [P02-3 uygulama/kabul kaydı](p02-3-implementation-validation.md): 23 adım kartının commit/review/tam paket kaydı, PR #15 CI/SonarCloud bulguları ve düzeltmeleri, journal yarışı, bağımsız yorum turu ve referans serileri; yetkili canlı kabul yoktur.
 - [P02-3 hazırlık incelemesi](p02-3-readiness-review.md): belge/kod/kaynak incelemesi, resume–indirme–sürüm için ADR-0031/0032/0033 gerekçeleri, dataset baytı erişim sınırı ve gerçek dış kapılar; uygulama veya canlı kabul değildir.
 - [PR #14 kullanıcı review takibi](p02-2-pr14-review-followup.md): dört kaynak/review dilimi, 11 reference kabulü, son kaynak CI/Sonar ve kanıt saklama tamam; PR 94aaaf0 ile development’a alındı.

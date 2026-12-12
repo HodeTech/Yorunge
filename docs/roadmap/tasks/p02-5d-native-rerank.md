@@ -38,4 +38,5 @@ Embedding ile aynı adımda katı cevap ve parametre testleri, gerçek TLS loopb
 
 - PR/commit: [07f8308](https://github.com/HodeTech/Yorunge/commit/07f8308), [10c8f15](https://github.com/HodeTech/Yorunge/commit/10c8f15) ve [8367386](https://github.com/HodeTech/Yorunge/commit/8367386).
 - Sonuç: İlk Sol/Terra ve ikinci Sol/Luna bağımsız turları tamamlandı. Tam skor kümesi, kararlı eşitlik, daha yüksek hassasiyetli sağlayıcı skorları, bozuk indeks/skor ve CLI belgeleri yansıtmayan çıktı doğrulandı.
-- Kalan sınır: Bu kart yerel/TLS kabulünü gösterir. Artifakt kurulumu, canlı kanıt ve CI epik kapanışında ayrıca kaydedilir.
+- [PR #19](https://github.com/HodeTech/Yorunge/pull/19) / `c5e130d` ile development’a teslim edildi. Nihai CI, paket ve performans kanıtı [epik kapanışında](../../research/p02-5-implementation-validation.md#development-merge-kapanışı).
+- Kalan sınır: Canlı rerank çağrısı yapılmadı. [Canlı pilot kaydı](../../research/p02-5-implementation-validation.md#canlı-evren-pilotu).

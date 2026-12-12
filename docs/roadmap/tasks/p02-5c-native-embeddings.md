@@ -38,4 +38,5 @@ Rerank ile aynı adımda bağımsız cevap vektörleri, TLS loopback ve büyük 
 
 - PR/commit: [07f8308](https://github.com/HodeTech/Yorunge/commit/07f8308), [10c8f15](https://github.com/HodeTech/Yorunge/commit/10c8f15) ve [8367386](https://github.com/HodeTech/Yorunge/commit/8367386).
 - Sonuç: İlk Sol/Terra ve ikinci Sol/Luna bağımsız turları tamamlandı. 12 × 4.096 vektör, karışık/bozuk indeks ve boyut, sağlayıcıdan gelen ve gelmeyen model kimliği ile bütçeye yakın NDJSON ve no-clobber ayrı süreç vakası geçti.
-- Kalan sınır: Bu kart yerel/TLS kabulünü gösterir. Artifakt kurulumu, canlı kanıt ve CI epik kapanışında ayrıca kaydedilir.
+- [PR #19](https://github.com/HodeTech/Yorunge/pull/19) / `c5e130d` ile development’a teslim edildi. Nihai CI, paket ve performans kanıtı [epik kapanışında](../../research/p02-5-implementation-validation.md#development-merge-kapanışı).
+- Kalan sınır: Tek canlı embedding çağrısı `inference_uncertain` döndürdü. Sonuç ve tahakkuk doğrulanamadı. [Canlı pilot kaydı](../../research/p02-5-implementation-validation.md#canlı-evren-pilotu).

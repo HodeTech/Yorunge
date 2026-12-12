@@ -38,4 +38,5 @@ Multipart wire contract, gerçek TLS ve süreç testi, no-clobber çıktı, limi
 
 - PR/commit: [f6c4d59](https://github.com/HodeTech/Yorunge/commit/f6c4d59), [e0c4968](https://github.com/HodeTech/Yorunge/commit/e0c4968) ve [902b4f5](https://github.com/HodeTech/Yorunge/commit/902b4f5).
 - Sonuç: İki bağımsız inceleme turu ve 36 gerçek TLS/süreç testi tamamlandı. Görsel bayt ve raster sınırı aynı süreçte denendi. Aşılan boyut ağdan önce reddedildi. Çıktı yarışında mevcut dosya korundu.
-- Kalan sınır: Canlı Platform kabulü uygun model sürümü ve yetkili anahtar bekliyor.
+- [PR #19](https://github.com/HodeTech/Yorunge/pull/19) / `c5e130d` ile development’a teslim edildi. Nihai CI, paket ve performans kanıtı [epik kapanışında](../../research/p02-5-implementation-validation.md#development-merge-kapanışı).
+- Kalan sınır: Canlı Platform kabulü uygun model sürümü ve yetkili anahtar bekliyor. [Canlı pilot kaydı](../../research/p02-5-implementation-validation.md#canlı-evren-pilotu).
