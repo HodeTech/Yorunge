@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from yorunge.cli import Parser
+    from yorunge.cli.output import OutputRenderer
     from yorunge.domain.errors import YorungeError
     from yorunge.domain.inference import ChatResult
     from yorunge.domain.models import Model, Result
@@ -23,6 +24,7 @@ SINGLETONS = {
     "--prompt-file",
     "--max-tokens",
     "--result-out",
+    "--stream",
 }
 
 
@@ -39,6 +41,7 @@ def configure(parser: Parser) -> None:
     chat.add_argument("--prompt-file", type=Path, required=True, help="UTF-8 metin dosyası veya -")
     chat.add_argument("--max-tokens", required=True, type=int, help="Üretim sınırı (1–4096)")
     chat.add_argument("--result-out", type=Path, help="Yeni bir dosyaya doğrulanmış JSON yaz")
+    chat.add_argument("--stream", action="store_true", help="Metni geldikçe göster")
     chat.add_argument(
         "--allow-unpriced",
         action="store_true",
@@ -47,8 +50,7 @@ def configure(parser: Parser) -> None:
     chat.epilog = "Model bul: yorunge models list --service evren-llm --task chat"
 
 
-def dispatch(args: Namespace) -> Result[ChatResult]:
-    from yorunge import api
+def prompt_text(args: Namespace) -> str:
     from yorunge.adapters.inference_files import read_file
     from yorunge.cli import reject_context
     from yorunge.domain.catalog import segment
@@ -57,7 +59,7 @@ def dispatch(args: Namespace) -> Result[ChatResult]:
 
     reject_context(args, ("project",))
     require_approval(args.allow_unpriced)
-    model_id = segment(args.model_id)
+    segment(args.model_id)
     require_max_tokens(args.max_tokens)
     if args.prompt_file == Path("-"):
         if sys.stdin is None or sys.stdin.isatty():
@@ -68,12 +70,17 @@ def dispatch(args: Namespace) -> Result[ChatResult]:
     if len(prompt) > INPUT_LIMIT:
         raise YorungeError("input_budget_exceeded")
     try:
-        text = prompt.decode("utf-8", errors="strict")
+        return prompt.decode("utf-8", errors="strict")
     except UnicodeError:
         raise YorungeError("input_invalid") from None
+
+
+def dispatch(args: Namespace) -> Result[ChatResult]:
+    from yorunge import api
+
     return api.chat(
-        model_id,
-        text,
+        args.model_id,
+        prompt_text(args),
         max_tokens=args.max_tokens,
         allow_unpriced=args.allow_unpriced,
         result_out=args.result_out,
@@ -82,7 +89,7 @@ def dispatch(args: Namespace) -> Result[ChatResult]:
     )
 
 
-def text(data: Model, args: Namespace) -> str:
+def text(data: Model, args: Namespace, *, content: bool = True) -> str:
     from yorunge.domain.inference import ChatResult, visible_text
 
     assert isinstance(data, ChatResult)
@@ -98,7 +105,7 @@ def text(data: Model, args: Namespace) -> str:
         result.append("Yanıt üretim sınırında bitti.")
     if args.result_out is not None:
         result.append(f"Sonuç dosyası {visible_text(str(args.result_out))}")
-    else:
+    elif content:
         result.extend(("", visible_text(data.content)))
     return "\n".join(result)
 
@@ -109,3 +116,51 @@ def request_id_hint(error: YorungeError) -> str | None:
     if isinstance(error, InferenceFailure) and error.request_id is not None:
         return f"Sağlayıcı istek kimliği {error.request_id}"
     return None
+
+
+def stream(args: Namespace, renderer: OutputRenderer) -> int:
+    import asyncio
+
+    from yorunge import api
+    from yorunge.adapters.inference_stream import ChatStream
+    from yorunge.domain.errors import InferenceFailure, YorungeError
+    from yorunge.domain.inference import visible_text
+    from yorunge.domain.inference_events import ChatDeltaEvent, ChatErrorEvent, ChatResultEvent
+
+    source = api.chat_stream(
+        args.model_id,
+        prompt_text(args),
+        max_tokens=args.max_tokens,
+        allow_unpriced=args.allow_unpriced,
+        result_out=args.result_out,
+        config=getattr(args, "config", None),
+        profile=getattr(args, "profile", None),
+    )
+    opened: ChatStream | None = None
+
+    async def consume() -> int:
+        nonlocal opened
+        async with source as reading:
+            opened = reading
+            async for event in reading:
+                if renderer.output == "ndjson":
+                    renderer.chat_event(event)
+                elif isinstance(event, ChatDeltaEvent) and renderer.output == "text":
+                    renderer.partial_text(visible_text(event.payload.content))
+                elif isinstance(event, ChatResultEvent):
+                    summary = "\n" + text(event.payload.data, args, content=False)
+                    renderer.result(event.payload, text=summary)
+                elif isinstance(event, ChatErrorEvent):
+                    return renderer.error(event.payload.error())
+        return renderer.finish()
+
+    try:
+        return asyncio.run(consume())
+    except KeyboardInterrupt:
+        if opened is not None and opened.post_started:
+            return renderer.error(InferenceFailure("inference_cancelled", opened.request_id))
+        raise
+    except YorungeError as error:
+        if opened is not None and opened.post_started and not isinstance(error, InferenceFailure):
+            error = InferenceFailure(error.code, opened.request_id)
+        return renderer.error(error)

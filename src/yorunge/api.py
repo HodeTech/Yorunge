@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import AbstractAsyncContextManager, contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal, overload
 
@@ -29,6 +29,7 @@ from yorunge.domain.models import (
 
 if TYPE_CHECKING:
     from yorunge.adapters.execution_store import PlanRepository
+    from yorunge.adapters.inference_stream import ChatStream
     from yorunge.adapters.state import Store
     from yorunge.application.execution import ExecutionBudget, ExecutionUseCases, ExecutionValidator
     from yorunge.application.operation_observations import ReadContext, ReadPort
@@ -1784,3 +1785,25 @@ def chat(
             raise
         raise InferenceFailure("inference_cancelled", data.request_id) from None
     return result
+
+
+def chat_stream(
+    model_id: str,
+    prompt: str,
+    *,
+    max_tokens: int,
+    allow_unpriced: bool = False,
+    result_out: Path | None = None,
+    config: Path | None = None,
+    profile: str | None = None,
+) -> AbstractAsyncContextManager[ChatStream]:
+    """Open an owned chat stream. Closing it releases local resources with no replay."""
+    from yorunge.adapters.inference_stream import open_chat_stream
+    from yorunge.application.inference import chat_request
+    from yorunge.domain.catalog import segment
+    from yorunge.domain.inference import require_approval
+
+    require_approval(allow_unpriced)
+    model_id = segment(model_id)
+    body = chat_request(model_id, prompt, max_tokens, stream=True)
+    return open_chat_stream(_platform_loader(config, profile), model_id, prompt, body, result_out)

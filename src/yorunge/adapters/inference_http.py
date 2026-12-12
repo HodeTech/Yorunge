@@ -23,7 +23,7 @@ from yorunge.application.response_json import (
     JSON_LIMIT,
     literal_secret_match,
 )
-from yorunge.domain.credentials import SecretValue
+from yorunge.domain.credentials import ResolvedCredential, SecretValue
 from yorunge.domain.errors import InferenceFailure, InferenceUncertain, YorungeError
 from yorunge.domain.inference import SECONDS, LlmTask
 from yorunge.domain.models import Model
@@ -57,6 +57,53 @@ def validate_request_values(values: Sequence[str | None], secret: SecretValue) -
         raise YorungeError("invalid_request")
 
 
+@dataclass(frozen=True)
+class LlmExchange:
+    profile: str
+    resolved: ResolvedCredential
+    request: HttpRequest
+    deadline: float
+
+
+def prepare_llm(
+    loader: ContextLoader,
+    task: LlmTask,
+    model_id: str,
+    body: bytes,
+    input_values: tuple[str | None, ...],
+    *,
+    accept: str = "application/json",
+    limit: int = JSON_LIMIT,
+) -> LlmExchange:
+    context, profile = loader()
+    resolved = resolve_credential(profile, LLM, EnvSecretReader())
+    validate_request_values((context.profile, model_id, *input_values), resolved.secret)
+    request = HttpRequest(
+        resolved.target,
+        "POST",
+        _ENDPOINTS[task],
+        headers=(("Content-Type", "application/json"), ("Accept", accept)),
+        content=body,
+        credential=service_credential(resolved, LLM),
+        service_id=LLM,
+        max_bytes=limit,
+    )
+    return LlmExchange(context.profile, resolved, request, time.monotonic() + SECONDS)
+
+
+def post_failure(error: YorungeError, state: Dispatch) -> InferenceFailure:
+    if isinstance(error, HttpResponseFailure):
+        state.request_id = error.request_id
+    if isinstance(error, HttpStatusFailure):
+        if error.status_code == 402:
+            return InferenceFailure("inference_payment_required", state.request_id)
+        if error.status_code == 422:
+            return InferenceFailure("invalid_request", state.request_id)
+        if error.status_code in (400, 401, 403, 404, 429):
+            return InferenceFailure(error.code, state.request_id)
+    return InferenceUncertain(state.request_id)
+
+
 async def read_json(
     transport: HttpTransport,
     request: HttpRequest,
@@ -83,19 +130,8 @@ async def read_json(
                     raise YorungeError("invalid_response")
                 content.extend(part)
             return decode(bytes(content), headers)
-    except HttpStatusFailure as error:
-        state.request_id = error.request_id
-        if error.status_code == 402:
-            raise InferenceFailure("inference_payment_required", state.request_id) from None
-        if error.status_code == 422:
-            raise InferenceFailure("invalid_request", state.request_id) from None
-        if error.status_code in (400, 401, 403, 404, 429):
-            raise InferenceFailure(error.code, state.request_id) from None
-    except HttpResponseFailure as error:
-        state.request_id = error.request_id
-    except YorungeError:
-        pass
-    raise InferenceUncertain(state.request_id) from None
+    except YorungeError as error:
+        raise post_failure(error, state) from None
 
 
 def run_llm(
@@ -111,29 +147,17 @@ def run_llm(
     result: T | None = None
     try:
         with HttpSession() as session:
-            context, profile = loader()
-            resolved = resolve_credential(profile, LLM, EnvSecretReader())
-            validate_request_values((context.profile, model_id, *input_values), resolved.secret)
-            request = HttpRequest(
-                resolved.target,
-                "POST",
-                _ENDPOINTS[task],
-                headers=(("Content-Type", "application/json"), ("Accept", "application/json")),
-                content=body,
-                credential=service_credential(resolved, LLM),
-                service_id=LLM,
-            )
-            deadline = time.monotonic() + SECONDS
+            llm = prepare_llm(loader, task, model_id, body, input_values)
 
             async def exchange(transport: HttpTransport) -> T:
-                await read_llm_model(transport, resolved, deadline, model_id, task)
+                await read_llm_model(transport, llm.resolved, llm.deadline, model_id, task)
                 return await read_json(
                     transport,
-                    request,
-                    deadline,
-                    resolved.secret,
+                    llm.request,
+                    llm.deadline,
+                    llm.resolved.secret,
                     lambda data, headers: decode(
-                        data, headers, resolved.secret, model_id, context.profile
+                        data, headers, llm.resolved.secret, model_id, llm.profile
                     ),
                     state,
                 )

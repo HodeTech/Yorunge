@@ -809,6 +809,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     renderer = _command_renderer(args)
     try:
+        if args.command == "inference" and args.stream:
+            from yorunge.cli.inference import stream
+
+            return stream(args, renderer)
         result = dispatch(args)
     except YorungeError as error:
         return renderer.error(error)
@@ -827,6 +831,7 @@ def _command_renderer(args: argparse.Namespace) -> OutputRenderer:
     return OutputRenderer(
         vars(args).get("output", "text"),
         upload_guidance=upload_guidance,
+        inference_stream=args.command == "inference" and args.stream,
         error_hints=hints,
         requested_operation_id=requested if isinstance(requested, str) else None,
     )
@@ -857,6 +862,7 @@ def _error_hints(
             "remote_failed": request_id_hint,
             "output_closed": request_id_hint,
             "output_write_failed": request_id_hint,
+            "stream_interrupted": request_id_hint,
         }
     if args.command == "models":
         from yorunge.cli.models import error_hints

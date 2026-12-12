@@ -24,3 +24,28 @@ print(result.data.content)
 `--output json` ve `--output ndjson` makine çıktısı verir. Tek başarılı chat çağrısı NDJSON’da bir v1 terminal sonuç olayıdır. `--result-out FILE` doğrulanmış JSON’u yeni bir dosyaya yazar. Hedef varsa ağ isteği yapılmadan durur. Başka bir yazıcı hedefi POST sonrasında alırsa dosya korunur ve `inference_output_conflict` alınır. Hata, çıkarımın tamamlandığını ve varsa sağlayıcı istek kimliğini bildirir. JSON/NDJSON sonucu stdout’ta da bulunur. Metin kipinde dosya yazıldığında kısa sonuç özeti gösterilir.
 
 Hata kodları [CLI kataloğunda](cli-contract.md#p01-5-hata-kataloğu). POST’un sonucu belirsizse `inference_uncertain` ve varsa doğrulanmış request kimliği gelir. Gönderim sınırından sonraki SIGINT `inference_cancelled` olur ve varsa istek kimliğini korur. Yerel kesinti sağlayıcıda iptal veya iade kanıtı vermez.
+
+## Metni akışta almak
+
+Aynı komuta `--stream` ekleyin. Metin kipi parçaları geldiğinde gösterir. Makine tüketicileri için `--output ndjson` her delta, terminal sonuç veya terminal hatayı tek UTF-8 JSON satırında verir. `--output json` ve `--result-out` yalnız doğrulanmış terminal sonucunu yazar. Başlamış metin akışı hata alırsa ekrandaki parçalar kısmi kalır.
+
+```python
+from yorunge.api import chat_stream
+
+async def read_model() -> None:
+    async with chat_stream(
+        "MODEL_ID", "Merhaba", max_tokens=128, allow_unpriced=True
+    ) as stream:
+        async for event in stream:
+            if event.event == "delta":
+                print(event.payload.content, end="", flush=True)
+            elif event.event == "result":
+                print()
+                print(event.payload.data.usage)
+            else:
+                raise event.payload.error()
+```
+
+P02-5b StreamEvent v2 kapalı anahtarları `schema_version=2`, `stream_id`, `sequence`, `operation_id=null`, `event` ve `payload` alanlarıdır. Yerel akış kimliği UUIDv4’tür. Sıra 1’den başlayıp kesintisiz ilerler. `delta` yükü yalnız `content`, `result` yükü aynı tipli `Result[ChatResult]` v1’dir. `error` güvenli hata zarfı ve `details.request_id` alanını taşır. Çıktı başlamadan önce oluşan hata stderr’deki tek hata zarfıdır. Başlamış NDJSON akışı başarısız olursa aynı akışta bir terminal hata bulunur. Diğer komutların [v1 akış sözleşmesi](stream-results.md) aynıdır.
+
+EVREN `text/event-stream` yanıtında terminal için bitiş nedeni, `[DONE]` ve temiz HTTP mesaj sonu birlikte gerekir. Kesik mesaj, eksik terminal, terminalden sonraki payload ve model uyuşmazlığı hata verir. Toplam upstream gövde 2 MiB, tek frame 64 KiB, frame sayısı 8.192, görünen metin 128 KiB ve ağ süresi 30 s ile sınırlıdır. Kullanım paketi sağlayıcıdan istenir ve geldiğinde doğrulanır. Erken Python context çıkışı kaynakları yerelde kapatır. İptal ve kapalı stdout yeni gönderim, provider stop veya iade başlatmaz.

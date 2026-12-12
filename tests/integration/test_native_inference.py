@@ -4,8 +4,13 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
+import selectors
 import signal
 import socket
+import subprocess
+import sys
+import threading
 import time
 from dataclasses import replace
 from types import SimpleNamespace
@@ -14,7 +19,7 @@ import pytest
 
 from tests.fixtures.http_server import Reply, TlsServer, certificate, loopback_sockets
 from yorunge import api
-from yorunge.adapters import inference_http
+from yorunge.adapters import inference_http, inference_stream
 from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.http_transport import HttpxTransport
 from yorunge.cli import main
@@ -479,3 +484,233 @@ def test_session_loop_error_after_decode_preserves_dispatch_id(certificates, mon
             api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
     assert error.value.code == "inference_uncertain"
     assert error.value.envelope()["details"] == {"request_id": "runner"}
+
+
+def sse_delta(content=None, *, finish=None, model_id=MODEL):
+    delta = {"content": content} if content is not None else {}
+    return sse_frame(
+        {
+            "id": "stream-completion",
+            "model": model_id,
+            "choices": [{"index": 0, "delta": delta, "finish_reason": finish}],
+        }
+    )
+
+
+def sse_frame(value):
+    return b"data: " + json.dumps(value, ensure_ascii=False).encode() + b"\n\n"
+
+
+def sse_reply(data, **options):
+    return Reply(
+        body=data,
+        headers=(("Content-Type", "text/event-stream"), ("X-Request-ID", "sse-id")),
+        **options,
+    )
+
+
+def sse_rig(certificates, monkeypatch, response):
+    server = rig(certificates, monkeypatch, response)
+    monkeypatch.setattr(
+        inference_stream,
+        "HttpxTransport",
+        lambda: HttpxTransport(transport=server.transport(hostname="localhost")),
+    )
+    return server
+
+
+def test_stream_cli_ndjson_keeps_v2_and_usage_for_split_frames(
+    certificates, monkeypatch, profile, tmp_path, capsys
+):
+    prompt = tmp_path / "prompt.txt"
+    prompt.write_text("Bir kısa örnek", encoding="utf-8")
+    stream = (
+        b": keepalive\r\n\r\n"
+        + sse_delta("Merhaba 🌱")
+        + sse_delta(" dünya", finish="stop")
+        + sse_frame({"model": MODEL, "choices": [], "usage": {"total_tokens": 13}})
+        + b"data: [DONE]\r\n\r\n"
+    )
+    with sse_rig(certificates, monkeypatch, sse_reply(stream, chunk_size=3)) as server:
+        assert (
+            main(
+                [
+                    "inference",
+                    "chat",
+                    "--model-id",
+                    MODEL,
+                    "--max-tokens",
+                    "16",
+                    "--allow-unpriced",
+                    "--config",
+                    str(profile),
+                    "--prompt-file",
+                    str(prompt),
+                    "--stream",
+                    "--output",
+                    "ndjson",
+                ]
+            )
+            == 0
+        )
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    events = [json.loads(line) for line in captured.out.splitlines()]
+    assert [event["event"] for event in events] == ["delta", "delta", "result"]
+    assert {event["schema_version"] for event in events} == {2}
+    assert [event["sequence"] for event in events] == [1, 2, 3]
+    assert len({event["stream_id"] for event in events}) == 1
+    result = events[-1]["payload"]["data"]
+    assert result["content"] == "Merhaba 🌱 dünya"
+    assert result["usage"] == {"prompt_tokens": None, "completion_tokens": None, "total_tokens": 13}
+    assert result["request_id"] == "sse-id"
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+    assert server.requests[-1].method == "POST"
+    assert json.loads(server.requests[-1].body)["stream_options"] == {"include_usage": True}
+
+
+@pytest.mark.parametrize(
+    "second, expected",
+    [
+        (sse_delta(finish="stop"), "stream_interrupted"),
+        (sse_delta(finish="stop") + b"data: [DONE]\n\n" + sse_delta("late"), "inference_uncertain"),
+        (sse_delta("different", model_id="wrong"), "inference_uncertain"),
+        (sse_frame({"error": {"message": "bad"}}), "inference_uncertain"),
+    ],
+)
+def test_v2_started_stream_reports_one_error_and_no_result(
+    certificates, monkeypatch, profile, second, expected
+):
+    async def read():
+        async with api.chat_stream(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
+        ) as stream:
+            return [item async for item in stream]
+
+    with sse_rig(certificates, monkeypatch, sse_reply(sse_delta("first") + second)) as server:
+        records = asyncio.run(read())
+    assert [item.event for item in records] == ["delta", "error"]
+    assert records[-1].payload.code == expected
+    assert records[-1].payload.details.request_id == "sse-id"
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_sse_never_publishes_secret_split_across_deltas(certificates, monkeypatch, profile):
+    stream = sse_delta("answer " + KEY[:8]) + sse_delta(KEY[8:]) + sse_delta(finish="stop")
+
+    async def read():
+        async with api.chat_stream(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
+        ) as owned:
+            return [item async for item in owned]
+
+    with sse_rig(certificates, monkeypatch, sse_reply(stream)):
+        records = asyncio.run(read())
+    assert [item.event for item in records] == ["delta", "error"]
+    assert records[0].payload.content == "answer "
+    assert KEY not in "".join(item.model_dump_json() for item in records)
+
+
+def test_sse_early_exit_closes_without_terminal_or_replay(certificates, monkeypatch, profile):
+    first = sse_delta("first")
+    release = threading.Event()
+    wire = sse_reply(
+        first + sse_delta(finish="stop") + b"data: [DONE]\n\n",
+        chunk_size=len(first),
+        after_first_chunk=lambda: release.wait(5),
+    )
+
+    async def read():
+        async with api.chat_stream(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
+        ) as stream:
+            assert (await anext(stream)).payload.content == "first"
+
+    with sse_rig(certificates, monkeypatch, wire) as server:
+        try:
+            asyncio.run(read())
+        finally:
+            release.set()
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+SUBPROCESS_CLIENT = """
+import socket,ssl,sys
+from tests.fixtures.http_server import LoopbackTransport,loopback_sockets
+from yorunge.adapters import inference_stream
+from yorunge.adapters.http_transport import HttpxTransport
+from yorunge.cli import main
+ca, port, *argv = sys.argv[1:]
+inference_stream.HttpxTransport = lambda: HttpxTransport(
+    transport=LoopbackTransport(int(port),ssl.create_default_context(cafile=ca))
+)
+with loopback_sockets(socket.socket.connect,socket.socket.connect_ex,socket.getaddrinfo):
+    raise SystemExit(main(argv))
+"""
+
+
+@pytest.mark.parametrize("action", ["sigint", "pipe"])
+def test_sse_process_cancellation_or_broken_pipe(
+    certificates, monkeypatch, profile, tmp_path, action
+):
+    first = sse_delta("first")
+    release = threading.Event()
+    wire = sse_reply(
+        first + sse_delta("second") + sse_delta(finish="stop") + b"data: [DONE]\n\n",
+        chunk_size=len(first),
+        after_first_chunk=lambda: release.wait(8),
+    )
+    prompt = tmp_path / "prompt.txt"
+    prompt.write_text("synthetic", encoding="utf-8")
+    with sse_rig(certificates, monkeypatch, wire) as server:
+        process = subprocess.Popen(
+            [
+                sys.executable,
+                "-c",
+                SUBPROCESS_CLIENT,
+                str(certificates[0]),
+                str(server.port),
+                "inference",
+                "chat",
+                "--model-id",
+                MODEL,
+                "--max-tokens",
+                "16",
+                "--allow-unpriced",
+                "--config",
+                str(profile),
+                "--prompt-file",
+                str(prompt),
+                "--stream",
+                "--output",
+                "ndjson",
+            ],
+            env={"PATH": os.environ["PATH"], "TEST_NATIVE_INFERENCE_KEY": KEY},
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        try:
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ)
+                assert selector.select(timeout=8), "first delta never arrived before release"
+            assert json.loads(process.stdout.readline())["event"] == "delta"
+            if action == "sigint":
+                process.send_signal(signal.SIGINT)
+                stdout, stderr = process.communicate(timeout=6)
+                assert json.loads(stdout)["payload"]["code"] == "inference_cancelled"
+                assert stderr == b""
+            else:
+                process.stdout.close()
+                release.set()
+                process.wait(timeout=6)
+                assert json.loads(process.stderr.read())["code"] == "output_closed"
+            assert process.returncode == 6
+        finally:
+            release.set()
+            if process.poll() is None:
+                process.kill()
+                process.wait(timeout=6)
+            if not process.stdout.closed:
+                process.stdout.close()
+            process.stderr.close()
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]

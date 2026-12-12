@@ -1,7 +1,7 @@
 ---
 id: P02-5b
 phase: P02
-status: draft
+status: in_review
 size: M
 depends_on: [P02-5a, P01-5b]
 capabilities: [C06, C13]
@@ -36,4 +36,4 @@ Sabit SSE vektörleri, TLS loopback, kurulu ayrı CLI süreci ve v1 regresyonu. 
 
 ## Teslim kaydı
 
-Uygulama ve kabul kaydı henüz oluşmadı.
+Uygulama bu dalda. Bağımsız inceleme turları açık.

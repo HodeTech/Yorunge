@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from pydantic import BaseModel
 
     from yorunge.domain.errors import ErrorCode, OperationError, YorungeError
+    from yorunge.domain.inference_events import ChatStreamEvent
     from yorunge.domain.models import Result
     from yorunge.domain.streams import StreamEvent
 
@@ -90,11 +91,13 @@ class OutputRenderer:
         stream_id: str | None = None,
         operation_id: str | None = None,
         upload_guidance: bool = False,
+        inference_stream: bool = False,
         error_hints: Mapping[str, str | Callable[[YorungeError], str | None]] | None = None,
         requested_operation_id: str | None = None,
     ) -> None:
         self.output = output
         self._upload_guidance = upload_guidance
+        self._inference_stream = inference_stream
         # The operation the person asked about, so that an error naming another one (the successor
         # of a source, the running one that blocks it) is not mistaken for it (text output only).
         self._requested = requested_operation_id
@@ -233,6 +236,34 @@ class OutputRenderer:
             assert isinstance(event, ErrorEvent)
             self._exit_code = YorungeError(event.payload.code).exit_code
 
+    def partial_text(self, value: str) -> None:
+        if self.output != "text" or not self._inference_stream:
+            raise self._failure("invalid_response")
+        self._write_stdout(value)
+
+    def chat_event(self, event: ChatStreamEvent) -> None:
+        from yorunge.application.response_json import parse_json
+        from yorunge.domain.inference_events import CHAT_EVENT, ChatErrorEvent
+        from yorunge.domain.wire_limits import FRAME_LIMIT
+
+        if not self._inference_stream or self.output != "ndjson" or self._terminal:
+            raise self._failure("invalid_response")
+        if self._stream_id is None:
+            self._stream_id = event.stream_id
+        if event.stream_id != self.stream_id or event.sequence != self._sequence:
+            raise self._failure("invalid_response")
+        try:
+            valid = CHAT_EVENT.validate_python(event.model_dump(), strict=True)
+            encoded = valid.model_dump_json().encode("utf-8")
+            parse_json(encoded, max_bytes=FRAME_LIMIT)
+        except ValueError:
+            raise self._failure("output_write_failed") from None
+        self._write_stdout(encoded + b"\n")
+        self._sequence += 1
+        self._terminal = event.event != "delta"
+        if isinstance(valid, ChatErrorEvent):
+            self._exit_code = valid.payload.error().exit_code
+
     def finish(self) -> int:
         if self.output == "ndjson" and not self._terminal:
             raise self._failure("stream_interrupted")
@@ -340,6 +371,11 @@ class OutputRenderer:
 
         failure: YorungeError | None = None
         try:
+            if self._inference_stream:
+                from yorunge.domain.inference_events import chat_error_event
+
+                self.chat_event(chat_error_event(error, self.stream_id, self._sequence))
+                return None
             self.event(
                 ErrorEvent(
                     schema_version=1,

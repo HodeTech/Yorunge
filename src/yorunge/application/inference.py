@@ -44,15 +44,16 @@ def encode_request(fields: dict[str, object]) -> bytes:
 def chat_request(model_id: str, prompt: str, max_tokens: int, *, stream: bool = False) -> bytes:
     text = utf8_text(prompt, INPUT_LIMIT)
     require_max_tokens(max_tokens)
-    return encode_request(
-        {
-            "model": model_id,
-            "messages": [{"role": "user", "content": text}],
-            "max_tokens": max_tokens,
-            "stream": stream,
-            "evren_tools": False,
-        }
-    )
+    fields: dict[str, object] = {
+        "model": model_id,
+        "messages": [{"role": "user", "content": text}],
+        "max_tokens": max_tokens,
+        "stream": stream,
+        "evren_tools": False,
+    }
+    if stream:
+        fields["stream_options"] = {"include_usage": True}
+    return encode_request(fields)
 
 
 def object_value(value: object) -> dict[str, object]:

@@ -396,7 +396,10 @@ class InferenceFailure(YorungeError):
         self.request_id = plain_identifier(request_id) if request_id is not None else None
         super().__init__(code)
         if code == "output_closed":
-            self.message = "Çıkarım tamamlandı. Çıktı alıcısı kapandı."
+            self.message = "Yerel çıktı alıcısı kapandı. Uzak çıkarım işlenmiş olabilir."
+            self.args = (self.message,)
+        elif code == "stream_interrupted":
+            self.message += " Uzak çıkarım işlenmiş ve ücretlenmiş olabilir."
             self.args = (self.message,)
 
     def envelope(self) -> dict[str, object]:
