@@ -24,6 +24,7 @@ from yorunge.adapters import inference_http, inference_stream
 from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.http_transport import HttpxTransport
 from yorunge.cli import main
+from yorunge.cli import output as cli_output
 from yorunge.cli.output import OutputRenderer
 from yorunge.domain.errors import YorungeError
 
@@ -631,19 +632,30 @@ def test_stream_cli_ndjson_keeps_v2_and_usage_for_split_frames(
 
 
 @pytest.mark.parametrize("streaming", [False, True])
-def test_cli_commit_survives_interrupt_after_terminal_write(
-    certificates, monkeypatch, profile, tmp_path, capsys, streaming
+@pytest.mark.parametrize("committed", [False, True])
+def test_cli_terminal_stays_single_through_stdout_interrupt(
+    certificates, monkeypatch, profile, tmp_path, capsys, streaming, committed
 ):
     prompt = tmp_path / "prompt.txt"
     prompt.write_text("test", encoding="utf-8")
     write_stdout = OutputRenderer._write_stdout
+    write_utf8 = cli_output.write_utf8
 
     def interrupt_after_write(self, message, **kwargs):
         write_stdout(self, message, **kwargs)
         if kwargs.get("terminal"):
             signal.raise_signal(signal.SIGINT)
 
-    monkeypatch.setattr(OutputRenderer, "_write_stdout", interrupt_after_write)
+    def interrupt_before_commit(message, sink):
+        write_utf8(message, sink)
+        encoded = message.encode("utf-8") if isinstance(message, str) else message
+        if b'"event":"result"' in encoded:
+            signal.raise_signal(signal.SIGINT)
+
+    if committed:
+        monkeypatch.setattr(OutputRenderer, "_write_stdout", interrupt_after_write)
+    else:
+        monkeypatch.setattr(cli_output, "write_utf8", interrupt_before_commit)
     args = [
         "inference",
         "chat",
@@ -666,9 +678,12 @@ def test_cli_commit_survives_interrupt_after_terminal_write(
     else:
         server = rig(certificates, monkeypatch, reply(completion()))
     with server:
-        assert main(args) == 0
+        assert main(args) == (0 if committed else 6)
     captured = capsys.readouterr()
-    assert captured.err == ""
+    if committed:
+        assert captured.err == ""
+    else:
+        assert json.loads(captured.err)["code"] == "inference_cancelled"
     kinds = [json.loads(line)["event"] for line in captured.out.splitlines()]
     assert kinds == (["delta", "delta", "result"] if streaming else ["result"])
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
