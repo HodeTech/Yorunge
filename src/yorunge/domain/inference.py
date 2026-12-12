@@ -45,6 +45,11 @@ def require_approval(allowed: bool) -> None:
         raise YorungeError("approval_required")
 
 
+def require_max_tokens(max_tokens: int) -> None:
+    if type(max_tokens) is not int or not 1 <= max_tokens <= MAX_TOKENS:
+        raise YorungeError("invalid_request")
+
+
 def utf8_text(value: object, limit: int, *, response: bool = False) -> str:
     code: ErrorCode = "invalid_response" if response else "invalid_request"
     if type(value) is not str or len(value) > limit or not value.strip() or "\x00" in value:

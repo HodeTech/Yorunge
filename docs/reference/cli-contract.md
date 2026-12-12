@@ -162,6 +162,8 @@ Bu bölüm **uygulanan kapalı kod/mesaj/exit kataloğudur; P01-5b review ve kab
 | transport_failed | 1 | TLS/bağlantı/protokol taşıma hatası; ham URL/exception yok. DNS, bağlantı reddi ve sertifika doğrulama ayrılmaz; ortam proxy/özel CA kullanılmaz. Upload oturumunda çözülen adres genel değilse (private/CGNAT/loopback vb.) bağlanmadan `invalid_service_target` döner ve mesajı nedeni söylemez ([kurumsal ağ sınırı](http-transport.md#kurumsal-ağ-ve-ortam-proxysi)) |
 | remote_access_denied | 3 | HTTP 401/403; retry yok, hesabın hangi yetkisinin eksik olduğu uydurulmaz |
 | inference_payment_required | 1 | Çıkarım isteğine 402 |
+| inference_cancelled | 6 | POST sınırı aşıldıktan sonra yerel çıkarım çağrısı bırakıldı |
+| inference_output_conflict | 2 | Doğrulanmış çıkarımdan sonra sonuç dosyası adı başka yazıcı tarafından alındı |
 | inference_output_exists | 2 | İstenen sonuç dosyasının adı dolu |
 | inference_output_failed | 1 | Çıkarım sonucu dosyaya yazılamadı |
 | inference_output_uncertain | 5 | Çıkarım sonuç dosyasının yayın durumu belirsiz |

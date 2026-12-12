@@ -22,6 +22,7 @@ METADATA_LIMIT = 65_536
 URL_LIMIT = 65_536
 NAME_LIMIT = 128
 VALUE_LIMIT = 16_384
+REQUEST_ID = re.compile(r"[A-Za-z0-9._:-]{1,256}")
 HEADER_NAME = re.compile(r"[!#$%&'*+.^_`|~\da-zA-Z-]+", flags=re.ASCII)
 METHODS = frozenset({"GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"})
 RESERVED_HEADERS = frozenset(
@@ -45,7 +46,7 @@ RESERVED_HEADERS = frozenset(
 class HttpStatusFailure(YorungeError):
     """A safe status preserves endpoint semantics without retaining private HTTP objects."""
 
-    def __init__(self, status_code: int) -> None:
+    def __init__(self, status_code: int, *, request_id: str | None = None) -> None:
         if type(status_code) is not int or not 100 <= status_code <= 599:
             raise YorungeError("invalid_response")
         code: ErrorCode = "remote_failed"
@@ -54,6 +55,11 @@ class HttpStatusFailure(YorungeError):
         elif status_code == 429:
             code = "remote_rate_limited"
         self.status_code = status_code
+        self.request_id = (
+            request_id
+            if isinstance(request_id, str) and REQUEST_ID.fullmatch(request_id) is not None
+            else None
+        )
         super().__init__(code)
 
 

@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import signal
 import socket
+import time
+from dataclasses import replace
+from types import SimpleNamespace
 
 import pytest
 
@@ -101,7 +106,11 @@ def test_chat_api_binds_model_and_single_post(certificates, monkeypatch, profile
         result = api.chat(
             MODEL, "Günaydın", max_tokens=16, allow_unpriced=True, config=profile, result_out=out
         )
-    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+    assert [(item.method, item.path) for item in server.requests] == [
+        ("GET", MODEL_PATH),
+        ("POST", POST_PATH),
+    ]
+    assert [item.header("Authorization") for item in server.requests] == [f"Bearer {KEY}"] * 2
     assert json.loads(server.requests[-1].body) == {
         "model": MODEL,
         "messages": [{"role": "user", "content": "Günaydın"}],
@@ -213,3 +222,184 @@ def test_chat_cli_keeps_stdout_machine_readable(
     assert event["payload"]["data"]["usage"] is None
     assert seen.err == ""
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+@pytest.mark.parametrize(
+    "ids, expected",
+    [
+        (("provider-request",), "provider-request"),
+        ((KEY,), None),
+        (("provider-request", "ambiguous"), None),
+    ],
+)
+def test_http_502_retains_only_a_safe_single_request_id(
+    certificates, monkeypatch, profile, ids, expected
+):
+    reply_502 = Reply(status=502, headers=tuple(("X-Request-ID", item) for item in ids))
+    with rig(certificates, monkeypatch, reply_502) as server:
+        with pytest.raises(YorungeError) as error:
+            api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
+    assert error.value.code == "inference_uncertain"
+    assert error.value.envelope()["details"] == {"request_id": expected}
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_cli_rejects_invalid_max_before_stdin(monkeypatch, capsys):
+    class Unreadable:
+        def isatty(self):
+            raise AssertionError("invalid options must not inspect stdin")
+
+    monkeypatch.setattr("sys.stdin", Unreadable())
+    assert (
+        main(
+            [
+                "inference",
+                "chat",
+                "--model-id",
+                MODEL,
+                "--prompt-file",
+                "-",
+                "--max-tokens",
+                "0",
+                "--allow-unpriced",
+                "--output",
+                "json",
+            ]
+        )
+        == 2
+    )
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert json.loads(captured.err)["code"] == "invalid_request"
+
+
+def test_text_summary_names_result_path(certificates, monkeypatch, profile, tmp_path, capsys):
+    prompt = tmp_path / "prompt.txt"
+    prompt.write_text("Sentetik soru", encoding="utf-8")
+    target = tmp_path / "result.json"
+    with rig(certificates, monkeypatch, reply(completion())):
+        assert (
+            main(
+                [
+                    "inference",
+                    "chat",
+                    "--model-id",
+                    MODEL,
+                    "--max-tokens",
+                    "16",
+                    "--allow-unpriced",
+                    "--config",
+                    str(profile),
+                    "--prompt-file",
+                    str(prompt),
+                    "--result-out",
+                    str(target),
+                ]
+            )
+            == 0
+        )
+    assert str(target) in capsys.readouterr().out
+    assert json.loads(target.read_bytes())["data"]["content"] == "Merhaba"
+
+
+def test_truncated_body_keeps_paid_post_uncertain(certificates, monkeypatch, profile):
+    truncated = replace(reply(completion(), request_id="cut"), truncate_at=4)
+    with rig(certificates, monkeypatch, truncated) as server:
+        with pytest.raises(YorungeError) as error:
+            api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
+    assert error.value.code == "inference_uncertain"
+    assert error.value.envelope()["details"] == {"request_id": "cut"}
+    assert [(item.method, item.path) for item in server.requests] == [
+        ("GET", MODEL_PATH),
+        ("POST", POST_PATH),
+    ]
+
+
+def test_expired_budget_after_model_read_sends_no_post(certificates, monkeypatch, profile):
+    now = time.monotonic()
+    times = iter((now, now + 31))
+    monkeypatch.setattr(inference_http, "time", SimpleNamespace(monotonic=lambda: next(times)))
+    with rig(certificates, monkeypatch, reply(completion())) as server:
+        with pytest.raises(YorungeError) as error:
+            api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
+    assert error.value.code == "transport_timeout"
+    assert [item.path for item in server.requests] == [MODEL_PATH]
+
+
+def test_sigint_after_post_headers_preserves_request_id(certificates, monkeypatch, profile):
+    read_id = inference_http.request_id
+
+    def interrupt(headers, secret):
+        result = read_id(headers, secret)
+        signal.raise_signal(signal.SIGINT)
+        return result
+
+    monkeypatch.setattr(inference_http, "request_id", interrupt)
+    with rig(certificates, monkeypatch, reply(completion(), request_id="sigint")) as server:
+        with pytest.raises(YorungeError) as error:
+            api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
+    assert error.value.code == "inference_cancelled"
+    assert error.value.exit_code == 6
+    assert error.value.envelope()["details"] == {"request_id": "sigint"}
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_post_result_target_race_preserves_existing_file(
+    certificates, monkeypatch, profile, tmp_path
+):
+    target = tmp_path / "result.json"
+
+    def take_target(_request, _count):
+        with target.open("x", encoding="utf-8") as stream:
+            stream.write("keep")
+        return reply(completion(), request_id="file-conflict")
+
+    with rig(certificates, monkeypatch, take_target) as server:
+        with pytest.raises(YorungeError) as error:
+            api.chat(
+                MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile, result_out=target
+            )
+    assert error.value.code == "inference_output_conflict"
+    assert error.value.envelope()["details"] == {"request_id": "file-conflict"}
+    assert target.read_text() == "keep"
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_fixed_request_role_is_not_user_input(certificates, monkeypatch, profile):
+    monkeypatch.setenv("TEST_NATIVE_INFERENCE_KEY", "user")
+    with rig(certificates, monkeypatch, reply(completion())) as server:
+        assert api.chat(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
+        ).data.content
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_session_cleanup_error_preserves_paid_request_context(certificates, monkeypatch, profile):
+    close = HttpxTransport.__aexit__
+
+    async def failed_close(self, *args):
+        await close(self, *args)
+        raise YorungeError("transport_failed")
+
+    monkeypatch.setattr(HttpxTransport, "__aexit__", failed_close)
+    with rig(certificates, monkeypatch, reply(completion(), request_id="cleanup")) as server:
+        with pytest.raises(YorungeError) as error:
+            api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
+    assert error.value.code == "inference_uncertain"
+    assert error.value.envelope()["details"] == {"request_id": "cleanup"}
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_sigint_during_model_read_does_not_indicate_post(certificates, monkeypatch, profile):
+    read_model = inference_http.read_llm_model
+
+    async def interrupt(*args):
+        await read_model(*args)
+        signal.raise_signal(signal.SIGINT)
+        await asyncio.sleep(0)
+
+    monkeypatch.setattr(inference_http, "read_llm_model", interrupt)
+    with rig(certificates, monkeypatch, reply(completion())) as server:
+        with pytest.raises(KeyboardInterrupt):
+            api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
+    assert [item.path for item in server.requests] == [MODEL_PATH]

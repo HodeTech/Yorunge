@@ -846,6 +846,10 @@ def _error_hints(
         return {
             "approval_required": "Tek istek için --allow-unpriced seçeneğini açıkça verin.",
             "inference_uncertain": request_id_hint,
+            "inference_cancelled": request_id_hint,
+            "inference_output_conflict": request_id_hint,
+            "inference_output_failed": request_id_hint,
+            "inference_output_uncertain": request_id_hint,
         }
     if args.command == "models":
         from yorunge.cli.models import error_hints

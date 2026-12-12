@@ -1753,12 +1753,34 @@ def chat(
     require_approval(allow_unpriced)
     model_id = segment(model_id)
     body = chat_request(model_id, prompt, max_tokens)
-    with result_writer(result_out) as writer:
-        data = run_llm(_platform_loader(config, profile), "chat", model_id, body, chat_result)
-        result = Result[ChatResult](data=data)
-        encoded = result.model_dump_json().encode("utf-8")
-        if len(encoded) + 1 > JSON_LIMIT:
-            raise YorungeError("inference_output_failed")
-        if writer is not None:
-            writer.publish_bytes(encoded + b"\n")
+    from yorunge.domain.errors import InferenceFailure
+
+    data = None
+    try:
+        with result_writer(result_out) as writer:
+            data = run_llm(
+                _platform_loader(config, profile),
+                "chat",
+                model_id,
+                body,
+                chat_result,
+                input_values=(prompt, str(result_out) if result_out is not None else None),
+            )
+            result = Result[ChatResult](data=data)
+            encoded = result.model_dump_json().encode("utf-8")
+            if len(encoded) + 1 > JSON_LIMIT:
+                raise YorungeError("inference_output_failed")
+            if writer is not None:
+                writer.publish_bytes(encoded + b"\n")
+    except YorungeError as error:
+        if data is None:
+            raise
+        code = (
+            "inference_output_conflict" if error.code == "inference_output_exists" else error.code
+        )
+        raise InferenceFailure(code, data.request_id) from None
+    except KeyboardInterrupt:
+        if data is None:
+            raise
+        raise InferenceFailure("inference_cancelled", data.request_id) from None
     return result

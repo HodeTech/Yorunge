@@ -18,10 +18,10 @@ from yorunge.domain.credentials import SecretValue
 from yorunge.domain.errors import YorungeError
 from yorunge.domain.inference import (
     INPUT_LIMIT,
-    MAX_TOKENS,
     TEXT_LIMIT,
     ChatResult,
     Usage,
+    require_max_tokens,
     utf8_text,
     visible_text,
 )
@@ -43,8 +43,7 @@ def encode_request(fields: dict[str, object]) -> bytes:
 
 def chat_request(model_id: str, prompt: str, max_tokens: int, *, stream: bool = False) -> bytes:
     text = utf8_text(prompt, INPUT_LIMIT)
-    if type(max_tokens) is not int or not 1 <= max_tokens <= MAX_TOKENS:
-        raise YorungeError("invalid_request")
+    require_max_tokens(max_tokens)
     return encode_request(
         {
             "model": model_id,

@@ -3,6 +3,8 @@ from typing import Literal
 
 ErrorCode = Literal[
     "inference_uncertain",
+    "inference_cancelled",
+    "inference_output_conflict",
     "inference_payment_required",
     "inference_output_exists",
     "inference_output_failed",
@@ -192,6 +194,13 @@ MESSAGES: dict[ErrorCode, str] = {
     "inference_uncertain": (
         "Çıkarım isteği işlenmiş ve ücretlenmiş olabilir. Otomatik tekrar yapılmadı."
     ),
+    "inference_cancelled": (
+        "Yerel çıkarım çağrısı bırakıldı. Uzak istek işlenmiş ve ücretlenmiş olabilir."
+    ),
+    "inference_output_conflict": (
+        "Sonuç dosyası çağrı sırasında başka bir yazıcı tarafından alındı. "
+        "Çıkarım tamamlandı; mevcut dosyaya dokunulmadı."
+    ),
     "inference_payment_required": "Hizmet ödeme veya kredi nedeniyle çıkarımı reddetti.",
     "inference_output_exists": "Sonuç dosyası zaten var. Yeni bir dosya adı seçin.",
     "inference_output_failed": (
@@ -345,7 +354,7 @@ class YorungeError(Exception):
             self.exit_code = 7
         elif code in ("credential_unavailable", "invalid_credential", "remote_access_denied"):
             self.exit_code = 3
-        elif code in ("request_cancelled", "output_closed"):
+        elif code in ("request_cancelled", "inference_cancelled", "output_closed"):
             self.exit_code = 6
         elif code in (
             "transport_timeout",
@@ -374,10 +383,10 @@ class YorungeError(Exception):
         }
 
 
-class InferenceUncertain(YorungeError):
-    """A POST may have been processed; optionally retain its checked provider identifier."""
+class InferenceFailure(YorungeError):
+    """An inference failure can retain a checked provider request identifier."""
 
-    def __init__(self, request_id: str | None = None) -> None:
+    def __init__(self, code: ErrorCode, request_id: str | None = None) -> None:
         from yorunge.domain.catalog import plain_identifier
 
         if request_id is not None and (
@@ -385,12 +394,17 @@ class InferenceUncertain(YorungeError):
         ):
             raise ValueError("invalid inference request identifier")
         self.request_id = plain_identifier(request_id) if request_id is not None else None
-        super().__init__("inference_uncertain")
+        super().__init__(code)
 
     def envelope(self) -> dict[str, object]:
         value = super().envelope()
         value["details"] = {"request_id": self.request_id}
         return value
+
+
+class InferenceUncertain(InferenceFailure):
+    def __init__(self, request_id: str | None = None) -> None:
+        super().__init__("inference_uncertain", request_id)
 
 
 class OperationError(YorungeError):

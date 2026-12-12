@@ -51,11 +51,14 @@ def dispatch(args: Namespace) -> Result[ChatResult]:
     from yorunge import api
     from yorunge.adapters.inference_files import read_file
     from yorunge.cli import reject_context
+    from yorunge.domain.catalog import segment
     from yorunge.domain.errors import YorungeError
-    from yorunge.domain.inference import INPUT_LIMIT, require_approval
+    from yorunge.domain.inference import INPUT_LIMIT, require_approval, require_max_tokens
 
     reject_context(args, ("project",))
     require_approval(args.allow_unpriced)
+    model_id = segment(args.model_id)
+    require_max_tokens(args.max_tokens)
     if args.prompt_file == Path("-"):
         if sys.stdin is None or sys.stdin.isatty():
             raise YorungeError("input_invalid")
@@ -69,7 +72,7 @@ def dispatch(args: Namespace) -> Result[ChatResult]:
     except UnicodeError:
         raise YorungeError("input_invalid") from None
     return api.chat(
-        args.model_id,
+        model_id,
         text,
         max_tokens=args.max_tokens,
         allow_unpriced=args.allow_unpriced,
@@ -94,15 +97,15 @@ def text(data: Model, args: Namespace) -> str:
     if data.finish_reason == "length":
         result.append("Yanıt üretim sınırında bitti.")
     if args.result_out is not None:
-        result.append("Doğrulanmış sonuç, belirtilen JSON dosyasına yazıldı.")
+        result.append(f"Sonuç dosyası {visible_text(str(args.result_out))}")
     else:
         result.extend(("", visible_text(data.content)))
     return "\n".join(result)
 
 
 def request_id_hint(error: YorungeError) -> str | None:
-    from yorunge.domain.errors import InferenceUncertain
+    from yorunge.domain.errors import InferenceFailure
 
-    if isinstance(error, InferenceUncertain) and error.request_id is not None:
+    if isinstance(error, InferenceFailure) and error.request_id is not None:
         return f"Sağlayıcı istek kimliği {error.request_id}"
     return None
