@@ -22,7 +22,6 @@ METADATA_LIMIT = 65_536
 URL_LIMIT = 65_536
 NAME_LIMIT = 128
 VALUE_LIMIT = 16_384
-REQUEST_ID = re.compile(r"[A-Za-z0-9._:-]{1,256}")
 HEADER_NAME = re.compile(r"[!#$%&'*+.^_`|~\da-zA-Z-]+", flags=re.ASCII)
 METHODS = frozenset({"GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"})
 RESERVED_HEADERS = frozenset(
@@ -43,7 +42,31 @@ RESERVED_HEADERS = frozenset(
 )
 
 
-class HttpStatusFailure(YorungeError):
+def checked_request_id(value: str | None, secret: SecretValue | None = None) -> str | None:
+    """Keep only bounded, opaque identifiers that do not reflect a selected key."""
+    from yorunge.domain.catalog import plain_identifier
+
+    if not isinstance(value, str) or not 1 <= len(value) <= 256:
+        return None
+    try:
+        value.encode("utf-8", "strict")
+        identifier = plain_identifier(value)
+    except ValueError:
+        return None
+    if secret is not None and literal_secret_match(identifier, secret.reveal()):
+        return None
+    return identifier
+
+
+class HttpResponseFailure(YorungeError):
+    """Safe failure with optional checked metadata, without a private response object."""
+
+    def __init__(self, code: ErrorCode, *, request_id: str | None = None) -> None:
+        self.request_id = checked_request_id(request_id) if request_id is not None else None
+        super().__init__(code)
+
+
+class HttpStatusFailure(HttpResponseFailure):
     """A safe status preserves endpoint semantics without retaining private HTTP objects."""
 
     def __init__(self, status_code: int, *, request_id: str | None = None) -> None:
@@ -55,12 +78,7 @@ class HttpStatusFailure(YorungeError):
         elif status_code == 429:
             code = "remote_rate_limited"
         self.status_code = status_code
-        self.request_id = (
-            request_id
-            if isinstance(request_id, str) and REQUEST_ID.fullmatch(request_id) is not None
-            else None
-        )
-        super().__init__(code)
+        super().__init__(code, request_id=request_id)
 
 
 def _ascii_header(name: str, value: str) -> bool:

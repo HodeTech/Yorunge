@@ -104,7 +104,7 @@ Aşağıdaki alt ID’ler kapsam/bağımlılık sınırıdır; henüz hazır uyg
 | P02-4d | Katalog GET taşıması, sınırlar ve Python API (kayıtlı hedef, sır sınırı) | P02-4c, P01-5a; [kart](tasks/p02-4d-catalog-transport-api.md) | `verified` |
 | P02-4e | `models list/show`, `datasets list` CLI yüzeyi ve K4 kapsamında canlı salt okuma kabulü | P02-4d; [kart](tasks/p02-4e-catalog-cli-acceptance.md) | `verified` |
 | P02-4f | Katalogdan seçilen sürümün `models download --model/--version-tag` ile indirmeye bağlanması | P02-4e, P02-3n; [kart](tasks/p02-4f-selected-download-binding.md) | `verified` |
-| P02-5a | Tek nonstream metin görevi ve typed yanıt/kullanım sonucu | P02-4a LLM alt kabulü; [kart](tasks/p02-5a-native-chat.md) | `in_review` |
+| P02-5a | Tek nonstream metin görevi ve typed yanıt/kullanım sonucu | P02-4a LLM alt kabulü; [kart](tasks/p02-5a-native-chat.md) | `verified` |
 | P02-5b | Sağlayıcı SSE’sini doğrulanmış StreamEvent/terminal sonucuna dönüştürme | P02-5a; [kart](tasks/p02-5b-native-chat-stream.md) | `draft` |
 | P02-5c | Sıra/boyut/sonluluğu doğrulanmış embedding sonucu | P02-4a LLM alt kabulü, P02-5a ortak gönderim; [kart](tasks/p02-5c-native-embeddings.md) | `draft` |
 | P02-5d | İndeks/skor/top-n eşlemesi doğrulanmış rerank sonucu | P02-4a LLM alt kabulü, P02-5a ortak gönderim; [kart](tasks/p02-5d-native-rerank.md) | `draft` |

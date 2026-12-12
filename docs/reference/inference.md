@@ -1,6 +1,6 @@
 # Native EVREN çıkarımı
 
-**Durum** P02-5a metin çağrısı incelemede. [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) uygulanır.
+**Durum** P02-5a metin çağrısı yerel ve TLS loopback kabulünden geçti. [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) uygulanır.
 
 ## Metin
 

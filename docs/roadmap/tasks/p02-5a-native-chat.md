@@ -1,7 +1,7 @@
 ---
 id: P02-5a
 phase: P02
-status: in_review
+status: verified
 size: M
 depends_on: [P02-4a, P02-0c]
 capabilities: [C06, C13]
@@ -36,4 +36,6 @@ Contract, gerçek TLS loopback ve CLI/Python yolculuğu. Ortak istek, yanıt, s�
 
 ## Teslim kaydı
 
-Uygulama bu dalda. İki bağımsız inceleme turu ve kabul kaydı açık.
+- PR/commit: [678311e](https://github.com/HodeTech/Yorunge/commit/678311e), [a507cc5](https://github.com/HodeTech/Yorunge/commit/a507cc5) ve ikinci tur düzeltmesi bu dalda.
+- Sonuç: İlk tur Sol/Luna, ikinci tur yeni Sol/Terra ajanlarıyla tamamlandı. Erken argüman kontrolü, çıktı konumu, POST sonrası SIGINT, süre kapısı, kapanış hatası, dosya yarışı, 402/403/429/502 ve bozuk encoding’de güvenli request kimliği sınandı. Son odaklı gerçek TLS paketi 28 geçti. Ruff, strict mypy ve belge denetimleri geçti.
+- Kalan sınır: Bu kart yerel ve TLS loopback kabulünü gösterir. Ücretli canlı çağrı, kurulu paket ve nihai CI kanıtı epik kapanışındadır.

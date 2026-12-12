@@ -26,9 +26,10 @@ import httpx
 from yorunge.application.http_transport import (
     CHUNK_SIZE,
     HttpRequest,
+    HttpResponseFailure,
     HttpStatusFailure,
+    checked_request_id,
 )
-from yorunge.application.response_json import literal_secret_match
 from yorunge.domain.errors import ErrorCode, YorungeError
 
 _PRIVATE_HTTP: ContextVar[bool] = ContextVar("yorunge_private_http", default=False)
@@ -126,8 +127,7 @@ def _bounded_headers(response: httpx.Response) -> bool:
     )
 
 
-def _status_error(response: httpx.Response, request: _BodyLimit) -> HttpStatusFailure:
-    request_id = None
+def _response_request_id(response: httpx.Response, request: _BodyLimit) -> str | None:
     if (
         isinstance(request, HttpRequest)
         and request.method == "POST"
@@ -135,9 +135,9 @@ def _status_error(response: httpx.Response, request: _BodyLimit) -> HttpStatusFa
         and _bounded_headers(response)
     ):
         ids = response.headers.get_list("x-request-id")
-        if len(ids) == 1 and not literal_secret_match(ids[0], request.credential.secret.reveal()):
-            request_id = ids[0]
-    return HttpStatusFailure(response.status_code, request_id=request_id)
+        if len(ids) == 1:
+            return checked_request_id(ids[0], request.credential.secret)
+    return None
 
 
 class _Response:
@@ -406,12 +406,16 @@ class HttpxTransport:
     @staticmethod
     def _view(response: httpx.Response, request: _BodyLimit) -> _Response:
         if not 200 <= response.status_code < 300:
-            raise _status_error(response, request)
+            raise HttpStatusFailure(
+                response.status_code, request_id=_response_request_id(response, request)
+            )
         if not _bounded_headers(response):
             raise YorungeError("invalid_response")
         encoding = response.headers.get("content-encoding", "identity")
         if encoding.lower().strip() != "identity":
-            raise YorungeError("invalid_response")
+            raise HttpResponseFailure(
+                "invalid_response", request_id=_response_request_id(response, request)
+            )
         return _Response(response, request)
 
     @asynccontextmanager

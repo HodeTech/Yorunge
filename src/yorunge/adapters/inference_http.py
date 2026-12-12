@@ -2,19 +2,22 @@
 
 from __future__ import annotations
 
-import asyncio
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import TypeVar
 
-from pydantic import TypeAdapter, ValidationError
-
 from yorunge.adapters.catalog_http import LLM, ContextLoader, read_llm_model, service_credential
 from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.secrets import EnvSecretReader
 from yorunge.application.credentials import resolve_credential
-from yorunge.application.http_transport import HttpRequest, HttpStatusFailure, HttpTransport
+from yorunge.application.http_transport import (
+    HttpRequest,
+    HttpResponseFailure,
+    HttpStatusFailure,
+    HttpTransport,
+    checked_request_id,
+)
 from yorunge.application.inference import field_header
 from yorunge.application.response_json import (
     JSON_LIMIT,
@@ -22,7 +25,7 @@ from yorunge.application.response_json import (
 )
 from yorunge.domain.credentials import SecretValue
 from yorunge.domain.errors import InferenceFailure, InferenceUncertain, YorungeError
-from yorunge.domain.inference import SECONDS, LlmTask, ResponseId
+from yorunge.domain.inference import SECONDS, LlmTask
 from yorunge.domain.models import Model
 
 T = TypeVar("T", bound=Model)
@@ -34,11 +37,8 @@ _ENDPOINTS: dict[LlmTask, str] = {
 
 
 def request_id(headers: Sequence[tuple[str, str]], secret: SecretValue) -> str | None:
-    try:
-        value = field_header(headers, "x-request-id", secret)
-        return TypeAdapter(ResponseId).validate_python(value, strict=True) if value else None
-    except (YorungeError, ValidationError):
-        return None
+    values = [value for name, value in headers if name.lower() == "x-request-id"]
+    return checked_request_id(values[0], secret) if len(values) == 1 else None
 
 
 @dataclass
@@ -86,13 +86,13 @@ async def read_json(
     except HttpStatusFailure as error:
         state.request_id = error.request_id
         if error.status_code == 402:
-            raise YorungeError("inference_payment_required") from None
+            raise InferenceFailure("inference_payment_required", state.request_id) from None
         if error.status_code == 422:
-            raise YorungeError("invalid_request") from None
+            raise InferenceFailure("invalid_request", state.request_id) from None
         if error.status_code in (400, 401, 403, 404, 429):
-            raise
-    except asyncio.CancelledError:
-        raise
+            raise InferenceFailure(error.code, state.request_id) from None
+    except HttpResponseFailure as error:
+        state.request_id = error.request_id
     except YorungeError:
         pass
     raise InferenceUncertain(state.request_id) from None
@@ -143,8 +143,8 @@ def run_llm(
         if state.started:
             raise InferenceFailure("inference_cancelled", state.request_id) from None
         raise
-    except YorungeError:
-        if result is None:
+    except YorungeError as error:
+        if not state.started or isinstance(error, InferenceFailure):
             raise
         raise InferenceUncertain(state.request_id) from None
     assert result is not None

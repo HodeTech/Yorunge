@@ -395,6 +395,9 @@ class InferenceFailure(YorungeError):
             raise ValueError("invalid inference request identifier")
         self.request_id = plain_identifier(request_id) if request_id is not None else None
         super().__init__(code)
+        if code == "output_closed":
+            self.message = "Çıkarım tamamlandı. Çıktı alıcısı kapandı."
+            self.args = (self.message,)
 
     def envelope(self) -> dict[str, object]:
         value = super().envelope()

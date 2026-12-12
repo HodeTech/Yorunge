@@ -850,6 +850,13 @@ def _error_hints(
             "inference_output_conflict": request_id_hint,
             "inference_output_failed": request_id_hint,
             "inference_output_uncertain": request_id_hint,
+            "inference_payment_required": request_id_hint,
+            "invalid_request": request_id_hint,
+            "remote_access_denied": request_id_hint,
+            "remote_rate_limited": request_id_hint,
+            "remote_failed": request_id_hint,
+            "output_closed": request_id_hint,
+            "output_write_failed": request_id_hint,
         }
     if args.command == "models":
         from yorunge.cli.models import error_hints
@@ -879,11 +886,20 @@ def _render_result(args: argparse.Namespace, renderer: OutputRenderer, result: C
         renderer.result(cast("Result[Model]", result), text=text)
         return 0
     except YorungeError as error:
-        return renderer.error(error)
+        failure = error
     except KeyboardInterrupt:
-        return renderer.error(YorungeError("request_cancelled"))
+        failure = YorungeError(
+            "inference_cancelled" if args.command == "inference" else "request_cancelled"
+        )
     except (OSError, UnicodeError) as error:
-        return renderer.error(renderer.output_failure(error))
+        failure = renderer.output_failure(error)
+    if args.command == "inference":
+        from yorunge.domain.errors import InferenceFailure
+        from yorunge.domain.inference import InferenceMetadata
+
+        assert isinstance(result.data, InferenceMetadata)
+        failure = InferenceFailure(failure.code, result.data.request_id)
+    return renderer.error(failure)
 
 
 def reject_context(args: argparse.Namespace, names: tuple[str, ...]) -> None:

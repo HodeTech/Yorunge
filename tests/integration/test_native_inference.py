@@ -154,10 +154,13 @@ def test_chat_local_gates_precede_all_network(certificates, monkeypatch, profile
     ],
 )
 def test_post_denial_is_never_retried(certificates, monkeypatch, profile, status, code):
-    with rig(certificates, monkeypatch, Reply(status=status)) as server:
+    with rig(
+        certificates, monkeypatch, Reply(status=status, headers=(("X-Request-ID", "edge/r42"),))
+    ) as server:
         with pytest.raises(YorungeError) as error:
             api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
     assert error.value.code == code
+    assert error.value.envelope()["details"] == {"request_id": "edge/r42"}
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
 
 
@@ -403,3 +406,76 @@ def test_sigint_during_model_read_does_not_indicate_post(certificates, monkeypat
         with pytest.raises(KeyboardInterrupt):
             api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
     assert [item.path for item in server.requests] == [MODEL_PATH]
+
+
+def test_encoding_rejection_still_keeps_checked_request_id(certificates, monkeypatch, profile):
+    rejected = Reply(headers=(("Content-Encoding", "gzip"), ("X-Request-ID", "edge/r42")))
+    with rig(certificates, monkeypatch, rejected) as server:
+        with pytest.raises(YorungeError) as error:
+            api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
+    assert error.value.code == "inference_uncertain"
+    assert error.value.envelope()["details"] == {"request_id": "edge/r42"}
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+@pytest.mark.parametrize(
+    "write_error, code",
+    [(KeyboardInterrupt, "inference_cancelled"), (BrokenPipeError, "output_closed")],
+)
+def test_cli_output_failure_carries_completed_request_id(
+    certificates, monkeypatch, profile, tmp_path, capsys, write_error, code
+):
+    class ClosedOutput:
+        def write(self, _data):
+            raise write_error
+
+    prompt = tmp_path / "prompt.txt"
+    prompt.write_text("Sentetik soru", encoding="utf-8")
+    with (
+        rig(certificates, monkeypatch, reply(completion(), request_id="pipe")),
+        monkeypatch.context() as io,
+    ):
+        io.setattr("sys.stdout", ClosedOutput())
+        assert (
+            main(
+                [
+                    "inference",
+                    "chat",
+                    "--model-id",
+                    MODEL,
+                    "--max-tokens",
+                    "16",
+                    "--allow-unpriced",
+                    "--config",
+                    str(profile),
+                    "--prompt-file",
+                    str(prompt),
+                    "--output",
+                    "json",
+                ]
+            )
+            == 6
+        )
+    error = json.loads(capsys.readouterr().err)
+    assert error["code"] == code
+    assert error["details"] == {"request_id": "pipe"}
+
+
+def test_session_loop_error_after_decode_preserves_dispatch_id(certificates, monkeypatch, profile):
+    from yorunge.application import inference as decoder
+
+    parse = decoder.chat_result
+
+    def call(*args):
+        result = parse(*args)
+        asyncio.get_running_loop().call_exception_handler(
+            {"message": "synthetic owned-session failure", "exception": RuntimeError()}
+        )
+        return result
+
+    monkeypatch.setattr(decoder, "chat_result", call)
+    with rig(certificates, monkeypatch, reply(completion(), request_id="runner")):
+        with pytest.raises(YorungeError) as error:
+            api.chat(MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile)
+    assert error.value.code == "inference_uncertain"
+    assert error.value.envelope()["details"] == {"request_id": "runner"}
