@@ -30377,6 +30377,36 @@
       }
     },
     {
+      "name": "p02-5-native19-retry4-conditions.json",
+      "archive": "raw/p02-5-native19-retry4-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 525,
+      "content_sha256": "b236be4617ccf57d088dfeb63b3da48d51897d263cc6e42bdc75a69c4d59284c",
+      "archive_bytes": 357,
+      "archive_sha256": "8fdf4ca787b499974a953db67ab48fdb98caae52ac9b9e2efc339bf398929807",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_conditions_observation"
+      }
+    },
+    {
+      "name": "p02-5-native19-retry4-host-observation.json",
+      "archive": "raw/p02-5-native19-retry4-host-observation.json.gz",
+      "original_commit": null,
+      "content_bytes": 343,
+      "content_sha256": "083c8daeab408afdf8d816d1491267391037ad2ac8ee0673dc89725deeeff8a4",
+      "archive_bytes": 227,
+      "archive_sha256": "33451fcf6f972963ec304f2ea4f09052abbab091737990d4a18981706b5985f3",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_host_activity_observation"
+      }
+    },
+    {
       "name": "p02-5-reference-datasets-14.json",
       "archive": "raw/p02-5-reference-datasets-14.json.gz",
       "original_commit": null,
@@ -32154,6 +32184,72 @@
           "baseline/cache": {
             "samples": 30,
             "p95_ms": 186.87829095870256,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-5-reference-startup-19.json",
+      "archive": "raw/p02-5-reference-startup-19.json.gz",
+      "original_commit": null,
+      "content_bytes": 414019,
+      "content_sha256": "ff1ae63e95366674c246ecc3c25470b0ca0304c45675e101365b0b509e474aa5",
+      "archive_bytes": 129807,
+      "archive_sha256": "f983ea5ea30490cd3c1348715166fb89f4abf456bc5974f867a69f6b938047a0",
+      "summary": {
+        "source_commit": "3fd4848a176402f302aab4564451551e745b25b7",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 23.39950017631054,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 23.095207987353206,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 77.88549992255867,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 121.25937500968575,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 23.419833974912763,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 23.24116602540016,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 73.4539171680808,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 120.48670812509954,
             "budget_ms": 200.0,
             "passed": true
           }
