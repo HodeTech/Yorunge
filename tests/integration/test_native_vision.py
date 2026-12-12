@@ -206,7 +206,8 @@ def test_predict_cli_uses_exact_selected_version_separate_key_and_bounded_multip
     assert observed.out.encode() == out.read_bytes()
     data = json.loads(observed.out)["data"]
     assert data["request_id"] == "vision-id"
-    assert data["model_id"] == MODEL and data["version_id"] == VERSION
+    assert data["model_id"] == MODEL
+    assert data["version_id"] == VERSION
     assert data["detections"][0]["class_name"] == "leaf"
 
 

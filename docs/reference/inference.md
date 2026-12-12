@@ -23,7 +23,7 @@ print(result.data.content)
 
 `--output json` ve `--output ndjson` makine çıktısı verir. Tek başarılı chat çağrısı NDJSON’da bir v1 terminal sonuç olayıdır. `--result-out FILE` doğrulanmış JSON’u yeni bir dosyaya yazar. Hedef varsa ağ isteği yapılmadan durur. Başka bir yazıcı hedefi POST sonrasında alırsa dosya korunur ve `inference_output_conflict` alınır. Hata, çıkarımın tamamlandığını ve varsa sağlayıcı istek kimliğini bildirir. JSON/NDJSON sonucu stdout’ta da bulunur. Metin kipinde dosya yazıldığında kısa sonuç özeti gösterilir.
 
-Hata kodları [CLI kataloğunda](cli-contract.md#p01-5-hata-kataloğu). POST’un sonucu belirsizse `inference_uncertain` ve varsa doğrulanmış request kimliği gelir. Gövde ve kimlik tam doğrulandıktan sonra bağlantı temizliğinde oluşan taşıma hatası sonucu silmez. Gönderim sınırından sonraki SIGINT `inference_cancelled` olur ve varsa istek kimliğini korur. Yerel kesinti sağlayıcıda iptal veya iade kanıtı vermez.
+POST’un sonucu belirsizse `inference_uncertain` ve varsa doğrulanmış request kimliği gelir. HTTP mesajı tamamlandıysa ve gövde ile kimlik doğrulanabiliyorsa bağlantı temizliğinde oluşan taşıma hatasına rağmen sonuç kullanılabilir. Gönderimden sonra, makine çıktısı tamamlanmadan gelen SIGINT `inference_cancelled` olur ve varsa istek kimliğini korur. Başarılı JSON veya NDJSON terminal çıktısı tamamlandıktan sonra gelen SIGINT, çıktının başarı durumunu korur. Yerel kesinti sağlayıcıda iptal veya iade kanıtı vermez. [CLI hata kataloğu](cli-contract.md#p01-5-hata-kataloğu).
 
 ## Metni akışta almak
 

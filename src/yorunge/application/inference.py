@@ -39,7 +39,7 @@ def encode_request(fields: dict[str, object]) -> bytes:
         body = json.dumps(
             fields, ensure_ascii=False, allow_nan=False, separators=(",", ":")
         ).encode()
-    except (UnicodeError, ValueError):
+    except ValueError:
         raise YorungeError("invalid_request") from None
     if len(body) > INPUT_LIMIT:
         raise YorungeError("invalid_request")

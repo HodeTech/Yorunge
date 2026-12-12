@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable, Sequence
+from contextlib import suppress
 from dataclasses import dataclass
 from typing import TypeVar
 
@@ -12,6 +13,7 @@ from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.secrets import EnvSecretReader
 from yorunge.application.credentials import resolve_credential
 from yorunge.application.http_transport import (
+    HttpBodyCleanupFailure,
     HttpRequest,
     HttpResponseFailure,
     HttpStatusFailure,
@@ -29,6 +31,7 @@ from yorunge.domain.inference import SECONDS, LlmTask
 from yorunge.domain.models import Model
 
 T = TypeVar("T", bound=Model)
+JSON_MEDIA_TYPE = "application/json"
 _ENDPOINTS: dict[LlmTask, str] = {
     "chat": "chat/completions",
     "embedding": "embeddings",
@@ -72,7 +75,7 @@ def prepare_llm(
     body: bytes,
     input_values: tuple[str | None, ...],
     *,
-    accept: str = "application/json",
+    accept: str = JSON_MEDIA_TYPE,
     limit: int = JSON_LIMIT,
 ) -> LlmExchange:
     context, profile = loader()
@@ -82,7 +85,7 @@ def prepare_llm(
         resolved.target,
         "POST",
         _ENDPOINTS[task],
-        headers=(("Content-Type", "application/json"), ("Accept", accept)),
+        headers=(("Content-Type", JSON_MEDIA_TYPE), ("Accept", accept)),
         content=body,
         credential=service_credential(resolved, LLM),
         service_id=LLM,
@@ -126,14 +129,15 @@ async def read_json(
             if (
                 response.status_code != 200
                 or content_type is None
-                or content_type.split(";", 1)[0].strip().lower() != "application/json"
+                or content_type.split(";", 1)[0].strip().lower() != JSON_MEDIA_TYPE
             ):
                 raise YorungeError("invalid_response")
             content = bytearray()
-            async for part in response.chunks():
-                if len(content) + len(part) > JSON_LIMIT:
-                    raise YorungeError("invalid_response")
-                content.extend(part)
+            with suppress(HttpBodyCleanupFailure):
+                async for part in response.chunks():
+                    if len(content) + len(part) > JSON_LIMIT:
+                        raise YorungeError("invalid_response")
+                    content.extend(part)
             result = decode(bytes(content), headers)
         return result
     except YorungeError as error:

@@ -6,7 +6,7 @@ import asyncio
 import os
 import time
 from collections.abc import AsyncGenerator, AsyncIterator
-from contextlib import AbstractAsyncContextManager
+from contextlib import AbstractAsyncContextManager, suppress
 from pathlib import Path
 from types import TracebackType
 from uuid import uuid4
@@ -15,6 +15,7 @@ from yorunge.adapters.catalog_http import ContextLoader, read_llm_model
 from yorunge.adapters.http_transport import HttpxTransport
 from yorunge.adapters.inference_files import result_writer
 from yorunge.adapters.inference_http import Dispatch, post_failure, prepare_llm, request_id
+from yorunge.application.http_transport import HttpBodyCleanupFailure
 from yorunge.application.inference import field_header
 from yorunge.application.inference_stream import SSE_LIMIT, ChatSse, SseFrames
 from yorunge.application.response_json import check_response_secrets
@@ -138,21 +139,22 @@ async def _events(
                             ):
                                 raise YorungeError("invalid_response")
                             decoder = ChatSse(model_id, llm.profile, response.headers, secret)
-                            async for chunk in response.chunks():
-                                for frame in frames.feed(chunk):
-                                    if time.monotonic() >= llm.deadline:
-                                        raise YorungeError("transport_timeout")
-                                    part = decoder.accept(frame)
-                                    if time.monotonic() >= llm.deadline:
-                                        raise YorungeError("transport_timeout")
-                                    seen_frame = True
-                                    if part:
-                                        yield ChatDeltaEvent(
-                                            stream_id=stream_id,
-                                            sequence=sequence,
-                                            payload=ChatDelta(content=part),
-                                        )
-                                        sequence += 1
+                            with suppress(HttpBodyCleanupFailure):
+                                async for chunk in response.chunks():
+                                    for frame in frames.feed(chunk):
+                                        if time.monotonic() >= llm.deadline:
+                                            raise YorungeError("transport_timeout")
+                                        part = decoder.accept(frame)
+                                        if time.monotonic() >= llm.deadline:
+                                            raise YorungeError("transport_timeout")
+                                        seen_frame = True
+                                        if part:
+                                            yield ChatDeltaEvent(
+                                                stream_id=stream_id,
+                                                sequence=sequence,
+                                                payload=ChatDelta(content=part),
+                                            )
+                                            sequence += 1
                             if time.monotonic() >= llm.deadline:
                                 raise YorungeError("transport_timeout")
                             final_frame = frames.finish()

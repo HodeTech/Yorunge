@@ -207,7 +207,8 @@ class OutputRenderer:
                 pass
             if message is None:
                 raise self._failure("output_write_failed")
-            self._write_stdout(message + "\n")
+            terminal = self.output == "json" and (self._inference_stream or self._match_result_json)
+            self._write_stdout(message + "\n", terminal=True if terminal else None)
 
     def event(self, event: StreamEvent[T]) -> None:
         from yorunge.application.stream_results import encode_event

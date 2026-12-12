@@ -66,6 +66,13 @@ class HttpResponseFailure(YorungeError):
         super().__init__(code)
 
 
+class HttpBodyCleanupFailure(YorungeError):
+    """Response framing reached EOF before the body iterator failed to close."""
+
+    def __init__(self) -> None:
+        super().__init__("transport_failed")
+
+
 class HttpStatusFailure(HttpResponseFailure):
     """A safe status preserves endpoint semantics without retaining private HTTP objects."""
 

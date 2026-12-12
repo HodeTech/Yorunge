@@ -16,9 +16,16 @@ import time
 from dataclasses import replace
 from types import SimpleNamespace
 
+import httpx
 import pytest
 
-from tests.fixtures.http_server import Reply, TlsServer, certificate, loopback_sockets
+from tests.fixtures.http_server import (
+    LoopbackTransport,
+    Reply,
+    TlsServer,
+    certificate,
+    loopback_sockets,
+)
 from yorunge import api
 from yorunge.adapters import inference_http, inference_stream
 from yorunge.adapters.http_session import HttpSession
@@ -414,8 +421,39 @@ def test_fixed_request_role_is_not_user_input(certificates, monkeypatch, profile
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
 
 
+def fail_post_body(monkeypatch, phase):
+    handle = LoopbackTransport.handle_async_request
+    observed = []
+
+    class FailingBody(httpx.AsyncByteStream):
+        def __init__(self, body):
+            self.body = body
+
+        async def __aiter__(self):
+            async for chunk in self.body:
+                yield chunk
+            if phase == "read":
+                observed.append("read")
+                raise httpx.ReadError("synthetic incomplete response")
+
+        async def aclose(self):
+            await self.body.aclose()
+            if phase == "close":
+                observed.append("close")
+                raise OSError("synthetic body close failure")
+
+    async def failing_post(self, request):
+        response = await handle(self, request)
+        if request.method == "POST":
+            response.stream = FailingBody(response.stream)
+        return response
+
+    monkeypatch.setattr(LoopbackTransport, "handle_async_request", failing_post)
+    return observed
+
+
 @pytest.mark.parametrize("streaming", [False, True])
-@pytest.mark.parametrize("phase", ["session", "response"])
+@pytest.mark.parametrize("phase", ["session", "response", "body"])
 def test_cleanup_error_preserves_verified_result(
     certificates, monkeypatch, profile, tmp_path, streaming, phase
 ):
@@ -431,10 +469,13 @@ def test_cleanup_error_preserves_verified_result(
         failed = await release(self, response, *args, **kwargs)
         return failed or (response is not None and response.request.method == "POST")
 
+    body_closes = None
     if phase == "session":
         monkeypatch.setattr(HttpxTransport, "__aexit__", failed_close)
-    else:
+    elif phase == "response":
         monkeypatch.setattr(HttpxTransport, "_release", failed_release)
+    else:
+        body_closes = fail_post_body(monkeypatch, "close")
 
     async def stream_result():
         async with api.chat_stream(
@@ -457,6 +498,50 @@ def test_cleanup_error_preserves_verified_result(
         assert result.data.request_id == "cleanup"
     assert result.data.content == "Merhaba"
     assert json.loads(target.read_bytes()) == result.model_dump(mode="json")
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+    if body_closes is not None:
+        assert body_closes == ["close"]
+
+
+@pytest.mark.parametrize("streaming", [False, True])
+@pytest.mark.parametrize("phase", ["read", "close"])
+def test_response_failure_requires_framing_and_valid_body(
+    certificates, monkeypatch, profile, tmp_path, streaming, phase
+):
+    target = tmp_path / "verified.json"
+    observed = fail_post_body(monkeypatch, phase)
+
+    async def collect():
+        async with api.chat_stream(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile, result_out=target
+        ) as stream:
+            return [item async for item in stream]
+
+    if streaming:
+        body = sse_delta("Merhaba", finish="stop")
+        if phase == "read":
+            body += b"data: [DONE]\n\n"
+        with sse_rig(certificates, monkeypatch, sse_reply(body)) as server:
+            records = asyncio.run(collect())
+        assert [item.event for item in records] == ["delta", "error"]
+        assert records[-1].payload.code == "stream_interrupted"
+        assert records[-1].payload.details.request_id == "sse-id"
+    else:
+        body = completion() if phase == "read" else completion(choices=[])
+        with rig(certificates, monkeypatch, reply(body, request_id="cleanup")) as server:
+            with pytest.raises(YorungeError) as error:
+                api.chat(
+                    MODEL,
+                    "test",
+                    max_tokens=16,
+                    allow_unpriced=True,
+                    config=profile,
+                    result_out=target,
+                )
+        assert error.value.code == "inference_uncertain"
+        assert error.value.envelope()["details"] == {"request_id": "cleanup"}
+    assert observed == [phase]
+    assert not target.exists()
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
 
 
@@ -633,8 +718,9 @@ def test_stream_cli_ndjson_keeps_v2_and_usage_for_split_frames(
 
 @pytest.mark.parametrize("streaming", [False, True])
 @pytest.mark.parametrize("committed", [False, True])
+@pytest.mark.parametrize("output", ["json", "ndjson"])
 def test_cli_terminal_stays_single_through_stdout_interrupt(
-    certificates, monkeypatch, profile, tmp_path, capsys, streaming, committed
+    certificates, monkeypatch, profile, tmp_path, capsys, streaming, committed, output
 ):
     prompt = tmp_path / "prompt.txt"
     prompt.write_text("test", encoding="utf-8")
@@ -649,7 +735,7 @@ def test_cli_terminal_stays_single_through_stdout_interrupt(
     def interrupt_before_commit(message, sink):
         write_utf8(message, sink)
         encoded = message.encode("utf-8") if isinstance(message, str) else message
-        if b'"event":"result"' in encoded:
+        if output == "json" or b'"event":"result"' in encoded:
             signal.raise_signal(signal.SIGINT)
 
     if committed:
@@ -669,7 +755,7 @@ def test_cli_terminal_stays_single_through_stdout_interrupt(
         "--prompt-file",
         str(prompt),
         "--output",
-        "ndjson",
+        output,
     ]
     if streaming:
         args.append("--stream")
@@ -684,8 +770,13 @@ def test_cli_terminal_stays_single_through_stdout_interrupt(
         assert captured.err == ""
     else:
         assert json.loads(captured.err)["code"] == "inference_cancelled"
-    kinds = [json.loads(line)["event"] for line in captured.out.splitlines()]
-    assert kinds == (["delta", "delta", "result"] if streaming else ["result"])
+    if output == "json":
+        assert json.loads(captured.out)["data"]["content"] == (
+            "önce sonra" if streaming else "Merhaba"
+        )
+    else:
+        kinds = [json.loads(line)["event"] for line in captured.out.splitlines()]
+        assert kinds == (["delta", "delta", "result"] if streaming else ["result"])
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
 
 
@@ -907,8 +998,9 @@ def test_foreign_task_cannot_close_owned_sse(certificates, monkeypatch, profile)
             MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
         ) as stream:
             assert (await anext(stream)).event == "delta"
+            foreign_close = asyncio.create_task(stream.__aexit__(None, None, None))
             with pytest.raises(YorungeError) as error:
-                await asyncio.create_task(stream.__aexit__(None, None, None))
+                await foreign_close
             assert error.value.code == "invalid_request"
             assert (await anext(stream)).event == "result"
 
@@ -948,8 +1040,9 @@ def test_sse_ignored_fields_are_still_secret_checked(kind):
     from yorunge.domain.credentials import SecretValue
 
     frames = SseFrames(SecretValue(KEY))
+    records = frames.feed(kind + b" " + KEY.encode() + b"\n\n")
     with pytest.raises(YorungeError) as error:
-        list(frames.feed(kind + b" " + KEY.encode() + b"\n\n"))
+        next(records)
     assert error.value.code == "invalid_response"
 
 
@@ -966,13 +1059,14 @@ def test_sse_truncation_after_invisible_record_is_a_stream_interruption(
         async with api.chat_stream(
             MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
         ) as stream:
-            await anext(stream)
+            with pytest.raises(YorungeError) as error:
+                await anext(stream)
+        return error.value
 
     with sse_rig(certificates, monkeypatch, wire) as server:
-        with pytest.raises(YorungeError) as error:
-            asyncio.run(read())
-    assert error.value.code == "stream_interrupted"
-    assert error.value.envelope()["details"] == {"request_id": "sse-id"}
+        error = asyncio.run(read())
+    assert error.code == "stream_interrupted"
+    assert error.envelope()["details"] == {"request_id": "sse-id"}
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
 
 
@@ -1130,7 +1224,8 @@ def test_qwen_embedding_width_fits_bounded_json_result(certificates, monkeypatch
         data = api.embed(
             MODEL, [f"item {i}" for i in range(count)], allow_unpriced=True, config=profile
         ).data
-    assert len(data.vectors) == count and data.dimension == width
+    assert len(data.vectors) == count
+    assert data.dimension == width
     assert data.vectors[-1].index == count - 1
     assert data.vectors[-1].values == (0.5,) * width
 

@@ -25,6 +25,7 @@ import httpx
 
 from yorunge.application.http_transport import (
     CHUNK_SIZE,
+    HttpBodyCleanupFailure,
     HttpRequest,
     HttpResponseFailure,
     HttpStatusFailure,
@@ -161,12 +162,33 @@ class _Response:
         return _Chunks(self)
 
 
+class _BodyStream(httpx.AsyncByteStream):
+    def __init__(self, stream: httpx.AsyncByteStream) -> None:
+        self._stream = stream
+        self.exhausted = False
+
+    async def __aiter__(self) -> AsyncIterator[bytes]:
+        async for chunk in self._stream:
+            yield chunk
+        self.exhausted = True
+
+    async def aclose(self) -> None:
+        await self._stream.aclose()
+
+
 class _Chunks(AsyncIterator[bytes]):
     def __init__(self, response: _Response) -> None:
         self._response = response
+        raw = response._raw_response
+        self._body: _BodyStream | None = None
+        if isinstance(raw.stream, httpx.AsyncByteStream):
+            # HTTPX closes the response before aiter_raw() reports EOF. Record
+            # normal exhaustion first so a close failure stays distinct from a short body.
+            self._body = _BodyStream(raw.stream)
+            raw.stream = self._body
         # HTTPX's fixed-size chunker aggregates small reads until CHUNK_SIZE or
         # EOF. Preserve their latency, splitting only already available bytes.
-        self._raw = response._raw_response.aiter_raw()
+        self._raw = raw.aiter_raw()
         self._pending = b""
         self._size = 0
 
@@ -195,6 +217,8 @@ class _Chunks(AsyncIterator[bytes]):
             failure = "transport_timeout"
         except (httpx.HTTPError, OSError):
             failure = "transport_failed"
+        if failure == "transport_failed" and self._body is not None and self._body.exhausted:
+            raise HttpBodyCleanupFailure()
         if failure is not None:
             raise YorungeError(failure)
         assert chunk is not None
