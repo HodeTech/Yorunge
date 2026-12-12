@@ -3884,6 +3884,195 @@ Gzip dosyaları Git checkout'unda tutulur; sdist/wheel içine girmez.
 **Yerel arşiv:** `raw/p02-3-ci43288189915-macos311-installation.json.gz`.
 **Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "69efc8d465078257257d6494e15fda0e360b01e2"}`.
 
+## p02-3-ci43306056720-linux311-download
+
+**Tür:** `download-budget`.
+**Özgün JSON SHA-256:** `afa2c241f2ae6b35c89abdc946f9a32c34f79d2447b7e4cec34187f528985e79`.
+**Yerel arşiv:** `raw/p02-3-ci43306056720-linux311-download.json.gz`.
+**Özet:** `{"accepted": true, "cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 131072}, "kind": "download-budget", "max_elapsed_seconds": 15.426955800000542, "max_extra_rss_upper_bound_bytes": 1441792, "partial": false, "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306056720-linux311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `58d8c9eb6b81100cc5e69281381dcd81698fdc7f85c9be5e139cf4de0fb29da8`.
+**Yerel arşiv:** `raw/p02-3-ci43306056720-linux311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306056720-linux311-startup-baseline-selection
+
+**Tür:** `startup_baseline_selection`.
+**Özgün JSON SHA-256:** `7cb4f086ffea6dba9f615246f1c26df30aa43e6a90b96e49d13ac44b64352478`.
+**Yerel arşiv:** `raw/p02-3-ci43306056720-linux311-startup-baseline-selection.json.gz`.
+**Özet:** `{"complete": true, "diagnostic_only": true, "effective_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2", "kind": "startup_baseline_selection", "mode": "pinned_runtime", "pinned_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2", "report_sha256": "8045bea2314a1a1e423173e394b65ce0b5dd5e75e924b676b7e88358f30ce1e3", "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306056720-linux311-startup-diagnostic
+
+**Tür:** `startup_ci_diagnostic`.
+**Özgün JSON SHA-256:** `e62c434c4d43d45c424c0157e597980a52d30517f8c3af2f0885220cc11c1fa5`.
+**Yerel arşiv:** `raw/p02-3-ci43306056720-linux311-startup-diagnostic.json.gz`.
+**Özet:** `{"ci_classification_accepted": true, "diagnostic_only": true, "kind": "startup_ci_diagnostic", "outcome": "diagnostic_budget_exceeded", "p95_ms": {"baseline/cache": 238.2132590000765, "baseline/context": 135.52925400017557, "baseline/help": 35.72889499992016, "baseline/version": 33.29709700028616, "candidate/cache": 262.45407899932616, "candidate/context": 147.28183500028535, "candidate/help": 38.48482100056572, "candidate/version": 33.54347799995594}, "passed": false, "reason": "validated", "report_sha256": "8045bea2314a1a1e423173e394b65ce0b5dd5e75e924b676b7e88358f30ce1e3", "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/43306056720", "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306056720-linux311-startup
+
+**Tür:** `startup_evidence`.
+**Özgün JSON SHA-256:** `8045bea2314a1a1e423173e394b65ce0b5dd5e75e924b676b7e88358f30ce1e3`.
+**Yerel arşiv:** `raw/p02-3-ci43306056720-linux311-startup.json.gz`.
+**Özet:** `{"diagnostic_only": false, "kind": "startup_evidence", "measurements": {"baseline/cache": {"budget_ms": 200.0, "p95_ms": 238.2132590000765, "passed": false, "samples": 30}, "baseline/context": {"budget_ms": 200.0, "p95_ms": 135.52925400017557, "passed": true, "samples": 30}, "baseline/help": {"budget_ms": 500.0, "p95_ms": 35.72889499992016, "passed": true, "samples": 30}, "baseline/version": {"budget_ms": 500.0, "p95_ms": 33.29709700028616, "passed": true, "samples": 30}, "candidate/cache": {"budget_ms": 200.0, "p95_ms": 262.45407899932616, "passed": false, "samples": 30}, "candidate/context": {"budget_ms": 200.0, "p95_ms": 147.28183500028535, "passed": true, "samples": 30}, "candidate/help": {"budget_ms": 500.0, "p95_ms": 38.48482100056572, "passed": true, "samples": 30}, "candidate/version": {"budget_ms": 500.0, "p95_ms": 33.54347799995594, "passed": true, "samples": 30}}, "outcome": "diagnostic_budget_exceeded", "passed": false, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306056720-linux311-stream
+
+**Tür:** `raw_stream_budget_v2`.
+**Özgün JSON SHA-256:** `01f973840a0664c2811edd7ce2c311d97cc5c8d5473f696fcea28324ebd8f1ca`.
+**Yerel arşiv:** `raw/p02-3-ci43306056720-linux311-stream.json.gz`.
+**Özet:** `{"diagnostic_only": false, "installed_source_matches": true, "kind": "raw_stream_budget_v2", "measurements": {"1024MiB": {"baseline_rss_bytes": 44920832, "chunk_count": 65536, "connection_count": 1, "elapsed_seconds": 2.9777076979999038, "extra_rss_lower_bound_bytes": 524288, "extra_rss_upper_bound_bytes": 524288, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 45445120, "pretransfer_peak_rss_bytes": 44920832, "received_bytes": 1073741824}, "16MiB": {"baseline_rss_bytes": 50843648, "chunk_count": 1024, "connection_count": 1, "elapsed_seconds": 0.04955778600015037, "extra_rss_lower_bound_bytes": 0, "extra_rss_upper_bound_bytes": 126976, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 50970624, "pretransfer_peak_rss_bytes": 50970624, "received_bytes": 16777216}, "256MiB": {"baseline_rss_bytes": 45170688, "chunk_count": 16384, "connection_count": 1, "elapsed_seconds": 0.7494097360004162, "extra_rss_lower_bound_bytes": 655360, "extra_rss_upper_bound_bytes": 655360, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 45826048, "pretransfer_peak_rss_bytes": 45170688, "received_bytes": 268435456}}, "passed": true, "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup", "rss_baseline_source": "linux.proc_self_stat.rss_pages", "rss_interval": "new_high_water_exact_else_zero_to_upper", "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2", "rss_native_unit": "KiB", "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss", "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation", "size_growth_acceptance": {"lower_bound_bytes": [0, 655360, 524288], "method": "max_cross_size_upper_minus_lower", "passed": true, "size_bytes": [16777216, 268435456, 1073741824], "span_upper_bound_bytes": 655360, "upper_bound_bytes": [126976, 655360, 524288]}, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2", "source_unchanged_during_measurement": true}`.
+
+## p02-3-ci43306056720-linux311-upload
+
+**Tür:** `upload-budget`.
+**Özgün JSON SHA-256:** `7932c28512e0fd784ac9677394e7ae17e37f461ddbb41e535608d2e3df1c495d`.
+**Yerel arşiv:** `raw/p02-3-ci43306056720-linux311-upload.json.gz`.
+**Özet:** `{"cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 1048576}, "kind": "upload-budget", "max_elapsed_seconds": 119.7267711049999, "max_extra_rss_upper_bound_bytes": 3842048, "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306056720-linux314-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `3b01c821b473c44374001164e81b760d333af60b093ac1a02f3ff443a1f2ff12`.
+**Yerel arşiv:** `raw/p02-3-ci43306056720-linux314-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306056720-macos311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `09fc165c6f01b5ecb4393b16df2ae9d19e02ec60a2118cd5ea2a157e6b2c832c`.
+**Yerel arşiv:** `raw/p02-3-ci43306056720-macos311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306297045-linux311-download
+
+**Tür:** `download-budget`.
+**Özgün JSON SHA-256:** `370b14a1facbe35c879875e33e7affbee1ac755eb3f33662a362c2b0bbce4e7a`.
+**Yerel arşiv:** `raw/p02-3-ci43306297045-linux311-download.json.gz`.
+**Özet:** `{"accepted": true, "cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 0}, "kind": "download-budget", "max_elapsed_seconds": 10.043339381999886, "max_extra_rss_upper_bound_bytes": 1339392, "partial": false, "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306297045-linux311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `58d8c9eb6b81100cc5e69281381dcd81698fdc7f85c9be5e139cf4de0fb29da8`.
+**Yerel arşiv:** `raw/p02-3-ci43306297045-linux311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306297045-linux311-startup-baseline-selection
+
+**Tür:** `startup_baseline_selection`.
+**Özgün JSON SHA-256:** `dd0b9df65a8f1bea1610434d8a62c37561e9810b527c049771225435ee3362de`.
+**Yerel arşiv:** `raw/p02-3-ci43306297045-linux311-startup-baseline-selection.json.gz`.
+**Özet:** `{"complete": true, "diagnostic_only": true, "effective_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2", "kind": "startup_baseline_selection", "mode": "pinned_runtime", "pinned_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2", "report_sha256": "edeefc33e9b428cbffe426134c6c56f88189afaa46a2ffebe9ce136078cf03b5", "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306297045-linux311-startup-diagnostic
+
+**Tür:** `startup_ci_diagnostic`.
+**Özgün JSON SHA-256:** `76a0d4a89bedd4d18a53e9b5b364afc1f7cf22a8085f3c822e67e50a34c2d336`.
+**Yerel arşiv:** `raw/p02-3-ci43306297045-linux311-startup-diagnostic.json.gz`.
+**Özet:** `{"ci_classification_accepted": true, "diagnostic_only": true, "kind": "startup_ci_diagnostic", "outcome": "passed", "p95_ms": {"baseline/cache": 148.6617830000796, "baseline/context": 107.31033100000786, "baseline/help": 26.684900999953243, "baseline/version": 25.864410999929532, "candidate/cache": 149.83434699979625, "candidate/context": 107.57033299978502, "candidate/help": 26.540413000020635, "candidate/version": 26.24115999969945}, "passed": true, "reason": "validated", "report_sha256": "edeefc33e9b428cbffe426134c6c56f88189afaa46a2ffebe9ce136078cf03b5", "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/43306297045", "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306297045-linux311-startup
+
+**Tür:** `startup_evidence`.
+**Özgün JSON SHA-256:** `edeefc33e9b428cbffe426134c6c56f88189afaa46a2ffebe9ce136078cf03b5`.
+**Yerel arşiv:** `raw/p02-3-ci43306297045-linux311-startup.json.gz`.
+**Özet:** `{"diagnostic_only": false, "kind": "startup_evidence", "measurements": {"baseline/cache": {"budget_ms": 200.0, "p95_ms": 148.6617830000796, "passed": true, "samples": 30}, "baseline/context": {"budget_ms": 200.0, "p95_ms": 107.31033100000786, "passed": true, "samples": 30}, "baseline/help": {"budget_ms": 500.0, "p95_ms": 26.684900999953243, "passed": true, "samples": 30}, "baseline/version": {"budget_ms": 500.0, "p95_ms": 25.864410999929532, "passed": true, "samples": 30}, "candidate/cache": {"budget_ms": 200.0, "p95_ms": 149.83434699979625, "passed": true, "samples": 30}, "candidate/context": {"budget_ms": 200.0, "p95_ms": 107.57033299978502, "passed": true, "samples": 30}, "candidate/help": {"budget_ms": 500.0, "p95_ms": 26.540413000020635, "passed": true, "samples": 30}, "candidate/version": {"budget_ms": 500.0, "p95_ms": 26.24115999969945, "passed": true, "samples": 30}}, "outcome": "passed", "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306297045-linux311-stream
+
+**Tür:** `raw_stream_budget_v2`.
+**Özgün JSON SHA-256:** `752350179199f13446b17b709a8f9511fd0b539ad356d655942c934140c08898`.
+**Yerel arşiv:** `raw/p02-3-ci43306297045-linux311-stream.json.gz`.
+**Özet:** `{"diagnostic_only": false, "installed_source_matches": true, "kind": "raw_stream_budget_v2", "measurements": {"1024MiB": {"baseline_rss_bytes": 45568000, "chunk_count": 65536, "connection_count": 1, "elapsed_seconds": 2.320426618000056, "extra_rss_lower_bound_bytes": 524288, "extra_rss_upper_bound_bytes": 524288, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 46092288, "pretransfer_peak_rss_bytes": 45568000, "received_bytes": 1073741824}, "16MiB": {"baseline_rss_bytes": 51003392, "chunk_count": 1024, "connection_count": 1, "elapsed_seconds": 0.03573061299994151, "extra_rss_lower_bound_bytes": 0, "extra_rss_upper_bound_bytes": 135168, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 51138560, "pretransfer_peak_rss_bytes": 51138560, "received_bytes": 16777216}, "256MiB": {"baseline_rss_bytes": 45473792, "chunk_count": 16384, "connection_count": 1, "elapsed_seconds": 0.5367324449998705, "extra_rss_lower_bound_bytes": 655360, "extra_rss_upper_bound_bytes": 655360, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 46129152, "pretransfer_peak_rss_bytes": 45473792, "received_bytes": 268435456}}, "passed": true, "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup", "rss_baseline_source": "linux.proc_self_stat.rss_pages", "rss_interval": "new_high_water_exact_else_zero_to_upper", "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2", "rss_native_unit": "KiB", "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss", "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation", "size_growth_acceptance": {"lower_bound_bytes": [0, 655360, 524288], "method": "max_cross_size_upper_minus_lower", "passed": true, "size_bytes": [16777216, 268435456, 1073741824], "span_upper_bound_bytes": 655360, "upper_bound_bytes": [135168, 655360, 524288]}, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2", "source_unchanged_during_measurement": true}`.
+
+## p02-3-ci43306297045-linux311-upload
+
+**Tür:** `upload-budget`.
+**Özgün JSON SHA-256:** `7b3af6f2cfcb75ae117e5ab8a31a3b1111c18c4b9f97a96deac5fe30c6181aa0`.
+**Yerel arşiv:** `raw/p02-3-ci43306297045-linux311-upload.json.gz`.
+**Özet:** `{"cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 393216}, "kind": "upload-budget", "max_elapsed_seconds": 62.53236772299988, "max_extra_rss_upper_bound_bytes": 4587520, "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306297045-linux314-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `3b01c821b473c44374001164e81b760d333af60b093ac1a02f3ff443a1f2ff12`.
+**Yerel arşiv:** `raw/p02-3-ci43306297045-linux314-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43306297045-macos311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `09fc165c6f01b5ecb4393b16df2ae9d19e02ec60a2118cd5ea2a157e6b2c832c`.
+**Yerel arşiv:** `raw/p02-3-ci43306297045-macos311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2"}`.
+
+## p02-3-ci43417913536-linux311-download
+
+**Tür:** `download-budget`.
+**Özgün JSON SHA-256:** `913175623afb64691d1435c1d5de7f6500373b4fb3dddbe073451f7361f7fa41`.
+**Yerel arşiv:** `raw/p02-3-ci43417913536-linux311-download.json.gz`.
+**Özet:** `{"accepted": true, "cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 131072}, "kind": "download-budget", "max_elapsed_seconds": 11.756559074000506, "max_extra_rss_upper_bound_bytes": 1441792, "partial": false, "passed": true, "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c"}`.
+
+## p02-3-ci43417913536-linux311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `de2351ced606a7bd13952244ecb3a64d2c4594b2156e74d842d6e919d629c2a5`.
+**Yerel arşiv:** `raw/p02-3-ci43417913536-linux311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c"}`.
+
+## p02-3-ci43417913536-linux311-startup-baseline-selection
+
+**Tür:** `startup_baseline_selection`.
+**Özgün JSON SHA-256:** `993b4a03c1e1640c43a884aa2f57b29104e218c33bdb99d0b607ac1811b1263f`.
+**Yerel arşiv:** `raw/p02-3-ci43417913536-linux311-startup-baseline-selection.json.gz`.
+**Özet:** `{"complete": true, "diagnostic_only": true, "effective_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2", "kind": "startup_baseline_selection", "mode": "pinned_runtime", "pinned_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2", "report_sha256": "23e0122e85b30c26c0db7e9cf42a31bb58ba6bdd4d4903526ee99a6fb7f6d60f", "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c"}`.
+
+## p02-3-ci43417913536-linux311-startup-diagnostic
+
+**Tür:** `startup_ci_diagnostic`.
+**Özgün JSON SHA-256:** `e0fba059b5612c0240df15c1b9368a61a3ccb6f6e2677e66d522d8932e3d93ab`.
+**Yerel arşiv:** `raw/p02-3-ci43417913536-linux311-startup-diagnostic.json.gz`.
+**Özet:** `{"ci_classification_accepted": true, "diagnostic_only": true, "kind": "startup_ci_diagnostic", "outcome": "diagnostic_budget_exceeded", "p95_ms": {"baseline/cache": 213.74930299998596, "baseline/context": 163.46143900000243, "baseline/help": 38.74005799980296, "baseline/version": 37.92171999975835, "candidate/cache": 213.23915499988289, "candidate/context": 163.2390560002932, "candidate/help": 38.463199000034365, "candidate/version": 37.396243999864964}, "passed": false, "reason": "validated", "report_sha256": "23e0122e85b30c26c0db7e9cf42a31bb58ba6bdd4d4903526ee99a6fb7f6d60f", "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/43417913536", "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c"}`.
+
+## p02-3-ci43417913536-linux311-startup
+
+**Tür:** `startup_evidence`.
+**Özgün JSON SHA-256:** `23e0122e85b30c26c0db7e9cf42a31bb58ba6bdd4d4903526ee99a6fb7f6d60f`.
+**Yerel arşiv:** `raw/p02-3-ci43417913536-linux311-startup.json.gz`.
+**Özet:** `{"diagnostic_only": false, "kind": "startup_evidence", "measurements": {"baseline/cache": {"budget_ms": 200.0, "p95_ms": 213.74930299998596, "passed": false, "samples": 30}, "baseline/context": {"budget_ms": 200.0, "p95_ms": 163.46143900000243, "passed": true, "samples": 30}, "baseline/help": {"budget_ms": 500.0, "p95_ms": 38.74005799980296, "passed": true, "samples": 30}, "baseline/version": {"budget_ms": 500.0, "p95_ms": 37.92171999975835, "passed": true, "samples": 30}, "candidate/cache": {"budget_ms": 200.0, "p95_ms": 213.23915499988289, "passed": false, "samples": 30}, "candidate/context": {"budget_ms": 200.0, "p95_ms": 163.2390560002932, "passed": true, "samples": 30}, "candidate/help": {"budget_ms": 500.0, "p95_ms": 38.463199000034365, "passed": true, "samples": 30}, "candidate/version": {"budget_ms": 500.0, "p95_ms": 37.396243999864964, "passed": true, "samples": 30}}, "outcome": "diagnostic_budget_exceeded", "passed": false, "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c"}`.
+
+## p02-3-ci43417913536-linux311-stream
+
+**Tür:** `raw_stream_budget_v2`.
+**Özgün JSON SHA-256:** `36270d05f2a3b78dbb5ed38254696b09a940d1f235f2211ad609c8a7567412e0`.
+**Yerel arşiv:** `raw/p02-3-ci43417913536-linux311-stream.json.gz`.
+**Özet:** `{"diagnostic_only": false, "installed_source_matches": true, "kind": "raw_stream_budget_v2", "measurements": {"1024MiB": {"baseline_rss_bytes": 44634112, "chunk_count": 65536, "connection_count": 1, "elapsed_seconds": 5.033376483000211, "extra_rss_lower_bound_bytes": 655360, "extra_rss_upper_bound_bytes": 655360, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 45289472, "pretransfer_peak_rss_bytes": 44634112, "received_bytes": 1073741824}, "16MiB": {"baseline_rss_bytes": 50241536, "chunk_count": 1024, "connection_count": 1, "elapsed_seconds": 0.07989526100027433, "extra_rss_lower_bound_bytes": 0, "extra_rss_upper_bound_bytes": 405504, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 50647040, "pretransfer_peak_rss_bytes": 50647040, "received_bytes": 16777216}, "256MiB": {"baseline_rss_bytes": 44630016, "chunk_count": 16384, "connection_count": 1, "elapsed_seconds": 1.2658381090000148, "extra_rss_lower_bound_bytes": 655360, "extra_rss_upper_bound_bytes": 655360, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 45285376, "pretransfer_peak_rss_bytes": 44630016, "received_bytes": 268435456}}, "passed": true, "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup", "rss_baseline_source": "linux.proc_self_stat.rss_pages", "rss_interval": "new_high_water_exact_else_zero_to_upper", "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2", "rss_native_unit": "KiB", "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss", "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation", "size_growth_acceptance": {"lower_bound_bytes": [0, 655360, 655360], "method": "max_cross_size_upper_minus_lower", "passed": true, "size_bytes": [16777216, 268435456, 1073741824], "span_upper_bound_bytes": 655360, "upper_bound_bytes": [405504, 655360, 655360]}, "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c", "source_unchanged_during_measurement": true}`.
+
+## p02-3-ci43417913536-linux311-upload
+
+**Tür:** `upload-budget`.
+**Özgün JSON SHA-256:** `59f0192767e06ca4dff5e400b467eb1437c653cbf1a6c277d6b7f43144d38b9d`.
+**Yerel arşiv:** `raw/p02-3-ci43417913536-linux311-upload.json.gz`.
+**Özet:** `{"cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 786432}, "kind": "upload-budget", "max_elapsed_seconds": 106.73626833100025, "max_extra_rss_upper_bound_bytes": 3981312, "passed": true, "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c"}`.
+
+## p02-3-ci43417913536-linux314-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `d6bfb072e821504f629047c0465ff9e4e8f557ab07e623399110f870aa659054`.
+**Yerel arşiv:** `raw/p02-3-ci43417913536-linux314-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c"}`.
+
+## p02-3-ci43417913536-macos311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `23b67d6de87e49ef46ee370f36f4ecf723b7bb11472d79a84d6e507041767990`.
+**Yerel arşiv:** `raw/p02-3-ci43417913536-macos311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c"}`.
+
 ## p02-3-native1-conditions
 
 **Tür:** `diagnostic`.
@@ -4541,6 +4730,216 @@ Gzip dosyaları Git checkout'unda tutulur; sdist/wheel içine girmez.
 **Özgün JSON SHA-256:** `3ba720cd8fa19b53ed5c9bdb2178499c4554ed5bde5959cace6df7937301a39a`.
 **Yerel arşiv:** `raw/p02-3-reference-upload-9.json.gz`.
 **Özet:** `{"cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 1179648}, "kind": "upload-budget", "max_elapsed_seconds": 63.30283970801975, "max_extra_rss_upper_bound_bytes": 4538368, "passed": true, "source_commit": "20a6b46815635ed9f0bd6f801d2e075eeff2ebcc"}`.
+
+## p02-4-ci44839917767-linux311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `75975b70ef251398eb3421bcf291850b0ab80df3f3a1d259ba4cd2c2463f1b1e`.
+**Yerel arşiv:** `raw/p02-4-ci44839917767-linux311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44839917767-linux311-startup-baseline-selection
+
+**Tür:** `startup_baseline_selection`.
+**Özgün JSON SHA-256:** `4f9700ff13d4b58cdb4f44640834e72335be512f2a79e769d90dbca2bfd38d8b`.
+**Yerel arşiv:** `raw/p02-4-ci44839917767-linux311-startup-baseline-selection.json.gz`.
+**Özet:** `{"complete": true, "diagnostic_only": true, "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e", "kind": "startup_baseline_selection", "mode": "pinned_runtime", "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e", "report_sha256": "1919388e94a262940cd197ce73ac124ca7e8c0cd1078e238fc536b0ecad0eb2e", "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44839917767-linux311-startup-diagnostic
+
+**Tür:** `startup_ci_diagnostic`.
+**Özgün JSON SHA-256:** `238ea8620eb5bae24c3092d0eeb39f917a50293ed248b5a8b98308dffd917753`.
+**Yerel arşiv:** `raw/p02-4-ci44839917767-linux311-startup-diagnostic.json.gz`.
+**Özet:** `{"ci_classification_accepted": true, "diagnostic_only": true, "kind": "startup_ci_diagnostic", "outcome": "diagnostic_budget_exceeded", "p95_ms": {"baseline/cache": 219.67285599998831, "baseline/context": 169.09499899998082, "baseline/help": 40.008264999869425, "baseline/version": 39.997782999989795, "candidate/cache": 220.00629600006505, "candidate/context": 169.18959199983874, "candidate/help": 40.04426999995303, "candidate/version": 40.15152099987063}, "passed": false, "reason": "validated", "report_sha256": "1919388e94a262940cd197ce73ac124ca7e8c0cd1078e238fc536b0ecad0eb2e", "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44839917767", "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44839917767-linux311-startup
+
+**Tür:** `startup_evidence`.
+**Özgün JSON SHA-256:** `1919388e94a262940cd197ce73ac124ca7e8c0cd1078e238fc536b0ecad0eb2e`.
+**Yerel arşiv:** `raw/p02-4-ci44839917767-linux311-startup.json.gz`.
+**Özet:** `{"diagnostic_only": false, "kind": "startup_evidence", "measurements": {"baseline/cache": {"budget_ms": 200.0, "p95_ms": 219.67285599998831, "passed": false, "samples": 30}, "baseline/context": {"budget_ms": 200.0, "p95_ms": 169.09499899998082, "passed": true, "samples": 30}, "baseline/help": {"budget_ms": 500.0, "p95_ms": 40.008264999869425, "passed": true, "samples": 30}, "baseline/version": {"budget_ms": 500.0, "p95_ms": 39.997782999989795, "passed": true, "samples": 30}, "candidate/cache": {"budget_ms": 200.0, "p95_ms": 220.00629600006505, "passed": false, "samples": 30}, "candidate/context": {"budget_ms": 200.0, "p95_ms": 169.18959199983874, "passed": true, "samples": 30}, "candidate/help": {"budget_ms": 500.0, "p95_ms": 40.04426999995303, "passed": true, "samples": 30}, "candidate/version": {"budget_ms": 500.0, "p95_ms": 40.15152099987063, "passed": true, "samples": 30}}, "outcome": "diagnostic_budget_exceeded", "passed": false, "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44839917767-linux314-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `bc5650f30e963f3e3d3d74d91f294cc82ebdd6cf405fe679ebc69546eebcda53`.
+**Yerel arşiv:** `raw/p02-4-ci44839917767-linux314-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44839917767-macos311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `84847b9c087a42bb003ec1c1cdcc3e3de1ac6395da8132cd84203e7ad3537764`.
+**Yerel arşiv:** `raw/p02-4-ci44839917767-macos311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44843638117-linux311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `76175b5e332b28ef4e0c7e35ec3b018af3df760b14ef50e444af7ff55090d1e9`.
+**Yerel arşiv:** `raw/p02-4-ci44843638117-linux311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44843638117-linux311-startup-baseline-selection
+
+**Tür:** `startup_baseline_selection`.
+**Özgün JSON SHA-256:** `d3871755f9fe7fc033b0ad484bb7639da044c0b02d3e87b2a198a66f1c70fef9`.
+**Yerel arşiv:** `raw/p02-4-ci44843638117-linux311-startup-baseline-selection.json.gz`.
+**Özet:** `{"complete": true, "diagnostic_only": true, "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e", "kind": "startup_baseline_selection", "mode": "pinned_runtime", "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e", "report_sha256": "0a2464856a1adf9d3aa649239e7566bf90c0c61098ed541902d153f1cad00c2f", "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44843638117-linux311-startup-diagnostic
+
+**Tür:** `startup_ci_diagnostic`.
+**Özgün JSON SHA-256:** `b59e3efa2e59fdae408477d1ceb0523e5a362d2460128f97f5ff34ee56391d1c`.
+**Yerel arşiv:** `raw/p02-4-ci44843638117-linux311-startup-diagnostic.json.gz`.
+**Özet:** `{"ci_classification_accepted": true, "diagnostic_only": true, "kind": "startup_ci_diagnostic", "outcome": "passed", "p95_ms": {"baseline/cache": 154.56256599986773, "baseline/context": 119.92043600002944, "baseline/help": 28.09150000007321, "baseline/version": 27.03920399994786, "candidate/cache": 155.21049099993434, "candidate/context": 120.08442900014415, "candidate/help": 28.355963999956657, "candidate/version": 27.0060719999492}, "passed": true, "reason": "validated", "report_sha256": "0a2464856a1adf9d3aa649239e7566bf90c0c61098ed541902d153f1cad00c2f", "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44843638117", "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44843638117-linux311-startup
+
+**Tür:** `startup_evidence`.
+**Özgün JSON SHA-256:** `0a2464856a1adf9d3aa649239e7566bf90c0c61098ed541902d153f1cad00c2f`.
+**Yerel arşiv:** `raw/p02-4-ci44843638117-linux311-startup.json.gz`.
+**Özet:** `{"diagnostic_only": false, "kind": "startup_evidence", "measurements": {"baseline/cache": {"budget_ms": 200.0, "p95_ms": 154.56256599986773, "passed": true, "samples": 30}, "baseline/context": {"budget_ms": 200.0, "p95_ms": 119.92043600002944, "passed": true, "samples": 30}, "baseline/help": {"budget_ms": 500.0, "p95_ms": 28.09150000007321, "passed": true, "samples": 30}, "baseline/version": {"budget_ms": 500.0, "p95_ms": 27.03920399994786, "passed": true, "samples": 30}, "candidate/cache": {"budget_ms": 200.0, "p95_ms": 155.21049099993434, "passed": true, "samples": 30}, "candidate/context": {"budget_ms": 200.0, "p95_ms": 120.08442900014415, "passed": true, "samples": 30}, "candidate/help": {"budget_ms": 500.0, "p95_ms": 28.355963999956657, "passed": true, "samples": 30}, "candidate/version": {"budget_ms": 500.0, "p95_ms": 27.0060719999492, "passed": true, "samples": 30}}, "outcome": "passed", "passed": true, "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44843638117-linux314-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `d58fae93644e131f0c7205206a9a7ddba8c3787b57532cc2568cdab0016b2b69`.
+**Yerel arşiv:** `raw/p02-4-ci44843638117-linux314-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44843638117-macos311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `84847b9c087a42bb003ec1c1cdcc3e3de1ac6395da8132cd84203e7ad3537764`.
+**Yerel arşiv:** `raw/p02-4-ci44843638117-macos311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "941213d48a707f3c89a3560036834e0813f204bc"}`.
+
+## p02-4-ci44881290695-linux311-download
+
+**Tür:** `download-budget`.
+**Özgün JSON SHA-256:** `2303616a81fd385e693a0c6b0ce2bb438013df03791195b726ad8904704c3d88`.
+**Yerel arşiv:** `raw/p02-4-ci44881290695-linux311-download.json.gz`.
+**Özet:** `{"accepted": true, "cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 131072}, "kind": "download-budget", "max_elapsed_seconds": 6.4541733140001725, "max_extra_rss_upper_bound_bytes": 1478656, "partial": false, "passed": true, "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79"}`.
+
+## p02-4-ci44881290695-linux311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `601f1209719800f4a85a460cc5fae60b472dbd31cd23a9fe296eec384aed48b4`.
+**Yerel arşiv:** `raw/p02-4-ci44881290695-linux311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79"}`.
+
+## p02-4-ci44881290695-linux311-startup-baseline-selection
+
+**Tür:** `startup_baseline_selection`.
+**Özgün JSON SHA-256:** `7712ce1e18bc244db581c948d38405db1aad11f0b9255e179bdb87ece95d78f2`.
+**Yerel arşiv:** `raw/p02-4-ci44881290695-linux311-startup-baseline-selection.json.gz`.
+**Özet:** `{"complete": true, "diagnostic_only": true, "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e", "kind": "startup_baseline_selection", "mode": "pinned_runtime", "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e", "report_sha256": "df032d095d4001c2f97c8dfa76aa4ec82b5de852e784c7243cc17da833a555fc", "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79"}`.
+
+## p02-4-ci44881290695-linux311-startup-diagnostic
+
+**Tür:** `startup_ci_diagnostic`.
+**Özgün JSON SHA-256:** `f1dfb61860f8409d947da5007e24c4f0d6ae5169481f802b0b3da24bb65157b8`.
+**Yerel arşiv:** `raw/p02-4-ci44881290695-linux311-startup-diagnostic.json.gz`.
+**Özet:** `{"ci_classification_accepted": true, "diagnostic_only": true, "kind": "startup_ci_diagnostic", "outcome": "passed", "p95_ms": {"baseline/cache": 145.76431099999354, "baseline/context": 111.49391499998274, "baseline/help": 26.081266999881336, "baseline/version": 25.534807999974873, "candidate/cache": 144.52407399994627, "candidate/context": 111.47052699993765, "candidate/help": 26.05811300009009, "candidate/version": 25.40145699981622}, "passed": true, "reason": "validated", "report_sha256": "df032d095d4001c2f97c8dfa76aa4ec82b5de852e784c7243cc17da833a555fc", "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44881290695", "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79"}`.
+
+## p02-4-ci44881290695-linux311-startup
+
+**Tür:** `startup_evidence`.
+**Özgün JSON SHA-256:** `df032d095d4001c2f97c8dfa76aa4ec82b5de852e784c7243cc17da833a555fc`.
+**Yerel arşiv:** `raw/p02-4-ci44881290695-linux311-startup.json.gz`.
+**Özet:** `{"diagnostic_only": false, "kind": "startup_evidence", "measurements": {"baseline/cache": {"budget_ms": 200.0, "p95_ms": 145.76431099999354, "passed": true, "samples": 30}, "baseline/context": {"budget_ms": 200.0, "p95_ms": 111.49391499998274, "passed": true, "samples": 30}, "baseline/help": {"budget_ms": 500.0, "p95_ms": 26.081266999881336, "passed": true, "samples": 30}, "baseline/version": {"budget_ms": 500.0, "p95_ms": 25.534807999974873, "passed": true, "samples": 30}, "candidate/cache": {"budget_ms": 200.0, "p95_ms": 144.52407399994627, "passed": true, "samples": 30}, "candidate/context": {"budget_ms": 200.0, "p95_ms": 111.47052699993765, "passed": true, "samples": 30}, "candidate/help": {"budget_ms": 500.0, "p95_ms": 26.05811300009009, "passed": true, "samples": 30}, "candidate/version": {"budget_ms": 500.0, "p95_ms": 25.40145699981622, "passed": true, "samples": 30}}, "outcome": "passed", "passed": true, "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79"}`.
+
+## p02-4-ci44881290695-linux311-stream
+
+**Tür:** `raw_stream_budget_v2`.
+**Özgün JSON SHA-256:** `0d700deee4315c47191e71967d408afaabd9288a3451bbd9d561b7c2677af12e`.
+**Yerel arşiv:** `raw/p02-4-ci44881290695-linux311-stream.json.gz`.
+**Özet:** `{"diagnostic_only": false, "installed_source_matches": true, "kind": "raw_stream_budget_v2", "measurements": {"1024MiB": {"baseline_rss_bytes": 45072384, "chunk_count": 65536, "connection_count": 1, "elapsed_seconds": 2.7953123730001153, "extra_rss_lower_bound_bytes": 524288, "extra_rss_upper_bound_bytes": 524288, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 45596672, "pretransfer_peak_rss_bytes": 45072384, "received_bytes": 1073741824}, "16MiB": {"baseline_rss_bytes": 50806784, "chunk_count": 1024, "connection_count": 1, "elapsed_seconds": 0.04962983599989457, "extra_rss_lower_bound_bytes": 0, "extra_rss_upper_bound_bytes": 266240, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 51073024, "pretransfer_peak_rss_bytes": 51073024, "received_bytes": 16777216}, "256MiB": {"baseline_rss_bytes": 45137920, "chunk_count": 16384, "connection_count": 1, "elapsed_seconds": 0.7001785930001461, "extra_rss_lower_bound_bytes": 655360, "extra_rss_upper_bound_bytes": 655360, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 45793280, "pretransfer_peak_rss_bytes": 45137920, "received_bytes": 268435456}}, "passed": true, "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup", "rss_baseline_source": "linux.proc_self_stat.rss_pages", "rss_interval": "new_high_water_exact_else_zero_to_upper", "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2", "rss_native_unit": "KiB", "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss", "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation", "size_growth_acceptance": {"lower_bound_bytes": [0, 655360, 524288], "method": "max_cross_size_upper_minus_lower", "passed": true, "size_bytes": [16777216, 268435456, 1073741824], "span_upper_bound_bytes": 655360, "upper_bound_bytes": [266240, 655360, 524288]}, "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79", "source_unchanged_during_measurement": true}`.
+
+## p02-4-ci44881290695-linux311-upload
+
+**Tür:** `upload-budget`.
+**Özgün JSON SHA-256:** `4bdc96e6178762884aa78df9eea97722785a2039401c02ff36847dee9240492d`.
+**Yerel arşiv:** `raw/p02-4-ci44881290695-linux311-upload.json.gz`.
+**Özet:** `{"cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 794624}, "kind": "upload-budget", "max_elapsed_seconds": 68.6764190639999, "max_extra_rss_upper_bound_bytes": 3821568, "passed": true, "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79"}`.
+
+## p02-4-ci44881290695-linux314-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `2ea314a5f8fd8729b9d0685929cb0a2d00d9f3082a5f61ad4a41a3d9ba047729`.
+**Yerel arşiv:** `raw/p02-4-ci44881290695-linux314-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79"}`.
+
+## p02-4-ci44881290695-macos311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `54114237f1fcf60612df93e5189ff0fd0e8407bc945fc8bc4e7cfd4e6fbd1599`.
+**Yerel arşiv:** `raw/p02-4-ci44881290695-macos311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79"}`.
+
+## p02-4-ci44894864098-linux311-download
+
+**Tür:** `download-budget`.
+**Özgün JSON SHA-256:** `457b1dbeae69546cd039bac367d9d4a19f078225810c641ee7cfe850c21f696f`.
+**Yerel arşiv:** `raw/p02-4-ci44894864098-linux311-download.json.gz`.
+**Özet:** `{"accepted": true, "cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 131072}, "kind": "download-budget", "max_elapsed_seconds": 10.25502036800026, "max_extra_rss_upper_bound_bytes": 1728512, "partial": false, "passed": true, "source_commit": "561fd23b760c19dba3a55190347e792f376d273a"}`.
+
+## p02-4-ci44894864098-linux311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `0104bd482709486d7ae4f3ed0ba39ededbe01a9c700cb894065e0440a6f329c1`.
+**Yerel arşiv:** `raw/p02-4-ci44894864098-linux311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "561fd23b760c19dba3a55190347e792f376d273a"}`.
+
+## p02-4-ci44894864098-linux311-startup-baseline-selection
+
+**Tür:** `startup_baseline_selection`.
+**Özgün JSON SHA-256:** `0592afd675ef32232c6e64fdf2529ccb1ab4e61349af0b270c37767d16fd6acb`.
+**Yerel arşiv:** `raw/p02-4-ci44894864098-linux311-startup-baseline-selection.json.gz`.
+**Özet:** `{"complete": true, "diagnostic_only": true, "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e", "kind": "startup_baseline_selection", "mode": "pinned_runtime", "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e", "report_sha256": "a60db7db635da29e6530dd5d7eb72fac9d9334bb1cacc59b6ac8de04873cd364", "source_commit": "561fd23b760c19dba3a55190347e792f376d273a"}`.
+
+## p02-4-ci44894864098-linux311-startup-diagnostic
+
+**Tür:** `startup_ci_diagnostic`.
+**Özgün JSON SHA-256:** `0563f62e8a9aa863a9b04c3595d7864e4ac849c7c2eb65dcac174a128a8eaec2`.
+**Yerel arşiv:** `raw/p02-4-ci44894864098-linux311-startup-diagnostic.json.gz`.
+**Özet:** `{"ci_classification_accepted": true, "diagnostic_only": true, "kind": "startup_ci_diagnostic", "outcome": "passed", "p95_ms": {"baseline/cache": 176.71491500004777, "baseline/context": 119.19593099992198, "baseline/help": 31.27482299987605, "baseline/version": 25.85286100020312, "candidate/cache": 155.57603999991443, "candidate/context": 125.30886800004737, "candidate/help": 31.13549799991233, "candidate/version": 25.83549199994195}, "passed": true, "reason": "validated", "report_sha256": "a60db7db635da29e6530dd5d7eb72fac9d9334bb1cacc59b6ac8de04873cd364", "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44894864098", "source_commit": "561fd23b760c19dba3a55190347e792f376d273a"}`.
+
+## p02-4-ci44894864098-linux311-startup
+
+**Tür:** `startup_evidence`.
+**Özgün JSON SHA-256:** `a60db7db635da29e6530dd5d7eb72fac9d9334bb1cacc59b6ac8de04873cd364`.
+**Yerel arşiv:** `raw/p02-4-ci44894864098-linux311-startup.json.gz`.
+**Özet:** `{"diagnostic_only": false, "kind": "startup_evidence", "measurements": {"baseline/cache": {"budget_ms": 200.0, "p95_ms": 176.71491500004777, "passed": true, "samples": 30}, "baseline/context": {"budget_ms": 200.0, "p95_ms": 119.19593099992198, "passed": true, "samples": 30}, "baseline/help": {"budget_ms": 500.0, "p95_ms": 31.27482299987605, "passed": true, "samples": 30}, "baseline/version": {"budget_ms": 500.0, "p95_ms": 25.85286100020312, "passed": true, "samples": 30}, "candidate/cache": {"budget_ms": 200.0, "p95_ms": 155.57603999991443, "passed": true, "samples": 30}, "candidate/context": {"budget_ms": 200.0, "p95_ms": 125.30886800004737, "passed": true, "samples": 30}, "candidate/help": {"budget_ms": 500.0, "p95_ms": 31.13549799991233, "passed": true, "samples": 30}, "candidate/version": {"budget_ms": 500.0, "p95_ms": 25.83549199994195, "passed": true, "samples": 30}}, "outcome": "passed", "passed": true, "source_commit": "561fd23b760c19dba3a55190347e792f376d273a"}`.
+
+## p02-4-ci44894864098-linux311-stream
+
+**Tür:** `raw_stream_budget_v2`.
+**Özgün JSON SHA-256:** `0496458d0ae18bae59aa0f0951b39e333252cb8dde2e0a638c5cae11dc622f93`.
+**Yerel arşiv:** `raw/p02-4-ci44894864098-linux311-stream.json.gz`.
+**Özet:** `{"diagnostic_only": false, "installed_source_matches": true, "kind": "raw_stream_budget_v2", "measurements": {"1024MiB": {"baseline_rss_bytes": 44990464, "chunk_count": 65536, "connection_count": 1, "elapsed_seconds": 2.7032179930001803, "extra_rss_lower_bound_bytes": 786432, "extra_rss_upper_bound_bytes": 786432, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 45776896, "pretransfer_peak_rss_bytes": 44990464, "received_bytes": 1073741824}, "16MiB": {"baseline_rss_bytes": 50536448, "chunk_count": 1024, "connection_count": 1, "elapsed_seconds": 0.04497816299999613, "extra_rss_lower_bound_bytes": 0, "extra_rss_upper_bound_bytes": 106496, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 50642944, "pretransfer_peak_rss_bytes": 50642944, "received_bytes": 16777216}, "256MiB": {"baseline_rss_bytes": 44965888, "chunk_count": 16384, "connection_count": 1, "elapsed_seconds": 0.69805293599984, "extra_rss_lower_bound_bytes": 524288, "extra_rss_upper_bound_bytes": 524288, "max_chunk_bytes": 16384, "passed": true, "peak_rss_bytes": 45490176, "pretransfer_peak_rss_bytes": 44965888, "received_bytes": 268435456}}, "passed": true, "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup", "rss_baseline_source": "linux.proc_self_stat.rss_pages", "rss_interval": "new_high_water_exact_else_zero_to_upper", "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2", "rss_native_unit": "KiB", "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss", "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation", "size_growth_acceptance": {"lower_bound_bytes": [0, 524288, 786432], "method": "max_cross_size_upper_minus_lower", "passed": true, "size_bytes": [16777216, 268435456, 1073741824], "span_upper_bound_bytes": 786432, "upper_bound_bytes": [106496, 524288, 786432]}, "source_commit": "561fd23b760c19dba3a55190347e792f376d273a", "source_unchanged_during_measurement": true}`.
+
+## p02-4-ci44894864098-linux311-upload
+
+**Tür:** `upload-budget`.
+**Özgün JSON SHA-256:** `eefc26dd4f68a5043cb023dce5bad53c0eb31df9c6efc860268f063f3c827a8a`.
+**Yerel arşiv:** `raw/p02-4-ci44894864098-linux311-upload.json.gz`.
+**Özet:** `{"cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 786432}, "kind": "upload-budget", "max_elapsed_seconds": 71.7581376600001, "max_extra_rss_upper_bound_bytes": 4063232, "passed": true, "source_commit": "561fd23b760c19dba3a55190347e792f376d273a"}`.
+
+## p02-4-ci44894864098-linux314-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `8bb392822a50f0960bfb322234c1aa07b3cc6520ffe5e95dc93bfd1aa713f6f3`.
+**Yerel arşiv:** `raw/p02-4-ci44894864098-linux314-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "561fd23b760c19dba3a55190347e792f376d273a"}`.
+
+## p02-4-ci44894864098-macos311-installation
+
+**Tür:** `installation_v4`.
+**Özgün JSON SHA-256:** `af23013abde801ecf19a74ef2c67da2a9541838bc1b20e44f1821e23435d7dee`.
+**Yerel arşiv:** `raw/p02-4-ci44894864098-macos311-installation.json.gz`.
+**Özet:** `{"cases": 2, "checks": {"cache_smoke": {"passed": 2}, "download_smoke": {"passed": 2}, "execution_smoke": {"passed": 2}, "http_smoke": {"passed": 2}, "jobs_smoke": {"passed": 2}, "ndjson_smoke": {"passed": 2}, "origin_verified": {"true": 2}, "resume_smoke": {"passed": 2}, "smoke": {"passed": 2}, "stream_smoke": {"passed": 2}, "upload_smoke": {"passed": 2}, "versions_smoke": {"passed": 2}}, "diagnostic_only": false, "kind": "installation_v4", "passed": true, "source_commit": "561fd23b760c19dba3a55190347e792f376d273a"}`.
 
 ## startup-ci-control
 

@@ -23681,6 +23681,1230 @@
       }
     },
     {
+      "name": "p02-3-ci43306056720-linux311-download.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 578548,
+      "content_sha256": "afa2c241f2ae6b35c89abdc946f9a32c34f79d2447b7e4cec34187f528985e79",
+      "archive_bytes": 163779,
+      "archive_sha256": "2e3c5b4777e6d7bd0893997c8641e7c0b2cfeb553caf32d502d4d71549f13d9b",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 131072,
+          "passed": true
+        },
+        "max_elapsed_seconds": 15.426955800000542,
+        "max_extra_rss_upper_bound_bytes": 1441792
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-installation.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "58d8c9eb6b81100cc5e69281381dcd81698fdc7f85c9be5e139cf4de0fb29da8",
+      "archive_bytes": 517,
+      "archive_sha256": "1824a06069f4aa247c5bc1e0b9c90b24fe666b0e1bfa72af66ce5ad5ac67bbda",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "7cb4f086ffea6dba9f615246f1c26df30aa43e6a90b96e49d13ac44b64352478",
+      "archive_bytes": 245,
+      "archive_sha256": "5e97c1dc2766b7cb2958411c89a7bf2c1833c11d03028dca063754ef77ffa451",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "effective_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "report_sha256": "8045bea2314a1a1e423173e394b65ce0b5dd5e75e924b676b7e88358f30ce1e3",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 780,
+      "content_sha256": "e62c434c4d43d45c424c0157e597980a52d30517f8c3af2f0885220cc11c1fa5",
+      "archive_bytes": 441,
+      "archive_sha256": "c0e7cfe20bb86aae4f735866deba04ca3c68ac730537e35a6c25b60e9092b8ab",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "diagnostic_budget_exceeded",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/43306056720",
+        "passed": false,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 38.48482100056572,
+          "candidate/version": 33.54347799995594,
+          "candidate/context": 147.28183500028535,
+          "candidate/cache": 262.45407899932616,
+          "baseline/help": 35.72889499992016,
+          "baseline/version": 33.29709700028616,
+          "baseline/context": 135.52925400017557,
+          "baseline/cache": 238.2132590000765
+        },
+        "report_sha256": "8045bea2314a1a1e423173e394b65ce0b5dd5e75e924b676b7e88358f30ce1e3"
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-startup.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 399150,
+      "content_sha256": "8045bea2314a1a1e423173e394b65ce0b5dd5e75e924b676b7e88358f30ce1e3",
+      "archive_bytes": 123321,
+      "archive_sha256": "3e6e84c275856ba547a4fb15e6aeacf5715c084c4506ce5eeb21a674fd93c84e",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 38.48482100056572,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 33.54347799995594,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 147.28183500028535,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 262.45407899932616,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 35.72889499992016,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 33.29709700028616,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 135.52925400017557,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 238.2132590000765,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-stream.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 111454,
+      "content_sha256": "01f973840a0664c2811edd7ce2c311d97cc5c8d5473f696fcea28324ebd8f1ca",
+      "archive_bytes": 13486,
+      "archive_sha256": "7e637668d23c1eca2c0475dfc9a4c9704e2420e89db283f5b0145417f68f7fc4",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            655360,
+            524288
+          ],
+          "upper_bound_bytes": [
+            126976,
+            655360,
+            524288
+          ],
+          "span_upper_bound_bytes": 655360,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 50843648,
+            "pretransfer_peak_rss_bytes": 50970624,
+            "peak_rss_bytes": 50970624,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 126976,
+            "elapsed_seconds": 0.04955778600015037,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 45170688,
+            "pretransfer_peak_rss_bytes": 45170688,
+            "peak_rss_bytes": 45826048,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 0.7494097360004162,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 44920832,
+            "pretransfer_peak_rss_bytes": 44920832,
+            "peak_rss_bytes": 45445120,
+            "extra_rss_lower_bound_bytes": 524288,
+            "extra_rss_upper_bound_bytes": 524288,
+            "elapsed_seconds": 2.9777076979999038,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux311-upload.json",
+      "archive": "raw/p02-3-ci43306056720-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1402112,
+      "content_sha256": "7932c28512e0fd784ac9677394e7ae17e37f461ddbb41e535608d2e3df1c495d",
+      "archive_bytes": 288103,
+      "archive_sha256": "0bc6466b6cc6992f1032704a666aa301c64e8edb43a4e6edad218b8f6019cdd9",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 1048576,
+          "passed": true
+        },
+        "max_elapsed_seconds": 119.7267711049999,
+        "max_extra_rss_upper_bound_bytes": 3842048
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-linux314-installation.json",
+      "archive": "raw/p02-3-ci43306056720-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "3b01c821b473c44374001164e81b760d333af60b093ac1a02f3ff443a1f2ff12",
+      "archive_bytes": 517,
+      "archive_sha256": "cbf62f7388cd605aaa3207959a35ada8c4628a46ee4f73a51359fae394e15904",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306056720-macos311-installation.json",
+      "archive": "raw/p02-3-ci43306056720-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "09fc165c6f01b5ecb4393b16df2ae9d19e02ec60a2118cd5ea2a157e6b2c832c",
+      "archive_bytes": 523,
+      "archive_sha256": "81eba2bd7e65f1162c0ba0c429f7997b7b29d6b445a3064457c599cf6d8f83d5",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-download.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 578560,
+      "content_sha256": "370b14a1facbe35c879875e33e7affbee1ac755eb3f33662a362c2b0bbce4e7a",
+      "archive_bytes": 163770,
+      "archive_sha256": "5f9f31197f25710b2074c7347ef8f20ec671a3db3e34e0b3d1607637985ebca3",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 0,
+          "passed": true
+        },
+        "max_elapsed_seconds": 10.043339381999886,
+        "max_extra_rss_upper_bound_bytes": 1339392
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-installation.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "58d8c9eb6b81100cc5e69281381dcd81698fdc7f85c9be5e139cf4de0fb29da8",
+      "archive_bytes": 517,
+      "archive_sha256": "1824a06069f4aa247c5bc1e0b9c90b24fe666b0e1bfa72af66ce5ad5ac67bbda",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "dd0b9df65a8f1bea1610434d8a62c37561e9810b527c049771225435ee3362de",
+      "archive_bytes": 245,
+      "archive_sha256": "f5e4eb5bab419ee1c04369faad9d6faf5d6a4f4bfff8354a80919dcc536ca49f",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "effective_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "report_sha256": "edeefc33e9b428cbffe426134c6c56f88189afaa46a2ffebe9ce136078cf03b5",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 763,
+      "content_sha256": "76a0d4a89bedd4d18a53e9b5b364afc1f7cf22a8085f3c822e67e50a34c2d336",
+      "archive_bytes": 428,
+      "archive_sha256": "e54930a9a31350a2b31b9af315dd8ed82e518f5f7d84db612a0752a101866e20",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "passed",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/43306297045",
+        "passed": true,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 26.540413000020635,
+          "candidate/version": 26.24115999969945,
+          "candidate/context": 107.57033299978502,
+          "candidate/cache": 149.83434699979625,
+          "baseline/help": 26.684900999953243,
+          "baseline/version": 25.864410999929532,
+          "baseline/context": 107.31033100000786,
+          "baseline/cache": 148.6617830000796
+        },
+        "report_sha256": "edeefc33e9b428cbffe426134c6c56f88189afaa46a2ffebe9ce136078cf03b5"
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-startup.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 399119,
+      "content_sha256": "edeefc33e9b428cbffe426134c6c56f88189afaa46a2ffebe9ce136078cf03b5",
+      "archive_bytes": 123273,
+      "archive_sha256": "d8b24c9ef40cec4e62ca028eb1bc5b386d9d6064b9315b0fea08d554ec0fa813",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 26.540413000020635,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 26.24115999969945,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 107.57033299978502,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 149.83434699979625,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 26.684900999953243,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 25.864410999929532,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 107.31033100000786,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 148.6617830000796,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-stream.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 111453,
+      "content_sha256": "752350179199f13446b17b709a8f9511fd0b539ad356d655942c934140c08898",
+      "archive_bytes": 13482,
+      "archive_sha256": "76c17875b2fa912b410b7aa043b58d27d69fb5292d5e3e20894e6dba880fed68",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            655360,
+            524288
+          ],
+          "upper_bound_bytes": [
+            135168,
+            655360,
+            524288
+          ],
+          "span_upper_bound_bytes": 655360,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 51003392,
+            "pretransfer_peak_rss_bytes": 51138560,
+            "peak_rss_bytes": 51138560,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 135168,
+            "elapsed_seconds": 0.03573061299994151,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 45473792,
+            "pretransfer_peak_rss_bytes": 45473792,
+            "peak_rss_bytes": 46129152,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 0.5367324449998705,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 45568000,
+            "pretransfer_peak_rss_bytes": 45568000,
+            "peak_rss_bytes": 46092288,
+            "extra_rss_lower_bound_bytes": 524288,
+            "extra_rss_upper_bound_bytes": 524288,
+            "elapsed_seconds": 2.320426618000056,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux311-upload.json",
+      "archive": "raw/p02-3-ci43306297045-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1401059,
+      "content_sha256": "7b3af6f2cfcb75ae117e5ab8a31a3b1111c18c4b9f97a96deac5fe30c6181aa0",
+      "archive_bytes": 287434,
+      "archive_sha256": "fabac1971e262caf5467a45b6f5be2b1de6e343d538887da25173abc316cbb0f",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 393216,
+          "passed": true
+        },
+        "max_elapsed_seconds": 62.53236772299988,
+        "max_extra_rss_upper_bound_bytes": 4587520
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-linux314-installation.json",
+      "archive": "raw/p02-3-ci43306297045-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "3b01c821b473c44374001164e81b760d333af60b093ac1a02f3ff443a1f2ff12",
+      "archive_bytes": 517,
+      "archive_sha256": "cbf62f7388cd605aaa3207959a35ada8c4628a46ee4f73a51359fae394e15904",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43306297045-macos311-installation.json",
+      "archive": "raw/p02-3-ci43306297045-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "09fc165c6f01b5ecb4393b16df2ae9d19e02ec60a2118cd5ea2a157e6b2c832c",
+      "archive_bytes": 523,
+      "archive_sha256": "81eba2bd7e65f1162c0ba0c429f7997b7b29d6b445a3064457c599cf6d8f83d5",
+      "summary": {
+        "source_commit": "3a20580957909fb5de7f61588c25dd0cc680b4f2",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-download.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 578584,
+      "content_sha256": "913175623afb64691d1435c1d5de7f6500373b4fb3dddbe073451f7361f7fa41",
+      "archive_bytes": 163778,
+      "archive_sha256": "b59caa185dced3bcacec7158d1150d0383a98d977fee077e7006db1bee8c4d29",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 131072,
+          "passed": true
+        },
+        "max_elapsed_seconds": 11.756559074000506,
+        "max_extra_rss_upper_bound_bytes": 1441792
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-installation.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "de2351ced606a7bd13952244ecb3a64d2c4594b2156e74d842d6e919d629c2a5",
+      "archive_bytes": 516,
+      "archive_sha256": "a743abf8aca0f044e132494c2540ec8d38eeba092598b57d8d89a1f120263261",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "993b4a03c1e1640c43a884aa2f57b29104e218c33bdb99d0b607ac1811b1263f",
+      "archive_bytes": 247,
+      "archive_sha256": "4dd2aa7c1a46a9bd4bd7f0d6adca899ad16abfbce074d5b8ad1fd1a60ac4a160",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "effective_baseline_commit": "69efc8d465078257257d6494e15fda0e360b01e2",
+        "report_sha256": "23e0122e85b30c26c0db7e9cf42a31bb58ba6bdd4d4903526ee99a6fb7f6d60f",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 782,
+      "content_sha256": "e0fba059b5612c0240df15c1b9368a61a3ccb6f6e2677e66d522d8932e3d93ab",
+      "archive_bytes": 437,
+      "archive_sha256": "93f50aa1ca0a2754bc142310cf2432b504175b08417ece5d51e0133213258064",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "diagnostic_budget_exceeded",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/43417913536",
+        "passed": false,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 38.463199000034365,
+          "candidate/version": 37.396243999864964,
+          "candidate/context": 163.2390560002932,
+          "candidate/cache": 213.23915499988289,
+          "baseline/help": 38.74005799980296,
+          "baseline/version": 37.92171999975835,
+          "baseline/context": 163.46143900000243,
+          "baseline/cache": 213.74930299998596
+        },
+        "report_sha256": "23e0122e85b30c26c0db7e9cf42a31bb58ba6bdd4d4903526ee99a6fb7f6d60f"
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-startup.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 399134,
+      "content_sha256": "23e0122e85b30c26c0db7e9cf42a31bb58ba6bdd4d4903526ee99a6fb7f6d60f",
+      "archive_bytes": 123061,
+      "archive_sha256": "ea603310b3337cdffbffbe973b24530dadf14af0b62851642898aaf3e583b11d",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 38.463199000034365,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 37.396243999864964,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 163.2390560002932,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 213.23915499988289,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 38.74005799980296,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 37.92171999975835,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 163.46143900000243,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 213.74930299998596,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-stream.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 111453,
+      "content_sha256": "36270d05f2a3b78dbb5ed38254696b09a940d1f235f2211ad609c8a7567412e0",
+      "archive_bytes": 13452,
+      "archive_sha256": "f12663a51dfa97bf0ae74f6cbaa7127a87ebc7b9f4c655e02464c3e752148099",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            655360,
+            655360
+          ],
+          "upper_bound_bytes": [
+            405504,
+            655360,
+            655360
+          ],
+          "span_upper_bound_bytes": 655360,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 50241536,
+            "pretransfer_peak_rss_bytes": 50647040,
+            "peak_rss_bytes": 50647040,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 405504,
+            "elapsed_seconds": 0.07989526100027433,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 44630016,
+            "pretransfer_peak_rss_bytes": 44630016,
+            "peak_rss_bytes": 45285376,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 1.2658381090000148,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 44634112,
+            "pretransfer_peak_rss_bytes": 44634112,
+            "peak_rss_bytes": 45289472,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 5.033376483000211,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux311-upload.json",
+      "archive": "raw/p02-3-ci43417913536-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1402018,
+      "content_sha256": "59f0192767e06ca4dff5e400b467eb1437c653cbf1a6c277d6b7f43144d38b9d",
+      "archive_bytes": 288028,
+      "archive_sha256": "3962fa3f6de4fd9f5fdca40410c0d555a2fd4a4d9156b8bb21a267384cfeceef",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 786432,
+          "passed": true
+        },
+        "max_elapsed_seconds": 106.73626833100025,
+        "max_extra_rss_upper_bound_bytes": 3981312
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-linux314-installation.json",
+      "archive": "raw/p02-3-ci43417913536-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "d6bfb072e821504f629047c0465ff9e4e8f557ab07e623399110f870aa659054",
+      "archive_bytes": 516,
+      "archive_sha256": "4cbe2ee91349601e9850ac2a3e9a7c2565db3d0234382ae887425ff6d6425fec",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-3-ci43417913536-macos311-installation.json",
+      "archive": "raw/p02-3-ci43417913536-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "23b67d6de87e49ef46ee370f36f4ecf723b7bb11472d79a84d6e507041767990",
+      "archive_bytes": 524,
+      "archive_sha256": "43d1f7affc12969a8fc199bd345c3f2b1d5f8e97f6183302a56e3c9d6ed8979e",
+      "summary": {
+        "source_commit": "3cd27c34692b73064543e184fe08ae409828f60c",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
       "name": "p02-3-native1-conditions.json",
       "archive": "raw/p02-3-native1-conditions.json.gz",
       "original_commit": null,
@@ -27441,6 +28665,1376 @@
         },
         "max_elapsed_seconds": 63.30283970801975,
         "max_extra_rss_upper_bound_bytes": 4538368
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux311-installation.json",
+      "archive": "raw/p02-4-ci44839917767-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "75975b70ef251398eb3421bcf291850b0ab80df3f3a1d259ba4cd2c2463f1b1e",
+      "archive_bytes": 516,
+      "archive_sha256": "c68dabc19c1466028937ab39a1d22e557e340327b0b0bda23ed0f88baa4b9c24",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-4-ci44839917767-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "4f9700ff13d4b58cdb4f44640834e72335be512f2a79e769d90dbca2bfd38d8b",
+      "archive_bytes": 244,
+      "archive_sha256": "6942e272999288546354d51c07185aa8dbcc2d3d82838d2f79205c36c464a8a6",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "report_sha256": "1919388e94a262940cd197ce73ac124ca7e8c0cd1078e238fc536b0ecad0eb2e",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-4-ci44839917767-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 783,
+      "content_sha256": "238ea8620eb5bae24c3092d0eeb39f917a50293ed248b5a8b98308dffd917753",
+      "archive_bytes": 435,
+      "archive_sha256": "f4ed2e9c51e5a22e31e2add0369c722318e98332a114f23090b91504bcae50dc",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "diagnostic_budget_exceeded",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44839917767",
+        "passed": false,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 40.04426999995303,
+          "candidate/version": 40.15152099987063,
+          "candidate/context": 169.18959199983874,
+          "candidate/cache": 220.00629600006505,
+          "baseline/help": 40.008264999869425,
+          "baseline/version": 39.997782999989795,
+          "baseline/context": 169.09499899998082,
+          "baseline/cache": 219.67285599998831
+        },
+        "report_sha256": "1919388e94a262940cd197ce73ac124ca7e8c0cd1078e238fc536b0ecad0eb2e"
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux311-startup.json",
+      "archive": "raw/p02-4-ci44839917767-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 404506,
+      "content_sha256": "1919388e94a262940cd197ce73ac124ca7e8c0cd1078e238fc536b0ecad0eb2e",
+      "archive_bytes": 126367,
+      "archive_sha256": "6d7901fb7d7f63d5012d90dddf20fd54d04eaf378c193796ed151cb60b577a2c",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": false,
+        "outcome": "diagnostic_budget_exceeded",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 40.04426999995303,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 40.15152099987063,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 169.18959199983874,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 220.00629600006505,
+            "budget_ms": 200.0,
+            "passed": false
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 40.008264999869425,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 39.997782999989795,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 169.09499899998082,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 219.67285599998831,
+            "budget_ms": 200.0,
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-linux314-installation.json",
+      "archive": "raw/p02-4-ci44839917767-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1403,
+      "content_sha256": "bc5650f30e963f3e3d3d74d91f294cc82ebdd6cf405fe679ebc69546eebcda53",
+      "archive_bytes": 515,
+      "archive_sha256": "3ef45b4e710854208fdab1c4dc5a3848ccb2d9b326fba1ad2eeba630fc5c254f",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44839917767-macos311-installation.json",
+      "archive": "raw/p02-4-ci44839917767-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "84847b9c087a42bb003ec1c1cdcc3e3de1ac6395da8132cd84203e7ad3537764",
+      "archive_bytes": 523,
+      "archive_sha256": "23aa9b00b49c319b87adbe87c1990175b8f6272aca69a8c11f6760ade4a220c5",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux311-installation.json",
+      "archive": "raw/p02-4-ci44843638117-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1403,
+      "content_sha256": "76175b5e332b28ef4e0c7e35ec3b018af3df760b14ef50e444af7ff55090d1e9",
+      "archive_bytes": 514,
+      "archive_sha256": "77ffc7248165e34c446d102fde8f5700b396486d0be768787bd7297edb081824",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-4-ci44843638117-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "d3871755f9fe7fc033b0ad484bb7639da044c0b02d3e87b2a198a66f1c70fef9",
+      "archive_bytes": 246,
+      "archive_sha256": "97654beed3621884f70979dc231d848e0e90483dc88990bed849ff0af3b4226d",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "report_sha256": "0a2464856a1adf9d3aa649239e7566bf90c0c61098ed541902d153f1cad00c2f",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-4-ci44843638117-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 761,
+      "content_sha256": "b59e3efa2e59fdae408477d1ceb0523e5a362d2460128f97f5ff34ee56391d1c",
+      "archive_bytes": 429,
+      "archive_sha256": "84e7bd3a39dda3b7286b4353b23cadb42f7358938e2d6152999a3af28a524877",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "passed",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44843638117",
+        "passed": true,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 28.355963999956657,
+          "candidate/version": 27.0060719999492,
+          "candidate/context": 120.08442900014415,
+          "candidate/cache": 155.21049099993434,
+          "baseline/help": 28.09150000007321,
+          "baseline/version": 27.03920399994786,
+          "baseline/context": 119.92043600002944,
+          "baseline/cache": 154.56256599986773
+        },
+        "report_sha256": "0a2464856a1adf9d3aa649239e7566bf90c0c61098ed541902d153f1cad00c2f"
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux311-startup.json",
+      "archive": "raw/p02-4-ci44843638117-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 404556,
+      "content_sha256": "0a2464856a1adf9d3aa649239e7566bf90c0c61098ed541902d153f1cad00c2f",
+      "archive_bytes": 126254,
+      "archive_sha256": "60befa75eb92c3498afd7047af3000d8d56f1c9b4cd2dc841ddf979921da2094",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 28.355963999956657,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 27.0060719999492,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 120.08442900014415,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 155.21049099993434,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 28.09150000007321,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 27.03920399994786,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 119.92043600002944,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 154.56256599986773,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-linux314-installation.json",
+      "archive": "raw/p02-4-ci44843638117-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "d58fae93644e131f0c7205206a9a7ddba8c3787b57532cc2568cdab0016b2b69",
+      "archive_bytes": 517,
+      "archive_sha256": "a19eb6660d12061a9202cbd31252a24d839677168ec01c92a99a2c8aa0f3aa51",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44843638117-macos311-installation.json",
+      "archive": "raw/p02-4-ci44843638117-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "84847b9c087a42bb003ec1c1cdcc3e3de1ac6395da8132cd84203e7ad3537764",
+      "archive_bytes": 523,
+      "archive_sha256": "23aa9b00b49c319b87adbe87c1990175b8f6272aca69a8c11f6760ade4a220c5",
+      "summary": {
+        "source_commit": "941213d48a707f3c89a3560036834e0813f204bc",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-download.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 593658,
+      "content_sha256": "2303616a81fd385e693a0c6b0ce2bb438013df03791195b726ad8904704c3d88",
+      "archive_bytes": 169041,
+      "archive_sha256": "8d3ecb0fea729fd8fb403431be0468d2f420c9436cbb126c43773186a05718eb",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 131072,
+          "passed": true
+        },
+        "max_elapsed_seconds": 6.4541733140001725,
+        "max_extra_rss_upper_bound_bytes": 1478656
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-installation.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1403,
+      "content_sha256": "601f1209719800f4a85a460cc5fae60b472dbd31cd23a9fe296eec384aed48b4",
+      "archive_bytes": 514,
+      "archive_sha256": "abe35ec21f609f72f1e225412174b6e747f758797da7a7cb7f87283febda6e63",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "7712ce1e18bc244db581c948d38405db1aad11f0b9255e179bdb87ece95d78f2",
+      "archive_bytes": 245,
+      "archive_sha256": "c796c2ab96c5f71a4828419c1a9f6f53e9717da8cacbf3ad5f58f4f32766d763",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "report_sha256": "df032d095d4001c2f97c8dfa76aa4ec82b5de852e784c7243cc17da833a555fc",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 763,
+      "content_sha256": "f1dfb61860f8409d947da5007e24c4f0d6ae5169481f802b0b3da24bb65157b8",
+      "archive_bytes": 429,
+      "archive_sha256": "7ac7257241fe135ef1a5ef86f39e691d008cb65cead6336dd4be777a6deedbc4",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "passed",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44881290695",
+        "passed": true,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 26.05811300009009,
+          "candidate/version": 25.40145699981622,
+          "candidate/context": 111.47052699993765,
+          "candidate/cache": 144.52407399994627,
+          "baseline/help": 26.081266999881336,
+          "baseline/version": 25.534807999974873,
+          "baseline/context": 111.49391499998274,
+          "baseline/cache": 145.76431099999354
+        },
+        "report_sha256": "df032d095d4001c2f97c8dfa76aa4ec82b5de852e784c7243cc17da833a555fc"
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-startup.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 404503,
+      "content_sha256": "df032d095d4001c2f97c8dfa76aa4ec82b5de852e784c7243cc17da833a555fc",
+      "archive_bytes": 126045,
+      "archive_sha256": "88762a0d9f6c9d7257a144c102aa2876fe8232b82cb00c2d2188001f4afb32a7",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 26.05811300009009,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 25.40145699981622,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 111.47052699993765,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 144.52407399994627,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 26.081266999881336,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 25.534807999974873,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 111.49391499998274,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 145.76431099999354,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-stream.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 113753,
+      "content_sha256": "0d700deee4315c47191e71967d408afaabd9288a3451bbd9d561b7c2677af12e",
+      "archive_bytes": 13752,
+      "archive_sha256": "3dcc204f4f72fe5b0302bb88c02fc0bd9e0998f4a1f16b082c93f63ff3b9f928",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            655360,
+            524288
+          ],
+          "upper_bound_bytes": [
+            266240,
+            655360,
+            524288
+          ],
+          "span_upper_bound_bytes": 655360,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 50806784,
+            "pretransfer_peak_rss_bytes": 51073024,
+            "peak_rss_bytes": 51073024,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 266240,
+            "elapsed_seconds": 0.04962983599989457,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 45137920,
+            "pretransfer_peak_rss_bytes": 45137920,
+            "peak_rss_bytes": 45793280,
+            "extra_rss_lower_bound_bytes": 655360,
+            "extra_rss_upper_bound_bytes": 655360,
+            "elapsed_seconds": 0.7001785930001461,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 45072384,
+            "pretransfer_peak_rss_bytes": 45072384,
+            "peak_rss_bytes": 45596672,
+            "extra_rss_lower_bound_bytes": 524288,
+            "extra_rss_upper_bound_bytes": 524288,
+            "elapsed_seconds": 2.7953123730001153,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux311-upload.json",
+      "archive": "raw/p02-4-ci44881290695-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1409955,
+      "content_sha256": "4bdc96e6178762884aa78df9eea97722785a2039401c02ff36847dee9240492d",
+      "archive_bytes": 291055,
+      "archive_sha256": "113f93294766a8270053fa4580f42810643a338110192bf11f80c9e969e97053",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 794624,
+          "passed": true
+        },
+        "max_elapsed_seconds": 68.6764190639999,
+        "max_extra_rss_upper_bound_bytes": 3821568
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-linux314-installation.json",
+      "archive": "raw/p02-4-ci44881290695-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "2ea314a5f8fd8729b9d0685929cb0a2d00d9f3082a5f61ad4a41a3d9ba047729",
+      "archive_bytes": 516,
+      "archive_sha256": "17f9c251448c2c9402d155057656f49180d09076cba449fea77267bf964054ca",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44881290695-macos311-installation.json",
+      "archive": "raw/p02-4-ci44881290695-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "54114237f1fcf60612df93e5189ff0fd0e8407bc945fc8bc4e7cfd4e6fbd1599",
+      "archive_bytes": 523,
+      "archive_sha256": "6df0ba01140bf3b4b7ef66a377aca781e83644ab021628bf0840ef95c7cc427f",
+      "summary": {
+        "source_commit": "d8deb0d663420da7ed307b9de03395338baa3f79",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-download.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-download.json.gz",
+      "original_commit": null,
+      "content_bytes": 593642,
+      "content_sha256": "457b1dbeae69546cd039bac367d9d4a19f078225810c641ee7cfe850c21f696f",
+      "archive_bytes": 169073,
+      "archive_sha256": "28928426d414b7fb32794f63a590bbcaab9fac88aa24e23ce4206ca127594716",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "download-budget",
+        "cases": 12,
+        "partial": false,
+        "passed": true,
+        "accepted": true,
+        "growth": {
+          "span_upper_bound_bytes": 131072,
+          "passed": true
+        },
+        "max_elapsed_seconds": 10.25502036800026,
+        "max_extra_rss_upper_bound_bytes": 1728512
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-installation.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "0104bd482709486d7ae4f3ed0ba39ededbe01a9c700cb894065e0440a6f329c1",
+      "archive_bytes": 518,
+      "archive_sha256": "d1fdfefb09767ad22ba34290ee4e4d792386c73c5a79f2cf831baa9f982d1801",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-startup-baseline-selection.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-startup-baseline-selection.json.gz",
+      "original_commit": null,
+      "content_bytes": 401,
+      "content_sha256": "0592afd675ef32232c6e64fdf2529ccb1ab4e61349af0b270c37767d16fd6acb",
+      "archive_bytes": 246,
+      "archive_sha256": "cc78cd0fff477ad29842bd4b1c183838be143e5c4d5dcca2cbeb5a831876f1da",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": true,
+        "kind": "startup_baseline_selection",
+        "mode": "pinned_runtime",
+        "pinned_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "effective_baseline_commit": "1a36c8d4ed883c2f23066943a749d34d702cdd0e",
+        "report_sha256": "a60db7db635da29e6530dd5d7eb72fac9d9334bb1cacc59b6ac8de04873cd364",
+        "complete": true
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-startup-diagnostic.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-startup-diagnostic.json.gz",
+      "original_commit": null,
+      "content_bytes": 761,
+      "content_sha256": "0563f62e8a9aa863a9b04c3595d7864e4ac849c7c2eb65dcac174a128a8eaec2",
+      "archive_bytes": 428,
+      "archive_sha256": "0731f5cab74d83db2ed589056b63fd168fbc9040c5ae65d635b4be55b88462b3",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": true,
+        "kind": "startup_ci_diagnostic",
+        "outcome": "passed",
+        "reason": "validated",
+        "run_url": "https://github.com/HodeTech/Yorunge/actions/runs/44894864098",
+        "passed": true,
+        "ci_classification_accepted": true,
+        "p95_ms": {
+          "candidate/help": 31.13549799991233,
+          "candidate/version": 25.83549199994195,
+          "candidate/context": 125.30886800004737,
+          "candidate/cache": 155.57603999991443,
+          "baseline/help": 31.27482299987605,
+          "baseline/version": 25.85286100020312,
+          "baseline/context": 119.19593099992198,
+          "baseline/cache": 176.71491500004777
+        },
+        "report_sha256": "a60db7db635da29e6530dd5d7eb72fac9d9334bb1cacc59b6ac8de04873cd364"
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-startup.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-startup.json.gz",
+      "original_commit": null,
+      "content_bytes": 404565,
+      "content_sha256": "a60db7db635da29e6530dd5d7eb72fac9d9334bb1cacc59b6ac8de04873cd364",
+      "archive_bytes": 126361,
+      "archive_sha256": "0f29d3b2cdd2cd186d1e54ea17f9e4e32c8ddf322264e27a93df80596a9f80ec",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "startup_evidence",
+        "passed": true,
+        "outcome": "passed",
+        "measurements": {
+          "candidate/help": {
+            "samples": 30,
+            "p95_ms": 31.13549799991233,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/version": {
+            "samples": 30,
+            "p95_ms": 25.83549199994195,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "candidate/context": {
+            "samples": 30,
+            "p95_ms": 125.30886800004737,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "candidate/cache": {
+            "samples": 30,
+            "p95_ms": 155.57603999991443,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/help": {
+            "samples": 30,
+            "p95_ms": 31.27482299987605,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/version": {
+            "samples": 30,
+            "p95_ms": 25.85286100020312,
+            "budget_ms": 500.0,
+            "passed": true
+          },
+          "baseline/context": {
+            "samples": 30,
+            "p95_ms": 119.19593099992198,
+            "budget_ms": 200.0,
+            "passed": true
+          },
+          "baseline/cache": {
+            "samples": 30,
+            "p95_ms": 176.71491500004777,
+            "budget_ms": 200.0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-stream.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-stream.json.gz",
+      "original_commit": null,
+      "content_bytes": 113759,
+      "content_sha256": "0496458d0ae18bae59aa0f0951b39e333252cb8dde2e0a638c5cae11dc622f93",
+      "archive_bytes": 13746,
+      "archive_sha256": "2001150a71b915de51ab0c2fa0ecf9585244278c92700c4820d4beabfda5c1bf",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "raw_stream_budget_v2",
+        "passed": true,
+        "rss_method": "instantaneous_baseline_and_lifetime_peak_interval_v2",
+        "rss_baseline": "native_current_rss_after_imports_and_fixed_tls_warmup",
+        "rss_baseline_source": "linux.proc_self_stat.rss_pages",
+        "rss_peak_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "rss_interval": "new_high_water_exact_else_zero_to_upper",
+        "rss_window": "after_pretransfer_peak_until_posttransfer_peak_including_instrumentation",
+        "rss_native_unit": "KiB",
+        "source_unchanged_during_measurement": true,
+        "installed_source_matches": true,
+        "size_growth_acceptance": {
+          "method": "max_cross_size_upper_minus_lower",
+          "size_bytes": [
+            16777216,
+            268435456,
+            1073741824
+          ],
+          "lower_bound_bytes": [
+            0,
+            524288,
+            786432
+          ],
+          "upper_bound_bytes": [
+            106496,
+            524288,
+            786432
+          ],
+          "span_upper_bound_bytes": 786432,
+          "passed": true
+        },
+        "measurements": {
+          "16MiB": {
+            "received_bytes": 16777216,
+            "baseline_rss_bytes": 50536448,
+            "pretransfer_peak_rss_bytes": 50642944,
+            "peak_rss_bytes": 50642944,
+            "extra_rss_lower_bound_bytes": 0,
+            "extra_rss_upper_bound_bytes": 106496,
+            "elapsed_seconds": 0.04497816299999613,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 1024,
+            "connection_count": 1,
+            "passed": true
+          },
+          "256MiB": {
+            "received_bytes": 268435456,
+            "baseline_rss_bytes": 44965888,
+            "pretransfer_peak_rss_bytes": 44965888,
+            "peak_rss_bytes": 45490176,
+            "extra_rss_lower_bound_bytes": 524288,
+            "extra_rss_upper_bound_bytes": 524288,
+            "elapsed_seconds": 0.69805293599984,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 16384,
+            "connection_count": 1,
+            "passed": true
+          },
+          "1024MiB": {
+            "received_bytes": 1073741824,
+            "baseline_rss_bytes": 44990464,
+            "pretransfer_peak_rss_bytes": 44990464,
+            "peak_rss_bytes": 45776896,
+            "extra_rss_lower_bound_bytes": 786432,
+            "extra_rss_upper_bound_bytes": 786432,
+            "elapsed_seconds": 2.7032179930001803,
+            "max_chunk_bytes": 16384,
+            "chunk_count": 65536,
+            "connection_count": 1,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux311-upload.json",
+      "archive": "raw/p02-4-ci44894864098-linux311-upload.json.gz",
+      "original_commit": null,
+      "content_bytes": 1409919,
+      "content_sha256": "eefc26dd4f68a5043cb023dce5bad53c0eb31df9c6efc860268f063f3c827a8a",
+      "archive_bytes": 291471,
+      "archive_sha256": "1930bb53f21124ad5e8ff397b75319082caaab183d1caf3f30be90b05e4dd734",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 786432,
+          "passed": true
+        },
+        "max_elapsed_seconds": 71.7581376600001,
+        "max_extra_rss_upper_bound_bytes": 4063232
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-linux314-installation.json",
+      "archive": "raw/p02-4-ci44894864098-linux314-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1405,
+      "content_sha256": "8bb392822a50f0960bfb322234c1aa07b3cc6520ffe5e95dc93bfd1aa713f6f3",
+      "archive_bytes": 518,
+      "archive_sha256": "1b1f5d0fca1f8237e6c93138f50c78d5c793075973ea4630b98bf1fd2efadd67",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "p02-4-ci44894864098-macos311-installation.json",
+      "archive": "raw/p02-4-ci44894864098-macos311-installation.json.gz",
+      "original_commit": null,
+      "content_bytes": 1425,
+      "content_sha256": "af23013abde801ecf19a74ef2c67da2a9541838bc1b20e44f1821e23435d7dee",
+      "archive_bytes": 525,
+      "archive_sha256": "01e417c23177fb235e2faf64e2326ffb6039984393e527c5f45ed475be89cd5c",
+      "summary": {
+        "source_commit": "561fd23b760c19dba3a55190347e792f376d273a",
+        "diagnostic_only": false,
+        "kind": "installation_v4",
+        "cases": 2,
+        "passed": true,
+        "checks": {
+          "origin_verified": {
+            "true": 2
+          },
+          "smoke": {
+            "passed": 2
+          },
+          "ndjson_smoke": {
+            "passed": 2
+          },
+          "http_smoke": {
+            "passed": 2
+          },
+          "stream_smoke": {
+            "passed": 2
+          },
+          "cache_smoke": {
+            "passed": 2
+          },
+          "execution_smoke": {
+            "passed": 2
+          },
+          "jobs_smoke": {
+            "passed": 2
+          },
+          "upload_smoke": {
+            "passed": 2
+          },
+          "resume_smoke": {
+            "passed": 2
+          },
+          "versions_smoke": {
+            "passed": 2
+          },
+          "download_smoke": {
+            "passed": 2
+          }
+        }
       }
     },
     {
