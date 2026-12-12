@@ -75,7 +75,7 @@ class ChatErrorEvent(ChatEventMeta):
 ChatStreamEvent = Annotated[
     ChatDeltaEvent | ChatResultEvent | ChatErrorEvent, Field(discriminator="event")
 ]
-CHAT_EVENT: TypeAdapter[ChatStreamEvent] = TypeAdapter(ChatStreamEvent)  # type: ignore[arg-type]
+CHAT_EVENT: TypeAdapter[ChatStreamEvent] = TypeAdapter(ChatStreamEvent)
 
 
 def chat_error_event(error: YorungeError, stream_id: str, sequence: int) -> ChatErrorEvent:
