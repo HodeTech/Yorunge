@@ -540,19 +540,30 @@ from yorunge.adapters import vision_http
 from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.http_transport import HttpxTransport
 from yorunge.cli import main
+
+def peak_rss_bytes():
+    if sys.platform == "darwin":
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    assert sys.platform.startswith("linux")
+    # VmHWM measures this executable's address space. Linux ru_maxrss may
+    # retain a peak inherited across the launcher's fork/exec boundary.
+    status = Path("/proc/self/status").read_bytes()
+    field = next(line.split() for line in status.splitlines() if line.startswith(b"VmHWM:"))
+    assert len(field) == 3 and field[2] == b"kB"
+    return int(field[1]) * 1024
+
 ca, port, metrics, *argv = sys.argv[1:]
 def transport():
     context = ssl.create_default_context(cafile=ca)
     return HttpxTransport(transport=LoopbackTransport(int(port), context))
 vision_http.HttpSession = lambda: HttpSession(transport_factory=transport)
 start = time.monotonic()
-before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+before = peak_rss_bytes()
 with loopback_sockets(socket.socket.connect,socket.socket.connect_ex,socket.getaddrinfo):
     code = main(argv)
-after = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-factor = 1 if sys.platform == "darwin" else 1024
+after = peak_rss_bytes()
 Path(metrics).write_text(json.dumps({
-    "before_rss_bytes": before * factor, "after_rss_bytes": after * factor,
+    "before_rss_bytes": before, "after_rss_bytes": after,
     "elapsed_seconds": time.monotonic() - start,
 }))
 raise SystemExit(code)
