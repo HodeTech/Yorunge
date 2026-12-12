@@ -873,13 +873,32 @@ def test_sse_early_exit_closes_without_terminal_or_replay(
 
 
 SUBPROCESS_CLIENT = """
-import socket,ssl,sys
+import os,signal,socket,ssl,sys
 from tests.fixtures.http_server import LoopbackTransport,loopback_sockets
 from yorunge.adapters import inference_http, inference_stream
 from yorunge.adapters.http_session import HttpSession
 from yorunge.adapters.http_transport import HttpxTransport
-from yorunge.cli import main
+from yorunge.cli import main, output
 ca, port, *argv = sys.argv[1:]
+
+# A readable pipe can precede the renderer's acknowledgement of the write.
+signal_case = os.getenv("TEST_NATIVE_INFERENCE_SIGNAL_CASE")
+if signal_case == "sigint":
+    render = output.OutputRenderer.chat_event
+    def signal_ready(self, event):
+        render(self, event)
+        if event.event == "delta":
+            os.write(sys.stderr.fileno(), b"fixture delta acknowledged\\n")
+    output.OutputRenderer.chat_event = signal_ready
+elif signal_case == "sigint_during_write":
+    write = output.write_utf8
+    def interrupt_write(message, sink):
+        write(message, sink)
+        encoded = message.encode("utf-8") if isinstance(message, str) else message
+        if b'"event":"delta"' in encoded:
+            signal.raise_signal(signal.SIGINT)
+    output.write_utf8 = interrupt_write
+
 def transport():
     return HttpxTransport(
         transport=LoopbackTransport(int(port),ssl.create_default_context(cafile=ca))
@@ -891,7 +910,7 @@ with loopback_sockets(socket.socket.connect,socket.socket.connect_ex,socket.geta
 """
 
 
-@pytest.mark.parametrize("action", ["sigint", "pipe"])
+@pytest.mark.parametrize("action", ["sigint", "sigint_during_write", "pipe"])
 def test_sse_process_cancellation_or_broken_pipe(
     certificates, monkeypatch, profile, tmp_path, action
 ):
@@ -927,7 +946,11 @@ def test_sse_process_cancellation_or_broken_pipe(
                 "--output",
                 "ndjson",
             ],
-            env={"PATH": os.environ["PATH"], "TEST_NATIVE_INFERENCE_KEY": KEY},
+            env={
+                "PATH": os.environ["PATH"],
+                "TEST_NATIVE_INFERENCE_KEY": KEY,
+                "TEST_NATIVE_INFERENCE_SIGNAL_CASE": action,
+            },
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
         )
@@ -935,12 +958,23 @@ def test_sse_process_cancellation_or_broken_pipe(
             with selectors.DefaultSelector() as selector:
                 selector.register(process.stdout, selectors.EVENT_READ)
                 assert selector.select(timeout=8), "first delta never arrived before release"
-            assert json.loads(process.stdout.readline())["event"] == "delta"
+                assert json.loads(process.stdout.readline())["event"] == "delta"
+                if action == "sigint":
+                    selector.unregister(process.stdout)
+                    selector.register(process.stderr, selectors.EVENT_READ)
+                    assert selector.select(timeout=6), "renderer never acknowledged the delta"
+                    assert process.stderr.readline() == b"fixture delta acknowledged\n"
             if action == "sigint":
                 process.send_signal(signal.SIGINT)
                 stdout, stderr = process.communicate(timeout=6)
-                assert json.loads(stdout)["payload"]["code"] == "inference_cancelled"
-                assert stderr == b""
+                assert stderr == b"", stderr
+                event = json.loads(stdout)
+                assert event["event"] == "error"
+                assert event["payload"]["code"] == "inference_cancelled"
+            elif action == "sigint_during_write":
+                stdout, stderr = process.communicate(timeout=6)
+                assert stdout == b"", stdout
+                assert json.loads(stderr)["code"] == "inference_cancelled"
             else:
                 process.stdout.close()
                 release.set()
