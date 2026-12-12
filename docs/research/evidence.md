@@ -4976,6 +4976,13 @@ Gzip dosyaları Git checkout'unda tutulur; sdist/wheel içine girmez.
 **Yerel arşiv:** `raw/p02-5-native15-isolated-upload-conditions.json.gz`.
 **Özet:** `{"diagnostic_only": true, "kind": "diagnostic", "outcome": "native_upload_isolation_observation", "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae"}`.
 
+## p02-5-native15-upload-host-conditions
+
+**Tür:** `diagnostic`.
+**Özgün JSON SHA-256:** `e8a9a387da101cced8723719801404a0290733c5571f0f3b92693f7e9c3344ce`.
+**Yerel arşiv:** `raw/p02-5-native15-upload-host-conditions.json.gz`.
+**Özet:** `{"diagnostic_only": true, "kind": "diagnostic", "outcome": "native_upload_isolation_observation", "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae"}`.
+
 ## p02-5-reference-datasets-14
 
 **Tür:** `dataset-hash`.
@@ -5066,6 +5073,13 @@ Gzip dosyaları Git checkout'unda tutulur; sdist/wheel içine girmez.
 **Özgün JSON SHA-256:** `fdcc4ff4dd6e1e4a3230b8ef9728f261403b1b068fab2766c12a153841b2823a`.
 **Yerel arşiv:** `raw/p02-5-reference-upload-15-overlap.json.gz`.
 **Özet:** `{"cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 933888}, "kind": "upload-budget", "max_elapsed_seconds": 64.9051362919854, "max_extra_rss_upper_bound_bytes": 4571136, "passed": true, "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae"}`.
+
+## p02-5-reference-upload-15
+
+**Tür:** `upload-budget`.
+**Özgün JSON SHA-256:** `d1b5dd6b4bded3ffb5c1c4a87cbf5a906ff8c266b1b641fd4e3b83bffa10bf29`.
+**Yerel arşiv:** `raw/p02-5-reference-upload-15.json.gz`.
+**Özet:** `{"cases": 12, "diagnostic_only": false, "growth": {"passed": true, "span_upper_bound_bytes": 1196032}, "kind": "upload-budget", "max_elapsed_seconds": 67.82021566596813, "max_extra_rss_upper_bound_bytes": 4653056, "passed": true, "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae"}`.
 
 ## startup-ci-control
 

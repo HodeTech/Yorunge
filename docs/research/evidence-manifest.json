@@ -30152,6 +30152,21 @@
       }
     },
     {
+      "name": "p02-5-native15-upload-host-conditions.json",
+      "archive": "raw/p02-5-native15-upload-host-conditions.json.gz",
+      "original_commit": null,
+      "content_bytes": 10906,
+      "content_sha256": "e8a9a387da101cced8723719801404a0290733c5571f0f3b92693f7e9c3344ce",
+      "archive_bytes": 1016,
+      "archive_sha256": "b84c97f21767a37e300085fc1bfac463a2e33cf1b12d4dae0bc9934c1a707cc3",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": true,
+        "kind": "diagnostic",
+        "outcome": "native_upload_isolation_observation"
+      }
+    },
+    {
       "name": "p02-5-reference-datasets-14.json",
       "archive": "raw/p02-5-reference-datasets-14.json.gz",
       "original_commit": null,
@@ -30713,6 +30728,28 @@
         },
         "max_elapsed_seconds": 64.9051362919854,
         "max_extra_rss_upper_bound_bytes": 4571136
+      }
+    },
+    {
+      "name": "p02-5-reference-upload-15.json",
+      "archive": "raw/p02-5-reference-upload-15.json.gz",
+      "original_commit": null,
+      "content_bytes": 1430415,
+      "content_sha256": "d1b5dd6b4bded3ffb5c1c4a87cbf5a906ff8c266b1b641fd4e3b83bffa10bf29",
+      "archive_bytes": 300725,
+      "archive_sha256": "f889afc0635230a73bc7630d010775b3714bd0f6699053ab22f9f96175ea0d9c",
+      "summary": {
+        "source_commit": "ee8fd1fa7008a9630f5f470ca7291e40f5e48aae",
+        "diagnostic_only": false,
+        "kind": "upload-budget",
+        "cases": 12,
+        "passed": true,
+        "growth": {
+          "span_upper_bound_bytes": 1196032,
+          "passed": true
+        },
+        "max_elapsed_seconds": 67.82021566596813,
+        "max_extra_rss_upper_bound_bytes": 4653056
       }
     },
     {
