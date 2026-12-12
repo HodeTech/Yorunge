@@ -834,6 +834,7 @@ def _command_renderer(args: argparse.Namespace) -> OutputRenderer:
         vars(args).get("output", "text"),
         upload_guidance=upload_guidance,
         inference_stream=args.command == "inference" and getattr(args, "stream", False),
+        match_result_json=args.command == "inference",
         error_hints=hints,
         requested_operation_id=requested if isinstance(requested, str) else None,
     )

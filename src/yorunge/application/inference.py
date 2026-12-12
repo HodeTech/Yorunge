@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Sequence
+from decimal import Decimal
 from typing import TypeVar, cast
 
 from pydantic import BaseModel, ValidationError
@@ -66,8 +67,8 @@ def object_value(value: object) -> dict[str, object]:
     return cast(dict[str, object], value)
 
 
-def payload(data: bytes, secret: SecretValue) -> dict[str, object]:
-    value = parse_json(data)
+def payload(data: bytes, secret: SecretValue, *, exact_decimals: bool = False) -> dict[str, object]:
+    value = parse_json(data, exact_decimals=exact_decimals)
     scan_for_secret(value, secret)
     item = object_value(value)
     if item.get("error") is not None or ("success" in item and item["success"] is not True):
@@ -168,7 +169,7 @@ def _indexed_rows(value: object, count: int) -> list[dict[str, object]]:
 
 
 def _number(value: object) -> float:
-    if type(value) is not int and type(value) is not float:
+    if type(value) is not int and type(value) is not float and type(value) is not Decimal:
         raise YorungeError("invalid_response")
     try:
         parsed = float(value)
@@ -185,10 +186,8 @@ def _result_metadata(
     secret: SecretValue,
     model_id: str,
     profile: str,
-    *,
-    require_model: bool = False,
 ) -> dict[str, object]:
-    if ((require_model or "model" in item) and item.get("model") != model_id) or field_header(
+    if ("model" in item and item.get("model") != model_id) or field_header(
         headers, "x-evren-routed-model", secret
     ) not in (None, model_id):
         raise YorungeError("invalid_response")
@@ -210,7 +209,7 @@ def embedding_result(
     count: int,
 ) -> EmbeddingResult:
     item = payload(data, secret)
-    meta = _result_metadata(item, headers, secret, model_id, profile, require_model=True)
+    meta = _result_metadata(item, headers, secret, model_id, profile)
     vectors = []
     dimension = None
     for index, row in enumerate(_indexed_rows(item.get("data"), count)):
@@ -236,19 +235,25 @@ def rerank_result(
     count: int,
     top_n: int,
 ) -> RerankResult:
-    item = payload(data, secret)
+    item = payload(data, secret, exact_decimals=True)
     meta = _result_metadata(item, headers, secret, model_id, profile)
-    scores = [
-        (index, _number(row.get("relevance_score")))
-        for index, row in enumerate(_indexed_rows(item.get("results"), count))
-    ]
-    scores.sort(key=lambda pair: (-pair[1], pair[0]))
+    scores: list[tuple[int, int | Decimal, float]] = []
+    for index, row in enumerate(_indexed_rows(item.get("results"), count)):
+        score = row.get("relevance_score")
+        if type(score) is not int and type(score) is not Decimal:
+            raise YorungeError("invalid_response")
+        scores.append((index, score, _number(score)))
+    # The upstream score decides order before float conversion. Stable sort retains input
+    # index order for truly equal scores, including values spelled as int versus decimal.
+    scores.sort(key=lambda entry: entry[1], reverse=True)
     result = model(
         RerankResult,
         {
             **meta,
             "documents_scored": count,
-            "results": tuple({"index": index, "score": score} for index, score in scores[:top_n]),
+            "results": tuple(
+                {"index": index, "score": score} for index, _, score in scores[:top_n]
+            ),
         },
     )
     check_response_secrets(result, (secret,))

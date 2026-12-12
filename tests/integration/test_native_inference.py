@@ -1083,3 +1083,95 @@ def test_batch_limits_and_cost_gate_are_checked_before_catalog(certificates, mon
     assert embed_cost.value.code == "approval_required"
     assert embed_count.value.code == rerank_top.value.code == "invalid_request"
     assert not server.requests
+
+
+@pytest.mark.parametrize("provider_model", [None, "another"])
+def test_embedding_model_field_is_optional_but_must_match_when_present(
+    certificates, monkeypatch, profile, provider_model
+):
+    body = {"data": [{"index": 0, "embedding": [0.5]}]}
+    if provider_model is not None:
+        body["model"] = provider_model
+    with rig(
+        certificates, monkeypatch, reply(body), task="embedding", endpoint="/v1/embeddings"
+    ) as server:
+        if provider_model is None:
+            result = api.embed(MODEL, ["input"], allow_unpriced=True, config=profile)
+            assert result.data.model_id == MODEL
+        else:
+            with pytest.raises(YorungeError) as error:
+                api.embed(MODEL, ["input"], allow_unpriced=True, config=profile)
+            assert error.value.code == "inference_uncertain"
+    assert [item.path for item in server.requests] == [MODEL_PATH, "/v1/embeddings"]
+
+
+def test_embed_payload_byte_budget_matches_json_ndjson_and_result_file(
+    certificates, monkeypatch, profile, tmp_path, capsys
+):
+    count = 12
+    vector = [float("-1.2345678901234567e-7")] * 3548 + [0] * 548
+    response = Reply(
+        body=json.dumps(
+            {
+                "model": MODEL,
+                "data": [{"index": index, "embedding": vector} for index in range(count)],
+            },
+            separators=(",", ":"),
+        ).encode()
+    )
+    source = tmp_path / "input.json"
+    source.write_text(json.dumps([f"item {index}" for index in range(count)]))
+    out = tmp_path / "vectors.json"
+    with rig(
+        certificates, monkeypatch, response, task="embedding", endpoint="/v1/embeddings"
+    ) as server:
+        assert (
+            main(
+                [
+                    "inference",
+                    "embed",
+                    "--model-id",
+                    MODEL,
+                    "--input-file",
+                    str(source),
+                    "--config",
+                    str(profile),
+                    "--allow-unpriced",
+                    "--result-out",
+                    str(out),
+                    "--output",
+                    "ndjson",
+                ]
+            )
+            == 0
+        )
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert json.loads(captured.out)["payload"] == json.loads(out.read_bytes())
+    assert b'"payload":' + out.read_bytes().rstrip(b"\n") in captured.out.encode()
+    assert [item.path for item in server.requests] == [MODEL_PATH, "/v1/embeddings"]
+
+
+@pytest.mark.parametrize(
+    "pair",
+    [
+        ("9007199254740992", "9007199254740993"),
+        ("0.000000010000000000000000001", "0.000000010000000000000000002"),
+    ],
+)
+def test_rerank_sorts_provider_scores_before_float_rounding(
+    certificates, monkeypatch, profile, pair
+):
+    left, right = pair
+    raw = (
+        '{"results":[{"index":0,"relevance_score":'
+        + left
+        + '},{"index":1,"relevance_score":'
+        + right
+        + "}]}"
+    ).encode()
+    with rig(certificates, monkeypatch, Reply(body=raw), task="rerank", endpoint="/v1/rerank"):
+        result = api.rerank(
+            MODEL, "q", ["first", "second"], top_n=1, allow_unpriced=True, config=profile
+        )
+    assert result.data.results[0].index == 1

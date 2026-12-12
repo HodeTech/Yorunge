@@ -92,12 +92,14 @@ class OutputRenderer:
         operation_id: str | None = None,
         upload_guidance: bool = False,
         inference_stream: bool = False,
+        match_result_json: bool = False,
         error_hints: Mapping[str, str | Callable[[YorungeError], str | None]] | None = None,
         requested_operation_id: str | None = None,
     ) -> None:
         self.output = output
         self._upload_guidance = upload_guidance
         self._inference_stream = inference_stream
+        self._match_result_json = match_result_json
         # The operation the person asked about, so that an error naming another one (the successor
         # of a source, the running one that blocks it) is not mistaken for it (text output only).
         self._requested = requested_operation_id
@@ -225,7 +227,7 @@ class OutputRenderer:
             pass
         if not valid:
             raise self._failure("invalid_response")
-        encoded = encode_event(event)
+        encoded = encode_event(event, match_result_json=self._match_result_json)
         self._write_stdout(encoded)
         self._sequence += 1
         self._terminal = meta.event != "progress"

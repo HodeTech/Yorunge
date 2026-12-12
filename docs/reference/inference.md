@@ -58,7 +58,7 @@ EVREN `text/event-stream` yanıtında terminal için bitiş nedeni, `[DONE]` ve 
 yorunge inference embed --model-id MODEL_ID --input-file texts.json --allow-unpriced --output json
 ```
 
-Python karşılığı `api.embed(model_id, texts, allow_unpriced=True)`. Yanıtın `vectors` dizisi girdi sırasındadır. Her öğede 0 tabanlı `index` ve `values`, sonuçta ortak `dimension` vardır. En çok 12 metin ve vektör başına 4.096 bileşen kabul edilir. Sayılar sonlu, boyutlar eşit ve her girdi indeksi tekil olmalıdır. Eksik, yinelenen veya aralık dışı indeks reddedilir. Metin kipi vektör adedi/boyutunu gösterir. Vektörleri almak için JSON/NDJSON veya `--result-out` kullanın.
+Python karşılığı `api.embed(model_id, texts, allow_unpriced=True)`. Yanıtın `vectors` dizisi girdi sırasındadır. Her öğede 0 tabanlı `index` ve `values`, sonuçta ortak `dimension` vardır. En çok 12 metin ve vektör başına 4.096 bileşen kabul edilir. Sayılar sonlu, boyutlar eşit ve her girdi indeksi tekil olmalıdır. Sonuç seçilen katalog modelini gösterir. Sağlayıcı yanıtı model kimliği içeriyorsa bu kimlik seçimle birebir eşleşmelidir. Eksik, yinelenen veya aralık dışı indeks reddedilir. Metin kipi vektör adedi/boyutunu gösterir. Vektörleri almak için JSON/NDJSON veya `--result-out` kullanın.
 
 ## Rerank
 
@@ -68,6 +68,6 @@ Python karşılığı `api.embed(model_id, texts, allow_unpriced=True)`. Yanıt�
 yorunge inference rerank --model-id MODEL_ID --input-file documents.json --top-n 1 --allow-unpriced
 ```
 
-Python karşılığı `api.rerank(model_id, query, documents, top_n=1, allow_unpriced=True)`. 1–64 belge kabul edilir. `top_n`, 1 ile gönderilen belge adedi arasındadır. Her belgenin skoru bütünüyle doğrulanır ve yerelde azalan skora göre sıralanır. Eşit skorda düşük 0 tabanlı girdi indeksi önce gelir. `documents_scored` işlenen belge adedi, `results` ilk N adet `{index, score}` kaydıdır. Sonuç sağlayıcıdan yansıyan belge metnini içermez.
+Python karşılığı `api.rerank(model_id, query, documents, top_n=1, allow_unpriced=True)`. 1–64 belge kabul edilir. `top_n`, 1 ile gönderilen belge adedi arasındadır. Her belgenin skoru bütünüyle doğrulanır ve yerelde azalan skora göre sıralanır. Sağlayıcının sayısal hassasiyeti sıralamaya kadar korunur. Gerçekten eşit skorda düşük 0 tabanlı girdi indeksi önce gelir. Dönen skor JSON kayan nokta sayısıdır. `documents_scored` işlenen belge adedi, `results` ilk N adet `{index, score}` kaydıdır. Sonuç sağlayıcıdan yansıyan belge metnini içermez.
 
 İki komut da aday başına ayrı çağrı açmadan, taze model görevi doğrulamasından sonra en çok bir POST gönderir. Girdi ve kodlanan JSON gövdesi 64 KiB, cevap ve çıktı 1 MiB, ortak ağ süresi 30 s ile sınırlıdır. Kullanım veya sağlayıcı request kimliği verilmezse bilinmiyor kalır. Dosya ve ücret onayı [metin çağrısıyla](#metin) aynıdır.
