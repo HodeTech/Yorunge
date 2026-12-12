@@ -6,7 +6,7 @@ Yayımlanan değişiklikler sürüm bazında kaydedilir. Bu dosyadaki `Unrelease
 
 ### Added — 2026-12-12
 
-- EVREN LLM için `yorunge inference chat` (tek yanıt veya sürümlü akış), `embed` ve `rerank`. Platform için seçili sürüm ve tek JPEG/PNG ile `predict`. Dört komutun tipli Python karşılıkları, çağrı başına açık ücret onayı, tek POST ve güvenli dosya çıktısı. [Çıkarım sözleşmesi](docs/reference/inference.md).
+- EVREN LLM için `yorunge inference chat` (tek yanıt veya sürümlü akış), `embed` ve `rerank`. Platform için seçili sürüm ve tek JPEG/PNG ile `predict`. Dört komutun tipli Python karşılıkları, çağrı başına açık ücret onayı, tek POST ve güvenli dosya çıktısı. P02-5 [PR #19](https://github.com/HodeTech/Yorunge/pull/19) / `c5e130d` ile development’a teslim edildi. Canlı EVREN kabulü açık. [Çıkarım sözleşmesi](docs/reference/inference.md).
 
 ### Added — 2026-11-19
 

@@ -38,4 +38,5 @@ Sabit SSE vektörleri, TLS loopback, kurulu ayrı CLI süreci ve v1 regresyonu. 
 
 - PR/commit: [457f0d9](https://github.com/HodeTech/Yorunge/commit/457f0d9), [9d3110a](https://github.com/HodeTech/Yorunge/commit/9d3110a), [38f7925](https://github.com/HodeTech/Yorunge/commit/38f7925) ve [76ce0cc](https://github.com/HodeTech/Yorunge/commit/76ce0cc).
 - Sonuç: Sol/Terra ve yeni Sol/Luna ile iki tur. Gerçek TLS ve süreç vakaları delta ile terminal arasındaki ayrımı, CR/LF/CRLF, kullanım, kullanıcı task’ı, sahiplik, ayrık credential parçaları, geç gelen EOF, SIGINT ve açık fakat dolu pipe’ı kapsadı. İkinci turdaki dokuz odaklı vaka, Ruff ve strict mypy geçti. Eski v1 taşıma ve codec seçkisi ayrıca yeşildi.
-- Kalan sınır: Canlı kullanım paketi, kesilme ve gateway biçimi pilotta ayrıca kaydedilir. Bu kart yerel ve TLS loopback kabulünü kanıtlar.
+- [PR #19](https://github.com/HodeTech/Yorunge/pull/19) / `c5e130d` ile development’a teslim edildi. Nihai CI, paket ve performans kanıtı [epik kapanışında](../../research/p02-5-implementation-validation.md#development-merge-kapanışı).
+- Kalan sınır: Canlı SSE, kullanım paketi ve kesilme davranışı pilotta gözlenmedi. [Canlı pilot kaydı](../../research/p02-5-implementation-validation.md#canlı-evren-pilotu).

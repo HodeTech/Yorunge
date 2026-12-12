@@ -1,6 +1,6 @@
 # Native EVREN çıkarımı
 
-**Durum** P02-5’in metin, akış, embedding, rerank ve Platform nesne tespiti yolları yerel kabulden geçti. [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) uygulanır. [Canlı pilot kaydı](../research/p02-5-implementation-validation.md#canlı-evren-pilotu).
+**Durum** P02-5’in metin, akış, embedding, rerank ve Platform nesne tespiti yolları [PR #19](https://github.com/HodeTech/Yorunge/pull/19) ile development’a teslim edildi. Yerel ve CI kabulü tamamlandı. Canlı EVREN kabulü açık. [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) uygulanır. [Canlı pilot kaydı](../research/p02-5-implementation-validation.md#canlı-evren-pilotu).
 
 ## Metin
 

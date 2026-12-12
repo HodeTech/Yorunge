@@ -1,6 +1,6 @@
 # LLM ve çıkarım modülü
 
-**Durum:** [P02-5](../roadmap/p02-5-delivery-plan.md) dalında dört komut ve Python karşılıkları uygulandı. Yerel kabul tamamlandı, canlı kabul açık. [Doğrulama kaydı](../research/p02-5-implementation-validation.md). [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) Accepted. **Kapsam:** C06/C07/C15. **Faz:** P02–P04.
+**Durum:** [P02-5](../roadmap/p02-5-delivery-plan.md) ile dört komut ve Python karşılıkları development’a teslim edildi ([PR #19](https://github.com/HodeTech/Yorunge/pull/19)). Yerel ve CI kabulü tamamlandı. Canlı EVREN kabulü açık. [Development kapanışı](../research/p02-5-implementation-validation.md#development-merge-kapanışı). [ADR-0036](../decisions/0036-native-inference-admission-and-results.md) Accepted. **Kapsam:** C06/C07/C15. **Faz:** P02–P04.
 
 Metin/akış, embedding, rerank ve görsel çıkarım görevlerini hizmete uygun girdi/çıktı biçimiyle yürütür. OCR/ses gibi ileri servisler, model ve sözleşme desteği doğrulanınca aynı alana eklenir. Bu işlemler eğitim aracı kurulmasını gerektirmez.
 
