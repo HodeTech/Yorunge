@@ -93,8 +93,11 @@ def usage(value: object) -> Usage | None:
     item = object_value(value)
     result = model(Usage, {name: item.get(name) for name in Usage.model_fields})
     prompt, completion, total = result.prompt_tokens, result.completion_tokens, result.total_tokens
-    if prompt is not None and completion is not None and total is not None:
-        if prompt + completion != total:
+    if total is not None:
+        subtotal = (prompt or 0) + (completion or 0)
+        if subtotal > total or (
+            prompt is not None and completion is not None and subtotal != total
+        ):
             raise YorungeError("invalid_response")
     return result if any(part is not None for part in (prompt, completion, total)) else None
 

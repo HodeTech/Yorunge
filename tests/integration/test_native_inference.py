@@ -795,3 +795,34 @@ def test_sse_ignored_fields_are_still_secret_checked(kind):
     with pytest.raises(YorungeError) as error:
         list(frames.feed(kind + b" " + KEY.encode() + b"\n\n"))
     assert error.value.code == "invalid_response"
+
+
+def test_sse_truncation_after_invisible_record_is_a_stream_interruption(
+    certificates, monkeypatch, profile
+):
+    first = sse_delta()
+    wire = sse_reply(
+        first + sse_delta("unused") + sse_delta(finish="stop"),
+        truncate_at=len(first),
+    )
+
+    async def read():
+        async with api.chat_stream(
+            MODEL, "test", max_tokens=16, allow_unpriced=True, config=profile
+        ) as stream:
+            await anext(stream)
+
+    with sse_rig(certificates, monkeypatch, wire) as server:
+        with pytest.raises(YorungeError) as error:
+            asyncio.run(read())
+    assert error.value.code == "stream_interrupted"
+    assert error.value.envelope()["details"] == {"request_id": "sse-id"}
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
+
+
+def test_partial_usage_cannot_exceed_total():
+    from yorunge.application.inference import usage
+
+    with pytest.raises(YorungeError) as error:
+        usage({"prompt_tokens": 7, "total_tokens": 3})
+    assert error.value.code == "invalid_response"

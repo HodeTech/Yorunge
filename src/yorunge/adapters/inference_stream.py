@@ -119,6 +119,7 @@ async def _events(
             async with HttpxTransport() as transport:
                 await read_llm_model(transport, llm.resolved, llm.deadline, model_id, "chat")
                 frames = SseFrames(secret)
+                seen_frame = False
                 state.start(llm.deadline)
                 try:
                     async with transport.open_pull(llm.request, deadline=llm.deadline) as response:
@@ -134,6 +135,7 @@ async def _events(
                         async for chunk in response.chunks():
                             for frame in frames.feed(chunk):
                                 part = decoder.accept(frame)
+                                seen_frame = True
                                 if part:
                                     yield ChatDeltaEvent(
                                         stream_id=stream_id,
@@ -148,7 +150,10 @@ async def _events(
                         check_response_secrets(candidate, (secret,))
                 except YorungeError as error:
                     if error.code == "stream_interrupted" or (
-                        error.code == "transport_failed" and sequence > 1
+                        error.code == "transport_failed"
+                        and seen_frame
+                        and not frames.line
+                        and not frames.frame_bytes
                     ):
                         raise InferenceFailure("stream_interrupted", state.request_id) from None
                     raise post_failure(error, state) from None
