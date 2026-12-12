@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import time
 from collections.abc import AsyncGenerator, AsyncIterator
 from contextlib import AbstractAsyncContextManager
 from pathlib import Path
@@ -134,7 +135,11 @@ async def _events(
                         decoder = ChatSse(model_id, llm.profile, response.headers, secret)
                         async for chunk in response.chunks():
                             for frame in frames.feed(chunk):
+                                if time.monotonic() >= llm.deadline:
+                                    raise YorungeError("transport_timeout")
                                 part = decoder.accept(frame)
+                                if time.monotonic() >= llm.deadline:
+                                    raise YorungeError("transport_timeout")
                                 seen_frame = True
                                 if part:
                                     yield ChatDeltaEvent(
@@ -143,6 +148,8 @@ async def _events(
                                         payload=ChatDelta(content=part),
                                     )
                                     sequence += 1
+                        if time.monotonic() >= llm.deadline:
+                            raise YorungeError("transport_timeout")
                         final_frame = frames.finish()
                         if final_frame is not None:
                             decoder.accept(final_frame)

@@ -35,12 +35,16 @@ class SseFrames:
         self.frames = 0
         self.total = 0
         self.after_cr = False
+        self.skip_lf = False
 
     def feed(self, chunk: bytes) -> Iterator[bytes]:
         self.total += len(chunk)
         if self.total > SSE_LIMIT:
             raise YorungeError("invalid_response")
         start = 0
+        if self.skip_lf and chunk:
+            start = int(chunk.startswith(b"\n"))
+            self.skip_lf = False
         if self.after_cr and chunk:
             start = int(chunk.startswith(b"\n"))
             self.after_cr = False
@@ -51,8 +55,11 @@ class SseFrames:
             self._append(chunk[start : ending.start()])
             start = ending.end()
             if start == len(chunk) and ending.group() == b"\r":
-                self.after_cr = True
-                break
+                if self.line:
+                    self.after_cr = True
+                    break
+                # A blank terminator ends the frame regardless of an optional later LF.
+                self.skip_lf = True
             frame = self._complete_line(len(ending.group()))
             if frame is not None:
                 yield frame

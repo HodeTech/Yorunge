@@ -611,8 +611,11 @@ def test_sse_never_publishes_secret_split_across_deltas(certificates, monkeypatc
     assert KEY not in "".join(item.model_dump_json() for item in records)
 
 
-def test_sse_early_exit_closes_without_terminal_or_replay(certificates, monkeypatch, profile):
-    first = sse_delta("first")
+@pytest.mark.parametrize("line_end", [b"\n", b"\r"])
+def test_sse_early_exit_closes_without_terminal_or_replay(
+    certificates, monkeypatch, profile, line_end
+):
+    first = sse_delta("first").replace(b"\n", line_end)
     release = threading.Event()
     wire = sse_reply(
         first + sse_delta(finish="stop") + b"data: [DONE]\n\n",
@@ -716,9 +719,14 @@ def test_sse_process_cancellation_or_broken_pipe(
     assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]
 
 
-def test_consumer_work_is_not_cancelled_by_stream_deadline(certificates, monkeypatch, profile):
+@pytest.mark.parametrize("coalesced", [False, True])
+def test_consumer_work_is_not_cancelled_by_stream_deadline(
+    certificates, monkeypatch, profile, coalesced
+):
     monkeypatch.setattr(inference_http, "SECONDS", 1.0)
     first = sse_delta("first")
+    if coalesced:
+        first += sse_delta("buffered")
     held = threading.Event()
     wire = sse_reply(
         first + sse_delta(finish="stop"),
@@ -826,3 +834,55 @@ def test_partial_usage_cannot_exceed_total():
     with pytest.raises(YorungeError) as error:
         usage({"prompt_tokens": 7, "total_tokens": 3})
     assert error.value.code == "invalid_response"
+
+
+def test_stream_process_first_sigint_interrupts_an_unread_full_pipe(
+    certificates, monkeypatch, profile, tmp_path
+):
+    output = sse_delta("a" * 61000) + sse_delta("b" * 61000, finish="stop") + b"data: [DONE]\n\n"
+    prompt = tmp_path / "prompt.txt"
+    prompt.write_text("synthetic", encoding="utf-8")
+    with sse_rig(certificates, monkeypatch, sse_reply(output)) as server:
+        process = subprocess.Popen(
+            [
+                sys.executable,
+                "-c",
+                SUBPROCESS_CLIENT,
+                str(certificates[0]),
+                str(server.port),
+                "inference",
+                "chat",
+                "--model-id",
+                MODEL,
+                "--max-tokens",
+                "16",
+                "--allow-unpriced",
+                "--config",
+                str(profile),
+                "--prompt-file",
+                str(prompt),
+                "--stream",
+                "--output",
+                "ndjson",
+            ],
+            env={"PATH": os.environ["PATH"], "TEST_NATIVE_INFERENCE_KEY": KEY},
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        try:
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ)
+                assert selector.select(timeout=8), "stream never started writing output"
+            # Keep stdout unread until after exit, including the time taken to fill the pipe.
+            time.sleep(0.2)
+            assert process.poll() is None
+            process.send_signal(signal.SIGINT)
+            assert process.wait(timeout=4) == 6
+            assert json.loads(process.stderr.read())["details"] == {"request_id": "sse-id"}
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait(timeout=6)
+            process.stdout.close()
+            process.stderr.close()
+    assert [item.path for item in server.requests] == [MODEL_PATH, POST_PATH]

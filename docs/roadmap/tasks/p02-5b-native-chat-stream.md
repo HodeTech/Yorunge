@@ -1,7 +1,7 @@
 ---
 id: P02-5b
 phase: P02
-status: in_review
+status: verified
 size: M
 depends_on: [P02-5a, P01-5b]
 capabilities: [C06, C13]
@@ -36,4 +36,6 @@ Sabit SSE vektörleri, TLS loopback, kurulu ayrı CLI süreci ve v1 regresyonu. 
 
 ## Teslim kaydı
 
-Uygulama bu dalda. Bağımsız inceleme turları açık.
+- PR/commit: [457f0d9](https://github.com/HodeTech/Yorunge/commit/457f0d9), [9d3110a](https://github.com/HodeTech/Yorunge/commit/9d3110a), [38f7925](https://github.com/HodeTech/Yorunge/commit/38f7925) ve ikinci tur düzeltmesi bu dalda.
+- Sonuç: Sol/Terra ve yeni Sol/Luna ile iki tur. Gerçek TLS ve süreç vakaları delta ile terminal arasındaki ayrımı, CR/LF/CRLF, kullanım, kullanıcı task’ı, sahiplik, ayrık credential parçaları, geç gelen EOF, SIGINT ve açık fakat dolu pipe’ı kapsadı. İkinci turdaki dokuz odaklı vaka, Ruff ve strict mypy geçti. Eski v1 taşıma ve codec seçkisi ayrıca yeşildi.
+- Kalan sınır: Canlı kullanım paketi, kesilme ve gateway biçimi pilotta ayrıca kaydedilir. Bu kart yerel ve TLS loopback kabulünü kanıtlar.

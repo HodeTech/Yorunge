@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import signal
 import sys
+import threading
 from argparse import SUPPRESS, Namespace
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -118,6 +122,19 @@ def request_id_hint(error: YorungeError) -> str | None:
     return None
 
 
+@contextmanager
+def _interruptible_output(owned_sigint: bool) -> Iterator[None]:
+    """Interrupt a blocked pipe on the first SIGINT while the CLI owns the signal."""
+    if not owned_sigint:
+        yield
+        return
+    previous = signal.signal(signal.SIGINT, signal.default_int_handler)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGINT, previous)
+
+
 def stream(args: Namespace, renderer: OutputRenderer) -> int:
     import asyncio
 
@@ -137,21 +154,26 @@ def stream(args: Namespace, renderer: OutputRenderer) -> int:
         profile=getattr(args, "profile", None),
     )
     opened: ChatStream | None = None
+    owned_sigint = (
+        threading.current_thread() is threading.main_thread()
+        and signal.getsignal(signal.SIGINT) is signal.default_int_handler
+    )
 
     async def consume() -> int:
         nonlocal opened
         async with source as reading:
             opened = reading
             async for event in reading:
-                if renderer.output == "ndjson":
-                    renderer.chat_event(event)
-                elif isinstance(event, ChatDeltaEvent) and renderer.output == "text":
-                    renderer.partial_text(visible_text(event.payload.content))
-                elif isinstance(event, ChatResultEvent):
-                    summary = "\n" + text(event.payload.data, args, content=False)
-                    renderer.result(event.payload, text=summary)
-                elif isinstance(event, ChatErrorEvent):
-                    return renderer.error(event.payload.error())
+                with _interruptible_output(owned_sigint):
+                    if renderer.output == "ndjson":
+                        renderer.chat_event(event)
+                    elif isinstance(event, ChatDeltaEvent) and renderer.output == "text":
+                        renderer.partial_text(visible_text(event.payload.content))
+                    elif isinstance(event, ChatResultEvent):
+                        summary = "\n" + text(event.payload.data, args, content=False)
+                        renderer.result(event.payload, text=summary)
+                    elif isinstance(event, ChatErrorEvent):
+                        return renderer.error(event.payload.error())
         return renderer.finish()
 
     try:
